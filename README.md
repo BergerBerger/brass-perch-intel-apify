@@ -6,12 +6,12 @@ Fast, multi-chain crypto security intelligence, DeFi/HyperEVM yield scanning, 6-
 
 | Tool (`input.tool`) | Price / Event | What It Returns |
 | :--- | :--- | :--- |
-| **`token_verdict`** | `$0.025` | Audits any **Solana SPL mint** or **Base / Ethereum / Arbitrum / Optimism / Polygon / BNB (`0x...`)** token: RugCheck risks, mint/freeze authority, top-10 holder concentration, EVM honeypot bytecode scan, live DEX liquidity & `SAFE` / `CAUTION` / `HIGH_RISK` / `RUG_ALERT` verdict. |
-| **`defi_yields`** | `$0.015` | Live DeFi yield & APY pools (`USDC`, `USDT`, `ETH`, `WHYPE`) across **Base, HyperEVM, Arbitrum, Optimism & Ethereum** with base vs. reward APY, TVL USD, and impermanent-loss risk. |
-| **`wallet_portfolio`** | `$0.015` | Scans any `0x...` EVM wallet across 6 chains (**Base, Arbitrum, Optimism, Polygon, BNB Chain, Ethereum**) for native + `USDC`/`USDT` balances & live USD total. |
-| **`web_search`** | `$0.012` | Structured JSON search across Google News, GitHub, StackOverflow, HackerNews, Wikipedia & DexScreener with entity summaries. |
-| **`url_extract`** | `$0.015` | Fetches any public HTTPS URL at the Cloudflare edge and returns clean LLM-ready Markdown, meta/OG tags, JSON-LD structured data & links. |
-| **`multichain_gas`** | `$0.005` | 7-chain gas prices (gwei), ERC-20 transfer USD cost, block numbers & live `ETH`/`BTC`/`SOL`/`POL`/`BNB`/`USDC` spot prices. |
+| **`token_verdict`** | `$0.004` (`$4.00/1k`) | Audits any **Solana SPL mint** or **Base / Ethereum / Arbitrum / Optimism / Polygon / BNB (`0x...`)** token: RugCheck risks, mint/freeze authority, top-10 holder concentration, EVM honeypot bytecode scan, live DEX liquidity, `executionGuard` (`maxSafeSwapUsd`, `recommendedMaxSlippageBps`) & `SAFE` / `CAUTION` / `HIGH_RISK` / `RUG_ALERT` verdict. |
+| **`defi_yields`** | `$0.002` (`$2.00/1k`) | Live DeFi yield & APY pools (`USDC`, `USDT`, `ETH`, `WHYPE`) across **Base, HyperEVM, Arbitrum, Optimism & Ethereum** with base vs. reward APY, TVL USD, and impermanent-loss risk. |
+| **`wallet_portfolio`** | `$0.0025` (`$2.50/1k`) | Scans any `0x...` EVM wallet or **Solana base58 wallet** across 8 chains (**Base, Arbitrum, Optimism, Polygon, BNB Chain, Ethereum, HyperEVM + Solana Mainnet**) for native + `USDC`/`USDT`/`WETH`/`WBTC`/`cbBTC`/`DAI`/`WHYPE` balances, `allocationPct` & live USD total. |
+| **`web_search`** | `$0.0025` (`$2.50/1k`) | 8-source RRF + BM25 ranked search across HackerNews, GitHub, arXiv, StackOverflow, Reddit, Wikipedia, Google News & DexScreener with `synthesizedContext` RAG digest. |
+| **`url_extract`** | `$0.0015` (`$1.50/1k`) | Fetches any public HTTPS URL at the Cloudflare edge and returns boilerplate-stripped GFM Markdown (fenced code blocks, GFM tables, TOC, `estimatedTokens`), meta/OG tags, JSON-LD & links. |
+| **`multichain_gas`** | `$0.001` (`$1.00/1k`) | 8-chain EIP-1559 + Solana priority fees, native/ERC-20/DEX swap USD costs, `routingVerdict` (`cheapestChain`) & live `ETH`/`BTC`/`SOL`/`POL`/`BNB`/`HYPE`/`USDC` spot prices. |
 
 > **Zero Charge on Errors:** Pay-per-event billing (`Actor.charge`) runs **only** after a verified `200 OK` result is returned for each item.
 

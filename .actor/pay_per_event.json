@@ -1,32 +1,32 @@
 {
   "token_verdict": {
     "eventTitle": "Token Rug & Security Verdict (Solana SPL / Base / EVM)",
-    "eventDescription": "Complete rug-check, mint/freeze authority, EVM honeypot selector scan, holder concentration & live DEX liquidity verdict for 1 token.",
-    "eventPriceUsd": 0.025
+    "eventDescription": "Complete rug-check, mint/freeze authority, EVM honeypot selector scan, holder concentration, executionGuard & live DEX liquidity verdict for 1 token.",
+    "eventPriceUsd": 0.004
   },
   "defi_yields": {
     "eventTitle": "Multi-Chain & HyperEVM DeFi Yield Pool Scan",
     "eventDescription": "Live DeFi APY %, TVL USD, base vs reward APY & IL risk scan across Base, HyperEVM, Arbitrum, Optimism & Ethereum.",
-    "eventPriceUsd": 0.015
+    "eventPriceUsd": 0.002
   },
   "web_search": {
-    "eventTitle": "Real-Time Web, News, Dev & Crypto Search",
-    "eventDescription": "Structured JSON search results across Google News, GitHub, StackOverflow, HackerNews, Wikipedia & DexScreener.",
-    "eventPriceUsd": 0.012
+    "eventTitle": "Real-Time 8-Source Web, News, Dev, Academic & Crypto Search",
+    "eventDescription": "RRF + BM25 ranked search results + synthesized RAG context across HackerNews, GitHub, arXiv, StackOverflow, Reddit, Wikipedia, Google News & DexScreener.",
+    "eventPriceUsd": 0.0025
   },
   "url_extract": {
-    "eventTitle": "Webpage to Clean LLM Markdown Extraction",
-    "eventDescription": "Edge fetch + clean LLM Markdown conversion, meta/OG tags, JSON-LD structured data & outbound links for 1 URL.",
-    "eventPriceUsd": 0.015
+    "eventTitle": "Webpage to Clean GFM LLM Markdown Extraction",
+    "eventDescription": "Edge fetch + boilerplate-stripped GFM Markdown (code blocks, tables, links, TOC, estimatedTokens), meta/OG tags & JSON-LD for 1 URL.",
+    "eventPriceUsd": 0.0015
   },
   "wallet_portfolio": {
-    "eventTitle": "6-Chain EVM Wallet Portfolio Valuation",
-    "eventDescription": "Native + USDC/USDT balance & live USD valuation scan across Base, Arbitrum, Optimism, Polygon, BNB Chain & Ethereum.",
-    "eventPriceUsd": 0.015
+    "eventTitle": "8-Chain EVM + Solana Wallet Portfolio Valuation",
+    "eventDescription": "Native + USDC/USDT/WETH/WBTC/cbBTC/DAI/WHYPE balance, allocation % & live USD valuation scan across 7 EVM chains + Solana Mainnet.",
+    "eventPriceUsd": 0.0025
   },
   "multichain_gas": {
-    "eventTitle": "7-Chain Gas & Crypto Spot Price Snapshot",
-    "eventDescription": "Live EVM gas prices (gwei), ERC-20 transfer USD cost, block heights & ETH/BTC/SOL/POL/BNB/USDC spot prices.",
-    "eventPriceUsd": 0.005
+    "eventTitle": "8-Chain EIP-1559 + Solana Gas & Crypto Spot Snapshot",
+    "eventDescription": "Live EIP-1559 + Solana priority fees, native/ERC-20/DEX swap USD costs, routingVerdict & ETH/BTC/SOL/POL/BNB/HYPE/USDC spot prices.",
+    "eventPriceUsd": 0.001
   }
 }

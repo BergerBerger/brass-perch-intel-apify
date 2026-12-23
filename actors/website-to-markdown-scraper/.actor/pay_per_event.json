@@ -1,7 +1,7 @@
 {
   "page_extracted": {
-    "eventTitle": "Webpage to Clean LLM Markdown Extraction",
-    "eventDescription": "Edge fetch + clean LLM Markdown conversion, meta/OG tags, JSON-LD structured data & links for 1 URL.",
-    "eventPriceUsd": 0.012
+    "eventTitle": "Webpage to Clean GFM LLM Markdown Extraction",
+    "eventDescription": "Edge fetch + boilerplate-stripped GFM Markdown (code blocks, tables, TOC, estimatedTokens), meta/OG tags, JSON-LD & links for 1 URL.",
+    "eventPriceUsd": 0.0015
   }
 }
