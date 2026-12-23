@@ -17,4 +17,4 @@ Batch-audit **Solana SPL tokens** (Raydium, Pump.fun, Meteora, Orca, Jupiter) in
 }
 ```
 
-> **Pay-Per-Event Guarantee:** Charged **only** after a verified `200 OK` audit item is written to your dataset.
+> **Ultra-Competitive `$4.00 / 1,000` Audits (`$0.004`/token) · Pay-Per-Event Guarantee:** Charged **only** after a verified `200 OK` audit item is written to your dataset.
