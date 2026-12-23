@@ -6,8 +6,8 @@
   "properties": {
     "results": {
       "type": "string",
-      "title": "Results Dataset (JSON)",
-      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json&clean=true"
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
     },
     "overview": {
       "type": "string",
