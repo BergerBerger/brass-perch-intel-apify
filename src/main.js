@@ -1,3 +1,5 @@
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { Actor, log } from "apify";
 
 const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/intel";
@@ -164,7 +166,8 @@ function summarizeOutput(tool, data) {
   return { verdict: "OK", riskScore: null, summary: "7-chain gas & spot snapshot" };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
+if (import.meta.url === entryHref) {
   await Actor.init();
   try {
     const input = (await Actor.getInput()) || {};

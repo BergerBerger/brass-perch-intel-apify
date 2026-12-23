@@ -8,18 +8,8 @@
   "dockerfile": "../Dockerfile",
   "readme": "../README.md",
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "storages": {
-    "dataset": {
-      "actorSpecification": 1,
-      "title": "Crypto Intel & Search Results",
-      "views": {
-        "overview": {
-          "title": "Results Overview",
-          "transformation": {
-            "fields": ["tool", "target", "summary", "verdict", "riskScore", "completedAt"]
-          }
-        }
-      }
-    }
+    "dataset": "./dataset_schema.json"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crypto Intel & Web Search Output",
+  "description": "Structured crypto token security verdicts, DeFi yield scans, wallet valuations, web search results, and clean LLM Markdown pages.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results Dataset (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json&clean=true"
+    },
+    "overview": {
+      "type": "string",
+      "title": "Results Overview Table",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}
