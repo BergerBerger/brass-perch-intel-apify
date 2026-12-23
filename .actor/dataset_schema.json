@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "title": "Crypto Intel & Search Results",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "tool": {
+        "type": "string",
+        "description": "Executed tool name (token_verdict, defi_yields, web_search, url_extract, wallet_portfolio, multichain_gas)."
+      },
+      "target": {
+        "type": "string",
+        "description": "Audited token mint/contract, wallet address, DeFi query, search query, or extracted URL."
+      },
+      "summary": {
+        "type": "string",
+        "description": "Human- and LLM-readable one-line summary of the finding."
+      },
+      "verdict": {
+        "type": ["string", "null"],
+        "description": "Security or status verdict (SAFE, CAUTION, HIGH_RISK, RUG_ALERT, or OK)."
+      },
+      "riskScore": {
+        "type": ["number", "null"],
+        "description": "0-100 composite token risk score (lower is safer) when tool is token_verdict."
+      },
+      "completedAt": {
+        "type": "string",
+        "description": "ISO-8601 UTC completion timestamp."
+      },
+      "data": {
+        "type": "object",
+        "description": "Full structured JSON payload returned by Brass Perch Intel."
+      }
+    },
+    "required": ["tool", "target", "summary", "completedAt", "data"]
+  },
+  "views": {
+    "overview": {
+      "title": "Results Overview",
+      "transformation": {
+        "fields": ["tool", "target", "verdict", "riskScore", "summary", "completedAt"]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
