@@ -31,7 +31,12 @@ export async function callBrassPerchIntel(toolName, args) {
   if (rpc?.error) throw new Error(rpc.error.message || JSON.stringify(rpc.error));
   const isErr = Boolean(rpc?.result?.isError);
   const textBlock = (rpc?.result?.content || []).find((c) => c.type === "text")?.text || "{}";
-  const parsed = JSON.parse(textBlock);
+  let parsed;
+  try {
+    parsed = JSON.parse(textBlock);
+  } catch {
+    throw new Error(textBlock.slice(0, 240));
+  }
   if (isErr || parsed?.error || parsed?.paymentRequired) {
     throw new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
   }
