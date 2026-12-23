@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "DeFi Stablecoin & Crypto Yield APY Scanner (Base, ETH, L2s) Output",
+  "description": "Real-time DeFi yield & APY scanner for USDC, USDT, ETH & WHYPE across Base, Ethereum, Arbitrum, Optimism & HyperEVM. Compares live APY %, base vs reward APY, pool TVL USD, stablecoin status, impermanent-loss risk, and non-custodial auto-compounding vaults for AI wealth agents.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "overview": {
+      "type": "string",
+      "title": "Results Overview Table",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

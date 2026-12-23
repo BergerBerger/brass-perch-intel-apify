@@ -1,0 +1,7 @@
+{
+  "yield_scan": {
+    "eventTitle": "Multi-Chain DeFi Yield & APY Scan",
+    "eventDescription": "Live ranked DeFi yield pools with APY %, base/reward split, TVL USD & IL risk across Base, Ethereum, Arbitrum, Optimism & HyperEVM.",
+    "eventPriceUsd": 0.02
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "solana_token_audit": {
+    "eventTitle": "Solana SPL Token Rug & Authority Audit",
+    "eventDescription": "Complete on-chain SPL mint/freeze authority, RugCheck risk & live Solana DEX liquidity verdict for 1 token.",
+    "eventPriceUsd": 0.025
+  }
+}

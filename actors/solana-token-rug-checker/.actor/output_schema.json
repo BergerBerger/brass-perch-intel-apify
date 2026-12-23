@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Solana Token Rug Checker & Meme Coin Security API Output",
+  "description": "Batch audit Solana SPL tokens & Pump.fun/Raydium meme coins in seconds: checks mint & freeze authority, RugCheck risk flags, top-10 holder concentration, live Solana DEX liquidity & 24h buy/sell ratio, returning a 0-100 risk score and SAFE / CAUTION / HIGH_RISK / RUG_ALERT verdict.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "overview": {
+      "type": "string",
+      "title": "Results Overview Table",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

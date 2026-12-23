@@ -1,0 +1,7 @@
+{
+  "evm_token_audit": {
+    "eventTitle": "EVM Token Bytecode & Honeypot Security Audit",
+    "eventDescription": "EVM bytecode selector scan (mint/blacklist/pause/proxy/owner) + live DEX liquidity & buy/sell ratio audit for 1 token.",
+    "eventPriceUsd": 0.025
+  }
+}

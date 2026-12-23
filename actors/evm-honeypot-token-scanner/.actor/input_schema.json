@@ -1,0 +1,38 @@
+{
+  "title": "Base & Ethereum Honeypot Detector Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "addresses": {
+      "title": "0x Token Contract Addresses (Batch up to 100)",
+      "type": "array",
+      "description": "ERC-20 / BEP-20 0x... token contract addresses to scan.",
+      "editor": "stringList",
+      "default": [
+        "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      ],
+      "prefill": [
+        "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      ]
+    },
+    "chain": {
+      "title": "EVM Chain",
+      "type": "string",
+      "description": "Target EVM chain for the token contracts.",
+      "enum": [
+        "base",
+        "ethereum",
+        "arbitrum",
+        "optimism",
+        "polygon",
+        "bsc"
+      ],
+      "default": "base",
+      "prefill": "base",
+      "editor": "select"
+    }
+  },
+  "required": [
+    "addresses"
+  ]
+}

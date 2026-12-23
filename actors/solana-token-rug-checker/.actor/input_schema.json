@@ -1,0 +1,22 @@
+{
+  "title": "Solana Token Rug Checker Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mints": {
+      "title": "Solana SPL Token Mint Addresses (Batch up to 100)",
+      "type": "array",
+      "description": "Base58 Solana SPL token mint addresses to audit (e.g. Pump.fun, Raydium, Meteora, Orca tokens).",
+      "editor": "stringList",
+      "default": [
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      ],
+      "prefill": [
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      ]
+    }
+  },
+  "required": [
+    "mints"
+  ]
+}

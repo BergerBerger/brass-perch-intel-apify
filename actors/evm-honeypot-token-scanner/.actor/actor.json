@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "evm-honeypot-token-scanner",
+  "title": "Base & Ethereum Honeypot Detector & Token Security API",
+  "description": "Batch scan ERC-20 token contracts across Base, Ethereum, Arbitrum, Optimism, Polygon & BNB Chain for honeypot sell blocks, hidden mint/blacklist/pause bytecode selectors, unrenounced proxy ownership, live DEX liquidity & FDV, with a 0-100 risk score and SAFE / HIGH_RISK verdict.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
