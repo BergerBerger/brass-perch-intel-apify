@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Base & Ethereum Honeypot Detector & Token Security API Output",
+  "description": "Batch scan ERC-20 token contracts across Base, Ethereum, Arbitrum, Optimism, Polygon & BNB Chain for honeypot sell blocks, hidden mint/blacklist/pause bytecode selectors, unrenounced proxy ownership, live DEX liquidity & FDV, with a 0-100 risk score and SAFE / HIGH_RISK verdict.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "overview": {
+      "type": "string",
+      "title": "Results Overview Table",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

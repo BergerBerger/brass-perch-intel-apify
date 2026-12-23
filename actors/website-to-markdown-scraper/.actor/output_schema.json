@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website to Clean Markdown Scraper for AI Agents & RAG Output",
+  "description": "Convert any webpage or documentation URL into clean, LLM-ready Markdown for RAG pipelines, Claude, ChatGPT & AI agents. Strips nav/ads/boilerplate at the Cloudflare edge and extracts title, meta/OG tags, JSON-LD structured data, word count, and outbound links.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "overview": {
+      "type": "string",
+      "title": "Results Overview Table",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

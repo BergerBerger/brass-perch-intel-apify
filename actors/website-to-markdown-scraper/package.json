@@ -1,0 +1,14 @@
+{
+  "name": "website-to-markdown-scraper",
+  "version": "1.0.0",
+  "description": "Convert any webpage or documentation URL into clean, LLM-ready Markdown for RAG pipelines, Claude, ChatGPT & AI agents. Strips nav/ads/boilerplate at the Cloudflare edge and extracts title, meta/OG tags, JSON-LD structured data, word count, and outbound links.",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  }
+}

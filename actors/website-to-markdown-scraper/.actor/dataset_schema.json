@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "title": "Website to Clean Markdown Scraper for AI Agents & RAG Dataset",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Resolved HTTPS URL."
+      },
+      "title": {
+        "type": "string",
+        "description": "Extracted page title."
+      },
+      "description": {
+        "type": "string",
+        "description": "Meta or OpenGraph page summary."
+      },
+      "markdownChars": {
+        "type": "number",
+        "description": "Character length of clean Markdown output."
+      },
+      "linksCount": {
+        "type": "number",
+        "description": "Number of extracted outbound/internal links."
+      },
+      "markdown": {
+        "type": "string",
+        "description": "Clean LLM-ready Markdown body."
+      },
+      "extractedAt": {
+        "type": "string",
+        "description": "ISO-8601 UTC extraction timestamp."
+      }
+    },
+    "required": [
+      "url",
+      "title",
+      "description",
+      "markdownChars",
+      "linksCount",
+      "markdown",
+      "extractedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Results Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "markdownChars",
+          "linksCount",
+          "description"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

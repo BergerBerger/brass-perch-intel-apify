@@ -1,0 +1,22 @@
+{
+  "title": "Website to Clean Markdown Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Webpage URLs to Convert to Markdown (Batch up to 100)",
+      "type": "array",
+      "description": "Public https:// URLs (docs, articles, landing pages, product pages) to convert into clean LLM Markdown.",
+      "editor": "stringList",
+      "default": [
+        "https://brassperch.com/intel"
+      ],
+      "prefill": [
+        "https://brassperch.com/intel"
+      ]
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

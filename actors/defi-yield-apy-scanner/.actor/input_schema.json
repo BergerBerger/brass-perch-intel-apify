@@ -1,0 +1,38 @@
+{
+  "title": "DeFi Stablecoin & Crypto Yield APY Scanner Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "symbol": {
+      "title": "Asset Symbol Filter",
+      "type": "string",
+      "description": "Token symbol to scan yields for (e.g. USDC, USDT, ETH, WHYPE, ALL).",
+      "default": "USDC",
+      "prefill": "USDC",
+      "editor": "textfield"
+    },
+    "chain": {
+      "title": "Blockchain Filter",
+      "type": "string",
+      "description": "Select All chains or filter to a specific L1/L2 (Base, HyperEVM, Arbitrum, Optimism, Ethereum).",
+      "enum": [
+        "All",
+        "Base",
+        "HyperEVM",
+        "Arbitrum",
+        "Optimism",
+        "Ethereum"
+      ],
+      "default": "All",
+      "prefill": "All",
+      "editor": "select"
+    },
+    "minTvlUsd": {
+      "title": "Minimum Pool TVL (USD)",
+      "type": "integer",
+      "description": "Exclude thin pools below this TVL threshold in USD.",
+      "default": 100000,
+      "minimum": 10000
+    }
+  }
+}

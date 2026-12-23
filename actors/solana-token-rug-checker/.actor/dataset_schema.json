@@ -1,0 +1,80 @@
+{
+  "actorSpecification": 1,
+  "title": "Solana Token Rug Checker & Meme Coin Security API Dataset",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "mint": {
+        "type": "string",
+        "description": "Solana SPL token mint address."
+      },
+      "symbol": {
+        "type": "string",
+        "description": "Token ticker symbol."
+      },
+      "verdict": {
+        "type": "string",
+        "description": "SAFE, CAUTION, HIGH_RISK, or RUG_ALERT."
+      },
+      "riskScore": {
+        "type": "number",
+        "description": "0-100 composite rug risk score (lower is safer)."
+      },
+      "liquidityUsd": {
+        "type": "number",
+        "description": "Total indexed Solana DEX liquidity in USD."
+      },
+      "mintAuthorityActive": {
+        "type": "boolean",
+        "description": "True if new supply can still be minted."
+      },
+      "freezeAuthorityActive": {
+        "type": "boolean",
+        "description": "True if holder token accounts can be frozen."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One-line human & AI agent security summary."
+      },
+      "warnings": {
+        "type": "array",
+        "description": "Specific risk flags detected."
+      },
+      "auditedAt": {
+        "type": "string",
+        "description": "ISO-8601 UTC audit timestamp."
+      }
+    },
+    "required": [
+      "mint",
+      "symbol",
+      "verdict",
+      "riskScore",
+      "liquidityUsd",
+      "mintAuthorityActive",
+      "freezeAuthorityActive",
+      "summary",
+      "auditedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Results Overview",
+      "transformation": {
+        "fields": [
+          "mint",
+          "symbol",
+          "verdict",
+          "riskScore",
+          "liquidityUsd",
+          "mintAuthorityActive",
+          "freezeAuthorityActive",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

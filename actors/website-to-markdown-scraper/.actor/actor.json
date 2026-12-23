@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "website-to-markdown-scraper",
+  "title": "Website to Clean Markdown Scraper for AI Agents & RAG",
+  "description": "Convert any webpage or documentation URL into clean, LLM-ready Markdown for RAG pipelines, Claude, ChatGPT & AI agents. Strips nav/ads/boilerplate at the Cloudflare edge and extracts title, meta/OG tags, JSON-LD structured data, word count, and outbound links.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
