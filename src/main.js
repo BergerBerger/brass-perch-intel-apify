@@ -12,7 +12,7 @@ const VALID_TOOLS = new Set([
   "multichain_gas",
 ]);
 
-export async function callUpstreamTool(toolName, args, apiKey = UPSTREAM_API_KEY) {
+export async function callUpstreamTool(toolName, args, apiKey = (process.env.BRASS_PERCH_API_KEY || UPSTREAM_API_KEY || "").trim()) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
@@ -50,8 +50,8 @@ export async function callUpstreamTool(toolName, args, apiKey = UPSTREAM_API_KEY
   } catch {
     parsed = { rawText: textBlock };
   }
-  if (isErr || parsed?.error) {
-    throw new Error(parsed?.error || parsed?.message || textBlock.slice(0, 240));
+  if (isErr || parsed?.error || parsed?.paymentRequired) {
+    throw new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
   }
   return parsed;
 }
