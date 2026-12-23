@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "name": "solana-base-crypto-intel",
+  "title": "Solana & Base Token Rug Check, DeFi Yields & Web Search",
+  "description": "Audit Solana SPL & Base/EVM tokens for rug risks, mint/freeze authorities, honeypot bytecode & DEX liquidity; scan live Base/HyperEVM/Arbitrum DeFi yields; check 6-chain EVM portfolios; and run real-time AI agent web search & clean Markdown extraction.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Crypto Intel & Search Results",
+      "views": {
+        "overview": {
+          "title": "Results Overview",
+          "transformation": {
+            "fields": ["tool", "target", "summary", "verdict", "riskScore", "completedAt"]
+          }
+        }
+      }
+    }
+  }
+}

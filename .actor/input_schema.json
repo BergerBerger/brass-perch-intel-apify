@@ -1,0 +1,72 @@
+{
+  "title": "Solana & Base Token Rug Check, DeFi Yields & Web Search Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tool": {
+      "title": "Tool / Action",
+      "type": "string",
+      "description": "Select which crypto intelligence or web data tool to run.",
+      "enum": [
+        "token_verdict",
+        "defi_yields",
+        "web_search",
+        "url_extract",
+        "wallet_portfolio",
+        "multichain_gas"
+      ],
+      "default": "token_verdict",
+      "prefill": "token_verdict",
+      "editor": "select"
+    },
+    "addresses": {
+      "title": "Token Mints or Wallet Addresses (Batch Supported)",
+      "type": "array",
+      "description": "For token_verdict (0x... EVM token contracts or base58 Solana SPL mints) or wallet_portfolio (0x... EVM wallets). Pass 1 or up to 100 addresses in a single batch run.",
+      "editor": "stringList",
+      "prefill": ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"]
+    },
+    "chain": {
+      "title": "Blockchain Filter (Optional)",
+      "type": "string",
+      "description": "For token_verdict (solana, base, ethereum, arbitrum, optimism, polygon, bsc) or defi_yields (Base, HyperEVM, Arbitrum, Optimism, Ethereum, All). Leave blank for auto-detection.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "symbol": {
+      "title": "DeFi Asset Symbol (for defi_yields)",
+      "type": "string",
+      "description": "Asset filter for defi_yields (e.g. USDC, USDT, ETH, WHYPE, ALL).",
+      "default": "USDC",
+      "editor": "textfield"
+    },
+    "minTvlUsd": {
+      "title": "Minimum Pool TVL USD (for defi_yields)",
+      "type": "integer",
+      "description": "Minimum liquidity pool TVL in USD for defi_yields.",
+      "default": 100000,
+      "minimum": 0
+    },
+    "queries": {
+      "title": "Search Queries (Batch Supported, for web_search)",
+      "type": "array",
+      "description": "One or more search queries for web_search.",
+      "editor": "stringList"
+    },
+    "category": {
+      "title": "Search Category (for web_search)",
+      "type": "string",
+      "description": "Category filter for web_search.",
+      "enum": ["web", "news", "crypto", "dev"],
+      "default": "web",
+      "editor": "select"
+    },
+    "urls": {
+      "title": "Webpage URLs to Extract as Markdown (Batch Supported, for url_extract)",
+      "type": "array",
+      "description": "One or more public https:// URLs to convert into clean LLM Markdown + metadata.",
+      "editor": "stringList"
+    }
+  },
+  "required": ["tool"]
+}

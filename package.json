@@ -1,0 +1,15 @@
+{
+  "name": "brass-perch-crypto-intel-actor",
+  "version": "1.0.0",
+  "description": "Apify Pay-Per-Event Actor & MCP Server for Solana SPL + Base/EVM Token Rug Verdicts, DeFi/HyperEVM Yield Scanning, 6-Chain EVM Portfolios, Real-Time Web Search & Clean LLM Markdown Extraction.",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/smoke.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  }
+}
