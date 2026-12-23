@@ -172,18 +172,12 @@ if (import.meta.url === entryHref) {
   try {
     const input = (await Actor.getInput()) || {};
     const tasks = buildTasksFromInput(input);
-    log.info(`Running ${tasks.length} ${input.tool || "token_verdict"} task(s) via Brass Perch Intel edge...`);
+    const isPayPerEvent = Boolean(Actor.getChargingManager?.()?.getPricingInfo?.()?.isPayPerEvent);
+    log.info(`Running ${tasks.length} ${input.tool || "token_verdict"} task(s) via Brass Perch Intel edge (payPerEvent=${isPayPerEvent})...`);
 
     for (const task of tasks) {
       const data = await callUpstreamTool(task.tool, task.args);
       const meta = summarizeOutput(task.tool, data);
-
-      // Charge Pay-Per-Event ONLY after verified 200 OK non-error execution
-      try {
-        await Actor.charge({ eventName: task.tool, count: 1 });
-      } catch (chargeErr) {
-        log.debug(`Pay-per-event charge skipped in local/unmonetized context: ${chargeErr?.message || chargeErr}`);
-      }
 
       await Actor.pushData({
         tool: task.tool,
@@ -194,7 +188,15 @@ if (import.meta.url === entryHref) {
         completedAt: new Date().toISOString(),
         data,
       });
+
+      // Charge Pay-Per-Event ONLY when monetized and after verified 200 OK dataset push
+      if (isPayPerEvent) {
+        await Actor.charge({ eventName: task.tool, count: 1 });
+      }
     }
+  } catch (err) {
+    log.error(`Actor execution failed: ${err?.message || err}`);
+    await Actor.fail(err?.message || String(err));
   } finally {
     await Actor.exit();
   }
