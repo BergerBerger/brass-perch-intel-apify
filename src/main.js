@@ -143,9 +143,9 @@ export function buildTasksFromInput(input = {}) {
 
 function summarizeOutput(tool, data) {
   if (tool === "token_verdict") {
-    const v = data?.verdict || data;
+    const v = typeof data?.verdict === "object" && data.verdict ? data.verdict : data;
     return {
-      verdict: v?.verdict ?? null,
+      verdict: typeof v?.verdict === "string" ? v.verdict : null,
       riskScore: v?.riskScore ?? null,
       summary: v?.verdictSummary || `${v?.verdict || "OK"} (risk ${v?.riskScore ?? "?"}/100)`,
     };
