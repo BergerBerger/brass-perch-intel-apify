@@ -1,0 +1,14 @@
+{
+  "name": "ai-web-search-rag-api",
+  "version": "1.0.0",
+  "description": "8-source RRF + BM25 AI web, news, dev & crypto search API with RAG digest ($2.50 / 1,000 queries).",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  }
+}

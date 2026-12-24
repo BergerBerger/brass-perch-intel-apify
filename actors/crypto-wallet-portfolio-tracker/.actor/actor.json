@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "crypto-wallet-portfolio-tracker",
+  "title": "Multi-Chain EVM & Solana Wallet Portfolio API ($2.50/1k)",
+  "description": "Batch scan 0x EVM wallets (Base, Ethereum, Arbitrum, Optimism, Polygon, BNB Chain, HyperEVM) & Solana base58 wallets ($2.50 / 1,000 wallets) for native + USDC/USDT/DAI/WETH/WBTC/cbBTC/WHYPE balances, txCount, allocation %, and live USD net worth.",
+  "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "title": "AI Web, News, Dev & Crypto Search Dataset",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "query": { "type": "string", "description": "Executed search query." },
+      "category": { "type": "string", "description": "Search category (web, news, dev, crypto)." },
+      "resultCount": { "type": "integer", "description": "Number of ranked items returned." },
+      "synthesizedContext": { "type": "string", "description": "LLM-ready RAG context digest synthesized across top sources." },
+      "topUrl": { "type": "string", "description": "Top-ranked result URL." },
+      "results": { "type": "array", "description": "Full ranked search results with title, url, snippet, source, and relevanceScore." },
+      "searchedAt": { "type": "string", "description": "ISO-8601 UTC timestamp." }
+    },
+    "required": ["query", "category", "resultCount", "synthesizedContext", "topUrl", "results", "searchedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Search Results Overview",
+      "transformation": {
+        "fields": ["query", "category", "resultCount", "topUrl", "synthesizedContext"]
+      },
+      "display": { "component": "table" }
+    }
+  }
+}

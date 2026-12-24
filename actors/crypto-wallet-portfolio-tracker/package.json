@@ -1,0 +1,14 @@
+{
+  "name": "crypto-wallet-portfolio-tracker",
+  "version": "1.0.0",
+  "description": "Batch multi-chain EVM (7 chains) & Solana wallet portfolio valuation API ($2.50 / 1,000 wallets).",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  }
+}
