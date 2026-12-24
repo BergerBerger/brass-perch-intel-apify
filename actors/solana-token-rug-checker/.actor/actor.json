@@ -1,8 +1,11 @@
 {
   "actorSpecification": 1,
   "name": "solana-token-rug-checker",
-  "title": "Solana Token Rug Checker & Meme Coin Security API",
-  "description": "Batch audit Solana SPL tokens & Pump.fun/Raydium meme coins in seconds: checks mint & freeze authority, RugCheck risk flags, top-10 holder concentration, live Solana DEX liquidity & 24h buy/sell ratio, returning a 0-100 risk score and SAFE / CAUTION / HIGH_RISK / RUG_ALERT verdict.",
+  "title": "Solana Token Rug Checker ($4/1k) — Pump.fun & Raydium API",
+  "description": "Batch audit Solana SPL tokens & Pump.fun/Raydium/Meteora meme coins at $4.00 / 1,000 tokens: checks mint & freeze authority, RugCheck risk flags, holder concentration, live Solana DEX liquidity, executionGuard (maxSafeSwapUsd) & 0-100 SAFE / RUG_ALERT verdict.",
+  "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
   "version": "1.0",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",
