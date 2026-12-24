@@ -57,7 +57,7 @@ if (import.meta.url === entryHref) {
     const limit = Math.max(1, Math.min(20, Number(input.limit) || 8));
     log.info(`Running ${queries.length} search query/queries (category=${category}, payPerEvent=${isPayPerEvent})...`);
     for (const q of queries) {
-      const res = await callBrassPerchIntel("web_search", { query: q, category, limit });
+      const res = await callBrassPerchIntel("web_search", { q, query: q, category, limit });
       const results = Array.isArray(res?.results) ? res.results : [];
       await Actor.pushData({
         query: q,
