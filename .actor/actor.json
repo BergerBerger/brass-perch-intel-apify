@@ -1,8 +1,11 @@
 {
   "actorSpecification": 1,
   "name": "solana-base-crypto-intel",
-  "title": "Solana & Base Token Rug Check, DeFi Yields & Web Search",
-  "description": "Audit Solana SPL & Base/EVM tokens for rug risks, mint/freeze authorities, honeypot bytecode & DEX liquidity; scan live Base/HyperEVM/Arbitrum DeFi yields; check 6-chain EVM portfolios; and run real-time AI agent web search & clean Markdown extraction.",
+  "title": "Solana & Base Token Rug Check, DeFi Yields & Search ($1-$4/1k)",
+  "description": "Audit Solana SPL & Base/EVM tokens for rug risks, mint/freeze authorities, honeypot bytecode, executionGuard & DEX liquidity ($4/1k); scan live Base/HyperEVM/Arbitrum DeFi yields ($2/1k); 8-chain EVM+Solana portfolios ($2.50/1k); 8-source RRF web search ($2.50/1k) & GFM Markdown ($1.50/1k).",
+  "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
   "version": "1.0",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",

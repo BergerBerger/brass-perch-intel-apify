@@ -1,8 +1,11 @@
 {
   "actorSpecification": 1,
   "name": "defi-yield-apy-scanner",
-  "title": "DeFi Stablecoin & Crypto Yield APY Scanner (Base, ETH, L2s)",
-  "description": "Real-time DeFi yield & APY scanner for USDC, USDT, ETH & WHYPE across Base, Ethereum, Arbitrum, Optimism & HyperEVM. Compares live APY %, base vs reward APY, pool TVL USD, stablecoin status, impermanent-loss risk, and non-custodial auto-compounding vaults for AI wealth agents.",
+  "title": "DeFi Stablecoin & Crypto Yield APY Scanner ($2/1k) — Base & ETH",
+  "description": "Real-time DeFi yield & APY scanner ($2.00 / 1,000 scans) for USDC, USDT, ETH & WHYPE across Base, Ethereum, Arbitrum, Optimism & HyperEVM. Compares live APY %, base vs reward APY, pool TVL USD, impermanent-loss risk, and non-custodial auto-compounding vaults for AI wealth agents.",
+  "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
   "version": "1.0",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",
