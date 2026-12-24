@@ -1,0 +1,7 @@
+{
+  "search_completed": {
+    "eventTitle": "8-Source RRF + BM25 AI Web Search & RAG Digest",
+    "eventDescription": "Parallel 8-source real-time search + BM25/RRF ranked JSON results and synthesizedContext RAG digest for 1 query.",
+    "eventPriceUsd": 0.0025
+  }
+}

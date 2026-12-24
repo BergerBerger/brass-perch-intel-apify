@@ -1,0 +1,39 @@
+{
+  "title": "AI Web, News, Dev & Crypto Search API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Search Queries (Batch up to 100)",
+      "type": "array",
+      "description": "One or up to 100 search queries to execute across 8 live web, news, academic, developer, and crypto sources.",
+      "editor": "stringList",
+      "default": [
+        "x402 protocol AI agent micropayments"
+      ],
+      "prefill": [
+        "x402 protocol AI agent micropayments"
+      ]
+    },
+    "category": {
+      "title": "Search Focus Category",
+      "type": "string",
+      "description": "Select web (all sources), news, dev (GitHub/StackOverflow/npm/HN), or crypto (DexScreener + news).",
+      "enum": ["web", "news", "dev", "crypto"],
+      "default": "web",
+      "prefill": "web",
+      "editor": "select"
+    },
+    "limit": {
+      "title": "Max Results per Query",
+      "type": "integer",
+      "description": "Number of ranked results returned per query (1-20).",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 20
+    }
+  },
+  "required": [
+    "queries"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "wallet_scanned": {
+    "eventTitle": "8-Chain EVM or Solana Wallet Portfolio Scan",
+    "eventDescription": "Live multi-chain native + stablecoin/wrapped-asset balance, allocation % & USD valuation scan for 1 EVM (7 chains) or Solana wallet.",
+    "eventPriceUsd": 0.0025
+  }
+}

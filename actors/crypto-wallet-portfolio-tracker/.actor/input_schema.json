@@ -1,0 +1,22 @@
+{
+  "title": "Multi-Chain EVM & Solana Wallet Portfolio API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "wallets": {
+      "title": "EVM (0x...) or Solana (base58) Wallet Addresses (Batch up to 100)",
+      "type": "array",
+      "description": "Pass 1 to 100 0x... EVM wallet addresses (scanned across Base, Ethereum, Arbitrum, Optimism, Polygon, BNB Chain & HyperEVM) and/or base58 Solana wallet addresses.",
+      "editor": "stringList",
+      "default": [
+        "0x18233D560c5C5c49888a8f34c70B2a6953CdFE8e"
+      ],
+      "prefill": [
+        "0x18233D560c5C5c49888a8f34c70B2a6953CdFE8e"
+      ]
+    }
+  },
+  "required": [
+    "wallets"
+  ]
+}
