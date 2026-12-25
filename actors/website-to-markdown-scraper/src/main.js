@@ -106,7 +106,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Enriched and pushed ${pushed} B2B domain record(s).`);
-    await chargeSmartPpe("domain_enriched", "page_extracted", pushed, 0.00095);
+    await chargeSmartPpe("domain_enriched", null, pushed, 0.00095);
   } catch (err) {
     log.error(`B2B Domain Enricher failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

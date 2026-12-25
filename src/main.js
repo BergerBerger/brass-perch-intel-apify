@@ -94,7 +94,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Pushed ${pushed} newly-funded US startup lead(s).`);
-    await chargeSmartPpe("funded_startup_lead", "token_verdict", pushed, 0.004);
+    await chargeSmartPpe("funded_startup_lead", null, pushed, 0.004);
   } catch (err) {
     log.error(`Newly-Funded Startups Actor failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

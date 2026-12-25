@@ -134,7 +134,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Pushed ${pushed} e-commerce store lead profile(s).`);
-    await chargeSmartPpe("store_profiled", "evm_token_audit", pushed, 0.0035);
+    await chargeSmartPpe("store_profiled", null, pushed, 0.0035);
   } catch (err) {
     log.error(`Store Profiler failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

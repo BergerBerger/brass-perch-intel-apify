@@ -1,6 +1,6 @@
 {
   "actorSpecification": 1,
-  "name": "evm-honeypot-token-scanner",
+  "name": "shopify-woocommerce-store-leads-scraper",
   "title": "Shopify & WooCommerce Store Leads & Apps Scraper ($3.50/1k)",
   "description": "Profile Shopify & WooCommerce stores ($3.50/1k) or query pre-indexed stores by installed app (Klaviyo, Recharge, Gorgias, Triple Whale, Attentive). Returns live SKU counts, min/median/max product pricing, Shopify Plus status, 45+ apps/pixels, verified B2B emails & MX provider.",
   "categories": ["LEAD_GENERATION", "ECOMMERCE", "AI", "AUTOMATION"],
