@@ -6,7 +6,7 @@
   "categories": ["LEAD_GENERATION", "AI", "DEVELOPER_TOOLS", "AUTOMATION"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
-  "version": "2.0",
+  "version": "1.0",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",
   "readme": "../README.md",
