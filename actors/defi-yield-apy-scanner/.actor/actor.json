@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "defi-yield-apy-scanner",
-  "title": "DeFi Stablecoin & Crypto Yield APY Scanner ($2/1k) — Base & ETH",
+  "title": "DefiLlama, HyperEVM & Base DeFi Yield APY Scanner ($2/1k)",
   "description": "Real-time DeFi yield & APY scanner ($2.00 / 1,000 scans) for USDC, USDT, ETH & WHYPE across Base, Ethereum, Arbitrum, Optimism & HyperEVM. Compares live APY %, base vs reward APY, pool TVL USD, impermanent-loss risk, and non-custodial auto-compounding vaults for AI wealth agents.",
   "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
   "minMemoryMbytes": 128,

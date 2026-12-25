@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "solana-token-rug-checker",
-  "title": "Solana Token Rug Checker ($4/1k) — Pump.fun & Raydium API",
+  "title": "Pump.fun, DexScreener & Solana Token Rug Checker API ($4/1k)",
   "description": "Batch audit Solana SPL tokens & Pump.fun/Raydium/Meteora meme coins at $4.00 / 1,000 tokens: checks mint & freeze authority, RugCheck risk flags, holder concentration, live Solana DEX liquidity, executionGuard (maxSafeSwapUsd) & 0-100 SAFE / RUG_ALERT verdict.",
   "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
   "minMemoryMbytes": 128,
