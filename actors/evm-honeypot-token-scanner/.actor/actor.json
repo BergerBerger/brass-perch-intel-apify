@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "evm-honeypot-token-scanner",
-  "title": "Base & Ethereum Honeypot Detector ($4/1k) — Token Security API",
+  "title": "Base, Ethereum & BNB Honeypot Detector — ERC20 Security ($4/1k)",
   "description": "Batch scan ERC-20 token contracts across Base, Ethereum, Arbitrum, Optimism, Polygon & BNB Chain ($4.00 / 1,000 audits) for honeypot sell blocks, hidden mint/blacklist/pause bytecode selectors, proxy ownership, live DEX liquidity, executionGuard & 0-100 SAFE / HIGH_RISK verdict.",
   "categories": ["AI", "DEVELOPER_TOOLS", "AUTOMATION"],
   "minMemoryMbytes": 128,
