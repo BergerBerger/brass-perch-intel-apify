@@ -1,6 +1,6 @@
 {
   "actorSpecification": 1,
-  "name": "solana-token-rug-checker",
+  "name": "app-store-shopify-churn-reviews-scraper",
   "title": "App Store & Shopify App Churn Reviews Lead Scraper ($0.40/1k)",
   "description": "Scrape multi-country Apple iOS App Store customer reviews OR Shopify App Store 1-2 star churn reviews ($0.40/1k reviews). Classifies churn intent (pricing, bugs, support) and auto-resolves churning Shopify merchant names into verified store domains, B2B emails, SKU pricing & apps.",
   "categories": ["LEAD_GENERATION", "ECOMMERCE", "AI", "AUTOMATION"],

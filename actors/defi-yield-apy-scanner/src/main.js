@@ -128,7 +128,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Pushed ${pushed} verified ATS B2B record(s) to dataset.`);
-    await chargeSmartPpe("job_scraped", "yield_scan", pushed, 0.0018);
+    await chargeSmartPpe("job_scraped", null, pushed, 0.0018);
   } catch (err) {
     log.error(`ATS Jobs Actor failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

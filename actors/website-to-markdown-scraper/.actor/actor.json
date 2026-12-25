@@ -1,6 +1,6 @@
 {
   "actorSpecification": 1,
-  "name": "website-to-markdown-scraper",
+  "name": "b2b-website-contact-email-tech-stack-scraper",
   "title": "B2B Website Contact, Email & Tech Stack Scraper ($0.95/1k)",
   "description": "Extract verified B2B emails (including Cloudflare cfemail decoding), phone numbers, social links, 1.1.1.1 DoH MX/SPF/DMARC deliverability, 35+ DNS TXT enterprise SaaS contracts (OpenAI, Anthropic, Stripe, HubSpot, Klaviyo), ATS career board links & clean LLM Markdown ($0.95/1k).",
   "categories": ["LEAD_GENERATION", "AI", "DEVELOPER_TOOLS", "AUTOMATION"],

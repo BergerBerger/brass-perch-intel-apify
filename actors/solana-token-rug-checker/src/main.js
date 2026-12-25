@@ -182,7 +182,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Pushed ${pushed} app review / churn lead record(s).`);
-    await chargeSmartPpe("review_scraped", "solana_token_audit", pushed, 0.0004);
+    await chargeSmartPpe("review_scraped", null, pushed, 0.0004);
   } catch (err) {
     log.error(`App Churn Reviews Scraper failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

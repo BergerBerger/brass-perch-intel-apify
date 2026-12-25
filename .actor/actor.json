@@ -1,6 +1,6 @@
 {
   "actorSpecification": 1,
-  "name": "solana-base-crypto-intel",
+  "name": "sec-form-d-newly-funded-startups-leads",
   "title": "Newly-Funded Startups Leads Scraper — SEC Form D ($4.00/1k)",
   "description": "Find newly-funded US startups from real-time SEC EDGAR Form D venture/seed filings ($4.00/1k leads). Extracts USD amount raised, executive officers, HQ city/state & phone, and auto-resolves each company's official website domain, verified B2B emails, MX provider & DNS SaaS stack.",
   "categories": ["LEAD_GENERATION", "FINANCE", "AI", "AUTOMATION"],
