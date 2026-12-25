@@ -1,32 +1,7 @@
 {
-  "token_verdict": {
-    "eventTitle": "Token Rug & Security Verdict (Solana SPL / Base / EVM)",
-    "eventDescription": "Complete rug-check, mint/freeze authority, EVM honeypot selector scan, holder concentration, executionGuard & live DEX liquidity verdict for 1 token.",
+  "funded_startup_lead": {
+    "eventTitle": "Newly-Funded US Startup Lead (SEC Form D + Domain & Verified Emails)",
+    "eventDescription": "1 verified SEC Form D startup raise enriched with USD amount sold, C-level executive officers, phone, HQ location, resolved website domain, B2B emails & DNS stack.",
     "eventPriceUsd": 0.004
-  },
-  "defi_yields": {
-    "eventTitle": "Multi-Chain & HyperEVM DeFi Yield Pool Scan",
-    "eventDescription": "Live DeFi APY %, TVL USD, base vs reward APY & IL risk scan across Base, HyperEVM, Arbitrum, Optimism & Ethereum.",
-    "eventPriceUsd": 0.002
-  },
-  "web_search": {
-    "eventTitle": "Real-Time 8-Source Web, News, Dev, Academic & Crypto Search",
-    "eventDescription": "RRF + BM25 ranked search results + synthesized RAG context across HackerNews, GitHub, arXiv, StackOverflow, Reddit, Wikipedia, Google News & DexScreener.",
-    "eventPriceUsd": 0.0025
-  },
-  "url_extract": {
-    "eventTitle": "Webpage to Clean GFM LLM Markdown Extraction",
-    "eventDescription": "Edge fetch + boilerplate-stripped GFM Markdown (code blocks, tables, links, TOC, estimatedTokens), meta/OG tags & JSON-LD for 1 URL.",
-    "eventPriceUsd": 0.0015
-  },
-  "wallet_portfolio": {
-    "eventTitle": "8-Chain EVM + Solana Wallet Portfolio Valuation",
-    "eventDescription": "Native + USDC/USDT/WETH/WBTC/cbBTC/DAI/WHYPE balance, allocation % & live USD valuation scan across 7 EVM chains + Solana Mainnet.",
-    "eventPriceUsd": 0.0025
-  },
-  "multichain_gas": {
-    "eventTitle": "8-Chain EIP-1559 + Solana Gas & Crypto Spot Snapshot",
-    "eventDescription": "Live EIP-1559 + Solana priority fees, native/ERC-20/DEX swap USD costs, routingVerdict & ETH/BTC/SOL/POL/BNB/HYPE/USDC spot prices.",
-    "eventPriceUsd": 0.001
   }
 }

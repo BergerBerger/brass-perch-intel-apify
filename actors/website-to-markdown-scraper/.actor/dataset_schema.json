@@ -1,63 +1,47 @@
 {
   "actorSpecification": 1,
-  "title": "Website to Clean Markdown Scraper for AI Agents & RAG Dataset",
+  "title": "B2B Website Contact, Email & DNS Tech Stack Dataset",
   "fields": {
     "type": "object",
     "properties": {
-      "url": {
-        "type": "string",
-        "description": "Resolved HTTPS URL."
-      },
-      "title": {
-        "type": "string",
-        "description": "Extracted page title."
-      },
-      "description": {
-        "type": "string",
-        "description": "Meta or OpenGraph page summary."
-      },
-      "markdownChars": {
-        "type": "number",
-        "description": "Character length of clean Markdown output."
-      },
-      "linksCount": {
-        "type": "number",
-        "description": "Number of extracted outbound/internal links."
-      },
-      "markdown": {
-        "type": "string",
-        "description": "Clean LLM-ready Markdown body."
-      },
-      "extractedAt": {
-        "type": "string",
-        "description": "ISO-8601 UTC extraction timestamp."
-      }
+      "domain": { "type": "string", "description": "Normalized root business domain." },
+      "companyName": { "type": "string", "description": "Resolved organization name." },
+      "primaryEmail": { "type": ["string", "null"], "description": "Highest-priority B2B contact email on the domain." },
+      "verifiedEmails": { "type": "array", "description": "All clean B2B emails extracted across /, /contact, /about & /privacy (including decoded Cloudflare data-cfemail)." },
+      "phones": { "type": "array", "description": "Extracted business phone numbers." },
+      "socials": { "type": "object", "description": "Social profile URLs (LinkedIn, X/Twitter, GitHub, YouTube, Instagram, TikTok)." },
+      "deliverableMx": { "type": "boolean", "description": "True if domain has live DNS MX mail servers." },
+      "mxProvider": { "type": ["string", "null"], "description": "Classified email provider (Google Workspace, Microsoft 365, ProtonMail, Mimecast, Proofpoint, etc.)." },
+      "hasSpf": { "type": "boolean", "description": "True if domain publishes SPF TXT record." },
+      "hasDmarc": { "type": "boolean", "description": "True if _dmarc TXT policy is configured." },
+      "dnsTxtVerifiedSaas": { "type": "array", "description": "Paid enterprise SaaS contracts proven via DNS TXT domain verification (OpenAI, Anthropic, Stripe, Atlassian, HubSpot, Klaviyo, Salesforce, etc.)." },
+      "frontendAndAnalytics": { "type": "array", "description": "Frontend frameworks, pixels & analytics SDKs detected in HTML." },
+      "atsBoard": { "type": ["string", "null"], "description": "Detected employer ATS board key (e.g. ashby:linear, greenhouse:stripe)." },
+      "title": { "type": "string", "description": "Homepage title." },
+      "description": { "type": "string", "description": "Meta description." },
+      "markdown": { "type": "string", "description": "Clean GFM Markdown preview for LLM/RAG personalization." },
+      "enrichedAt": { "type": "string", "description": "ISO-8601 enrichment timestamp." }
     },
-    "required": [
-      "url",
-      "title",
-      "description",
-      "markdownChars",
-      "linksCount",
-      "markdown",
-      "extractedAt"
-    ]
+    "required": ["domain", "companyName", "verifiedEmails", "deliverableMx", "dnsTxtVerifiedSaas", "enrichedAt"]
   },
   "views": {
     "overview": {
-      "title": "Results Overview",
+      "title": "B2B Contacts & DNS Stack",
       "transformation": {
         "fields": [
-          "url",
-          "title",
-          "markdownChars",
-          "linksCount",
-          "description"
+          "domain",
+          "companyName",
+          "primaryEmail",
+          "verifiedEmails",
+          "phones",
+          "mxProvider",
+          "deliverableMx",
+          "dnsTxtVerifiedSaas",
+          "frontendAndAnalytics",
+          "atsBoard"
         ]
       },
-      "display": {
-        "component": "table"
-      }
+      "display": { "component": "table" }
     }
   }
 }

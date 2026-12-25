@@ -1,17 +1,17 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "DeFi Stablecoin & Crypto Yield APY Scanner (Base, ETH, L2s) Output",
-  "description": "Real-time DeFi yield & APY scanner for USDC, USDT, ETH & WHYPE across Base, Ethereum, Arbitrum, Optimism & HyperEVM. Compares live APY %, base vs reward APY, pool TVL USD, stablecoin status, impermanent-loss risk, and non-custodial auto-compounding vaults for AI wealth agents.",
+  "title": "Direct Career-Site ATS Jobs & B2B Hiring Signals Output",
+  "description": "Normalized open ATS jobs or company-level B2B hiring signals across Greenhouse, Ashby, Lever, SmartRecruiters, Workable & Recruitee, pre-joined with verified domain emails & DNS tech stack.",
   "type": "object",
   "properties": {
     "results": {
       "type": "string",
-      "title": "Results Dataset",
+      "title": "ATS Jobs & Hiring Signals Dataset",
       "template": "{{links.apiDefaultDatasetUrl}}/items"
     },
     "overview": {
       "type": "string",
-      "title": "Results Overview Table",
+      "title": "Overview Table",
       "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
     }
   }

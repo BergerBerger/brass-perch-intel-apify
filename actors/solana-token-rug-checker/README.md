@@ -1,20 +1,36 @@
-# Solana Token Rug Checker & Meme Coin Security API
+# Apple App Store & Shopify App `1–2★` Churn Reviews Lead Scraper (`$0.40 / 1,000` reviews)
 
-Batch-audit **Solana SPL tokens** (Raydium, Pump.fun, Meteora, Orca, Jupiter) in one API call or AI agent workflow.
+Two high-ROI voice-of-customer & competitor-poaching workflows in one ultra-fast, zero-proxy Actor at **`$0.40 / 1,000` reviews**:
 
-## What Every Audit Checks On-Chain
-- **SPL Mint Binary Header (82-byte Solana account decode):** Exact `decimals`, raw supply, `mintAuthority` (renounced vs active), and `freezeAuthority` (renounced vs active).
-- **RugCheck & Holder Concentration:** Top-10 holder concentration `%` and protocol danger flags.
-- **Live Solana DEX Liquidity & Flow:** Total USD liquidity, 24h volume, FDV, and 24h buy/sell transaction ratio.
-- **Clear Verdict:** `SAFE`, `CAUTION`, `HIGH_RISK`, or `RUG_ALERT` plus a `0–100` risk score.
+1. **Multi-Country Apple iOS App Store Reviews (`platform: "ios"`):**
+   - Search by app name (`"ChatGPT"`, `"Slack"`, `"Shopify"`, `"Duolingo"`) or numeric `appId` across up to 5 ISO countries in parallel (`us,gb,ca,au,de`).
+   - Returns structured JSON reviews (`rating`, `title`, `reviewText`, `version`, `author`, `country`, `updatedAt`) plus app-level `averageUserRating` & `userRatingCount`.
+   - Tags every review with automated churn signals (`pricing_complaint`, `bug_or_reliability`, `support_failure`, `active_churn_intent`).
 
-## Example Input
+2. **Shopify App Store `1–2★` Competitor Churn -> Verified Store Lead Resolver (`platform: "shopify_app"`):**
+   - Point at any competitor's Shopify App slug (`"klaviyo-email-marketing"`, `"gorgias"`, `"yotpo-social-reviews"`, `"recharge-subscriptions"`).
+   - Scrapes recent `1★` and `2★` merchant reviews (including how many years the store used the app and why they're angry), then **automatically resolves the merchant's store name into their live Shopify domain, verified B2B contact emails, catalog SKU count, median price, and installed app stack** so your sales team can reach out the same day they churn.
+
+## Example Input (Multi-Country iOS Reviews)
+
 ```json
 {
-  "mints": [
-    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-  ]
+  "platform": "ios",
+  "appQuery": "ChatGPT",
+  "countries": "us,gb,ca",
+  "maxRating": 5,
+  "limit": 25
 }
 ```
 
-> **Ultra-Competitive `$4.00 / 1,000` Audits (`$0.004`/token) · Pay-Per-Event Guarantee:** Charged **only** after a verified `200 OK` audit item is written to your dataset.
+## Example Input (Shopify Competitor Churn Poaching)
+
+```json
+{
+  "platform": "shopify_app",
+  "appSlug": "klaviyo-email-marketing",
+  "maxRating": 2,
+  "resolveLeads": true,
+  "limit": 15
+}
+```

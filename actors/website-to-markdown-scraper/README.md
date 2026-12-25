@@ -1,8 +1,22 @@
-# Website to Clean Markdown Scraper for AI Agents & RAG
+# B2B Website Contact, Email, DNS Tech-Stack & Markdown Scraper (`$0.95 / 1,000` domains)
 
-Fast, ultra-low-cost **URL-to-Markdown** converter built for **RAG pipelines, Claude, ChatGPT, LangChain, CrewAI, and MCP agents**.
+Turn any list of company domains or URLs into **sales-ready B2B enrichment records** in one pass — **verified emails (including Cloudflare `data-cfemail` XOR decoding), phone numbers, social profiles, `1.1.1.1` DNS-over-HTTPS `MX`/`SPF`/`DMARC` deliverability, `35+` DNS `TXT`-verified paid SaaS contracts, detected ATS career boards, and clean LLM Markdown** for cold-email personalization.
 
-## Features
-- **Clean Token-Efficient Markdown:** Strips scripts, styles, cookie banners, and noisy DOM chrome while preserving headings, tables, code blocks, and lists.
-- **Rich Structured Metadata:** Extracts `title`, meta/OpenGraph description, JSON-LD schema objects, and clean links.
-- **Batch Ready:** Convert 1 to 100 URLs in a single run at **`$1.50 / 1,000` pages (`$0.0015`/page)** — charged **only** on successful `200 OK` extractions.
+Priced at **`$0.95 / 1,000` domains** (`< $0.001` per company) — built as a fast, zero-proxy drop-in enrichment block for **Clay, n8n, Make, Zapier, and AI SDR agents**.
+
+## What Makes This Superior to Basic Contact Scrapers
+
+1. **Multi-Page Smart Crawl (`/`, `/contact`, `/about`, `/privacy` / `/impressum`):** Automatically discovers and crawls legal/GDPR privacy & contact pages where real corporate emails (`privacy@`, `hello@`, `sales@`, `founders@`) live even when hidden from the homepage.
+2. **Cloudflare `data-cfemail` Hex Decoder:** Decodes XOR-obfuscated `[email protected]` addresses that naive regex scrapers miss completely.
+3. **DNS `TXT` Paid Enterprise SaaS Fingerprinting (`35+` Vendors):** Reads public DNS `TXT` domain-verification records via `1.1.1.1` DoH to prove **active paid enterprise contracts** invisible to HTML/Wappalyzer scrapers:
+   - `OpenAI Enterprise`, `Anthropic Claude Enterprise`, `Stripe`, `Atlassian`, `HubSpot`, `Salesforce`, `Klaviyo`, `Notion`, `Slack`, `Linear`, `Figma`, `Okta`, `1Password`, `DocuSign`, `Zendesk`, `Intercom`, `Zoom`, `SendGrid`, `Postmark`, `Customer.io`, `Marketo`, `Google Workspace`, `Microsoft 365`.
+4. **Live `MX` + `SPF` + `DMARC` Deliverability Check:** Classifies mail provider and verifies live `MX` servers before you burn sender reputation.
+5. **Clean GFM Markdown Preview Included:** Every domain record still includes clean boilerplate-stripped Markdown (`markdown`, `title`, `description`) so your LLM agent can write hyper-specific 1-to-1 icebreakers in the same step.
+
+## Example Input
+
+```json
+{
+  "domains": ["linear.app", "posthog.com", "supabase.com", "elevenlabs.io"]
+}
+```

@@ -1,17 +1,17 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Crypto Intel & Web Search Output",
-  "description": "Structured crypto token security verdicts, DeFi yield scans, wallet valuations, web search results, and clean LLM Markdown pages.",
+  "title": "Newly-Funded US Startups Leads (SEC Form D) Output",
+  "description": "Real-time newly-funded US startups from SEC EDGAR Form D filings, enriched with USD amount raised, C-level executive officers, phone, location, auto-resolved corporate domain, verified B2B emails & DNS tech stack.",
   "type": "object",
   "properties": {
     "results": {
       "type": "string",
-      "title": "Results Dataset",
+      "title": "Funded Startup Leads Dataset",
       "template": "{{links.apiDefaultDatasetUrl}}/items"
     },
     "overview": {
       "type": "string",
-      "title": "Results Overview Table",
+      "title": "Newly-Funded Startups Table",
       "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
     }
   }

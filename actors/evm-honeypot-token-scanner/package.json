@@ -1,7 +1,7 @@
 {
-  "name": "evm-honeypot-token-scanner",
-  "version": "1.0.0",
-  "description": "Batch scan ERC-20 token contracts across Base, Ethereum, Arbitrum, Optimism, Polygon & BNB Chain for honeypot sell blocks, hidden mint/blacklist/pause bytecode selectors, unrenounced proxy ownership, live DEX liquidity & FDV, with a 0-100 risk score and SAFE / HIGH_RISK verdict.",
+  "name": "shopify-woocommerce-store-leads-profiler",
+  "version": "2.0.0",
+  "description": "Shopify & WooCommerce Store Leads, Installed Apps, SKU Pricing & Verified B2B Contact Profiler.",
   "type": "module",
   "license": "MIT",
   "main": "src/main.js",

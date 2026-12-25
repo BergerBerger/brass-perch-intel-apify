@@ -1,22 +1,23 @@
 {
-  "title": "Website to Clean Markdown Scraper Input",
+  "title": "B2B Website Contact, Email & DNS Tech Stack Scraper Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "urls": {
-      "title": "Webpage URLs to Convert to Markdown (Batch up to 100)",
+    "domains": {
+      "title": "Business Domains or Website URLs (Batch up to 100)",
       "type": "array",
-      "description": "Public https:// URLs (docs, articles, landing pages, product pages) to convert into clean LLM Markdown.",
+      "description": "Enter 1 to 100 company domains or URLs (e.g. 'linear.app', 'posthog.com', 'https://supabase.com'). Crawls homepage + /contact + /privacy, decodes Cloudflare cfemail protection, checks DoH MX/SPF/DMARC, and fingerprints 35+ DNS TXT SaaS contracts.",
       "editor": "stringList",
-      "default": [
-        "https://example.com"
-      ],
-      "prefill": [
-        "https://example.com"
-      ]
+      "default": ["linear.app", "posthog.com", "supabase.com"],
+      "prefill": ["linear.app", "posthog.com", "supabase.com"],
+      "items": { "type": "string" }
+    },
+    "urls": {
+      "title": "Legacy URLs Alias (Optional)",
+      "type": "array",
+      "description": "Backwards-compatible alias for domains/URLs.",
+      "editor": "stringList",
+      "items": { "type": "string" }
     }
-  },
-  "required": [
-    "urls"
-  ]
+  }
 }

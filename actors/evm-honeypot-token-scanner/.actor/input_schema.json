@@ -1,38 +1,40 @@
 {
-  "title": "Base & Ethereum Honeypot Detector Input",
+  "title": "Shopify & WooCommerce Store Leads & Installed Apps Profiler Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "addresses": {
-      "title": "0x Token Contract Addresses (Batch up to 100)",
+    "domains": {
+      "title": "Store Domains to Live-Profile (Optional — leave empty to search indexed stores)",
       "type": "array",
-      "description": "ERC-20 / BEP-20 0x... token contract addresses to scan.",
+      "description": "Enter 1 to 100 Shopify or WooCommerce store domains/URLs (e.g. 'gymshark.com', 'allbirds.com', 'brooklinen.com') to live-profile catalog SKU pricing, Shopify Plus, 45+ installed apps & verified B2B emails. Leave empty to search pre-indexed D1 stores by Installed App below.",
       "editor": "stringList",
-      "default": [
-        "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
-      ],
-      "prefill": [
-        "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
-      ]
+      "default": ["gymshark.com", "allbirds.com", "brooklinen.com"],
+      "prefill": ["gymshark.com", "allbirds.com", "brooklinen.com"],
+      "items": { "type": "string" }
     },
-    "chain": {
-      "title": "EVM Chain",
+    "installedApp": {
+      "title": "Search Indexed Stores by Installed App (when Domains is empty)",
       "type": "string",
-      "description": "Target EVM chain for the token contracts.",
-      "enum": [
-        "base",
-        "ethereum",
-        "arbitrum",
-        "optimism",
-        "polygon",
-        "bsc"
-      ],
-      "default": "base",
-      "prefill": "base",
+      "description": "Filter pre-indexed e-commerce stores using a specific app or pixel (e.g. 'Klaviyo', 'Recharge', 'Gorgias', 'Yotpo', 'Judge.me', 'Triple Whale', 'Attentive', 'Afterpay', 'Meta Pixel').",
+      "default": "",
+      "editor": "textfield"
+    },
+    "platform": {
+      "title": "Platform Filter (Indexed Search Mode)",
+      "type": "string",
+      "description": "Optional platform filter when querying pre-indexed stores.",
+      "enum": ["", "shopify", "woocommerce"],
+      "enumTitles": ["All Platforms", "Shopify Only", "WooCommerce Only"],
+      "default": "",
       "editor": "select"
+    },
+    "limit": {
+      "title": "Max Stores (Indexed Search Mode)",
+      "type": "integer",
+      "description": "Maximum number of indexed stores to return when Domains is empty (1..100).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
     }
-  },
-  "required": [
-    "addresses"
-  ]
+  }
 }

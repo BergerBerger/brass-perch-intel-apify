@@ -1,7 +1,7 @@
 {
-  "page_extracted": {
-    "eventTitle": "Webpage to Clean GFM LLM Markdown Extraction",
-    "eventDescription": "Edge fetch + boilerplate-stripped GFM Markdown (code blocks, tables, TOC, estimatedTokens), meta/OG tags, JSON-LD & links for 1 URL.",
-    "eventPriceUsd": 0.0015
+  "domain_enriched": {
+    "eventTitle": "B2B Domain Contacts, DoH MX & DNS Tech Stack Enrichment",
+    "eventDescription": "Verified B2B contact emails (cfemail decoded), phones, socials, DoH MX/SPF/DMARC deliverability, 35+ DNS TXT SaaS contracts & clean Markdown for 1 domain.",
+    "eventPriceUsd": 0.00095
   }
 }

@@ -1,7 +1,7 @@
 {
-  "name": "website-to-markdown-scraper",
-  "version": "1.0.0",
-  "description": "Convert any webpage or documentation URL into clean, LLM-ready Markdown for RAG pipelines, Claude, ChatGPT & AI agents. Strips nav/ads/boilerplate at the Cloudflare edge and extracts title, meta/OG tags, JSON-LD structured data, word count, and outbound links.",
+  "name": "b2b-website-contact-dns-stack-scraper",
+  "version": "2.0.0",
+  "description": "B2B Website Contact, Email (Cloudflare cfemail decoded), DoH MX Deliverability, 35+ DNS TXT Enterprise SaaS-Stack & Clean LLM Markdown Scraper.",
   "type": "module",
   "license": "MIT",
   "main": "src/main.js",
