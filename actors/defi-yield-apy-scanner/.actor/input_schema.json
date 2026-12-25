@@ -1,38 +1,66 @@
 {
-  "title": "DeFi Stablecoin & Crypto Yield APY Scanner Input",
+  "title": "Direct Career-Site ATS Jobs & B2B Hiring Signals Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "symbol": {
-      "title": "Asset Symbol Filter",
+    "query": {
+      "title": "Role, Keyword, or Company Filter",
       "type": "string",
-      "description": "Token symbol to scan yields for (e.g. USDC, USDT, ETH, WHYPE, ALL).",
-      "default": "USDC",
-      "prefill": "USDC",
+      "description": "Filter open ATS roles by title, department, company, or keyword (e.g. 'Engineer', 'Account Executive', 'Data', 'Security'). Leave empty to return all matching open roles.",
+      "default": "Engineer",
+      "prefill": "Engineer",
       "editor": "textfield"
     },
-    "chain": {
-      "title": "Blockchain Filter",
+    "techSkill": {
+      "title": "Tech Stack / Buying-Intent Keyword",
       "type": "string",
-      "description": "Select All chains or filter to a specific L1/L2 (Base, HyperEVM, Arbitrum, Optimism, Ethereum).",
-      "enum": [
-        "All",
-        "Base",
-        "HyperEVM",
-        "Arbitrum",
-        "Optimism",
-        "Ethereum"
-      ],
-      "default": "All",
-      "prefill": "All",
+      "description": "Optional tech stack or compliance tag detected inside job descriptions (e.g. 'Python', 'TypeScript', 'Snowflake', 'Kubernetes', 'SOC 2', 'HubSpot', 'Salesforce', 'Rust').",
+      "default": "",
+      "editor": "textfield"
+    },
+    "boards": {
+      "title": "Direct ATS Boards to Live-Poll (Optional)",
+      "type": "array",
+      "description": "Optional list of employer ATS board slugs to poll live before querying (e.g. 'ashby:linear', 'greenhouse:anthropic', 'greenhouse:cloudflare', 'lever:plaid', 'workable:slug', 'smartrecruiters:slug', 'recruitee:slug'). Leave empty to search the continuously-indexed D1 ATS graph.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "remoteOnly": {
+      "title": "Remote Roles Only",
+      "type": "boolean",
+      "description": "When enabled, returns only remote-eligible jobs.",
+      "default": false
+    },
+    "minSalaryUsd": {
+      "title": "Minimum Annual USD Salary",
+      "type": "integer",
+      "description": "Filter to jobs advertising at least this annualized USD compensation (0 = include roles without disclosed salary).",
+      "default": 0,
+      "minimum": 0
+    },
+    "postedWithinHours": {
+      "title": "First Seen Within Hours (0 = Any)",
+      "type": "integer",
+      "description": "Only return jobs first observed on the employer's ATS within the last N hours (0 = all currently open roles).",
+      "default": 0,
+      "minimum": 0
+    },
+    "mode": {
+      "title": "Output Mode",
+      "type": "string",
+      "description": "Choose 'jobs' (1 row per open job) or 'hiring_signals' (1 row per hiring company with open role velocity, tech stack & verified B2B emails).",
+      "enum": ["jobs", "hiring_signals"],
+      "enumTitles": ["Individual Open ATS Jobs (1 row / job)", "Company B2B Hiring Signals (1 row / company)"],
+      "default": "jobs",
       "editor": "select"
     },
-    "minTvlUsd": {
-      "title": "Minimum Pool TVL (USD)",
+    "limit": {
+      "title": "Max Results",
       "type": "integer",
-      "description": "Exclude thin pools below this TVL threshold in USD.",
-      "default": 100000,
-      "minimum": 10000
+      "description": "Maximum number of job or company records to return (1..100).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
     }
   }
 }

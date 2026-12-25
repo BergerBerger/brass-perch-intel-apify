@@ -1,8 +1,29 @@
-# Base & Ethereum Honeypot Detector & Token Security API
+# Shopify & WooCommerce Store Leads, Installed Apps & SKU Pricing Scraper (`$3.50 / 1,000` stores)
 
-Batch-scan **ERC-20 / BEP-20 token contracts** across **Base, Ethereum, Arbitrum, Optimism, Polygon, and BNB Chain** before trading or listing.
+Profile any list of **Shopify or WooCommerce domains** — OR query our pre-indexed longitudinal store database by **installed app (`Klaviyo`, `Recharge`, `Gorgias`, `Triple Whale`, `Attentive`, `Yotpo`, `Judge.me`)** — at **`$3.50 / 1,000` stores** (`30%–40%` below legacy `$5.00–$5.50/1k` store lists, with live real-time catalog pricing instead of stale CSV exports).
 
-## What It Detects
-- **Honeypot Orderflow:** Flags tokens with active 24h buys and zero sells.
-- **Dangerous Bytecode Selectors:** Direct EVM `eth_getCode` analysis for `mint`, `blacklist`, `pause`, EIP-1967 / proxy patterns, and unrenounced `owner()`.
-- **Live DEX Liquidity & Execution Guard:** Pulls live pool liquidity USD, 24h volume, FDV, buy/sell counts, `maxSafeSwapUsd`, and `recommendedMaxSlippageBps` at **`$4.00 / 1,000` audits (`$0.004`/token)** — charged **only** on verified `200 OK` scans.
+## Built for DTC Agencies, Shopify App Founders, 3PLs & B2B SaaS Sales
+
+1. **Live Catalog & Price-Point Telemetry:** Queries live `/products.json` (Shopify) and `/wp-json/wc/store/v1/products` (WooCommerce) to compute `skuCountSampled`, `inStockCount`, `minPrice`, `medianPrice`, `avgPrice`, `maxPrice`, `productTypes`, and `newestProductAt`.
+2. **`45+` Installed Apps, Pixels & BNPL Fingerprints:** Detects `Klaviyo`, `Recharge Subscriptions`, `Gorgias Helpdesk`, `Yotpo`, `Judge.me`, `Loox`, `Okendo`, `Stamped.io`, `Smile.io`, `LoyaltyLion`, `Triple Whale`, `Northbeam`, `Elevar`, `Attentive SMS`, `Postscript SMS`, `Rebuy Engine`, `Loop Returns`, `Afterpay`, `Klarna`, `Affirm`, `Shop Pay`, `Meta Pixel`, `TikTok Pixel`, plus `Shopify Plus` indicators.
+3. **Verified Store Decision-Maker & Support Contacts:** Crawls `/`, `/contact`, and `/privacy-policy` (including Cloudflare `data-cfemail` decoding) + `1.1.1.1` DoH `MX` & DNS `TXT` enterprise stack verification.
+4. **Search Indexed Stores by Competitor App:** Leave `domains` empty and pass `"installedApp": "Klaviyo"` (or `"Gorgias"`, `"Shopify"`, etc.) to pull pre-indexed DTC leads immediately.
+
+## Example Input (Live Batch Profiling)
+
+```json
+{
+  "domains": ["gymshark.com", "allbirds.com", "brooklinen.com", "ridge.com"]
+}
+```
+
+## Example Input (Search Stores by Installed App)
+
+```json
+{
+  "domains": [],
+  "installedApp": "Klaviyo",
+  "platform": "shopify",
+  "limit": 25
+}
+```

@@ -1,7 +1,7 @@
 {
-  "evm_token_audit": {
-    "eventTitle": "EVM Token Bytecode & Honeypot Security Audit",
-    "eventDescription": "EVM bytecode selector scan (mint/blacklist/pause/proxy/owner), executionGuard + live DEX liquidity & buy/sell ratio audit for 1 token.",
-    "eventPriceUsd": 0.004
+  "store_profiled": {
+    "eventTitle": "Shopify / WooCommerce Store Lead, App Stack & Catalog Profile",
+    "eventDescription": "Complete e-commerce store profile with SKU count, min/median/max pricing, Shopify Plus flag, 45+ installed apps/pixels & verified B2B contact emails.",
+    "eventPriceUsd": 0.0035
   }
 }

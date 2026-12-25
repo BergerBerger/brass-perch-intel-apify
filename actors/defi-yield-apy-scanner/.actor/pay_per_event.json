@@ -1,7 +1,7 @@
 {
-  "yield_scan": {
-    "eventTitle": "Multi-Chain DeFi Yield & APY Scan",
-    "eventDescription": "Live ranked DeFi yield pools with APY %, base/reward split, TVL USD & IL risk across Base, Ethereum, Arbitrum, Optimism & HyperEVM.",
-    "eventPriceUsd": 0.002
+  "job_scraped": {
+    "eventTitle": "Direct ATS Job or Company Hiring Signal Record",
+    "eventDescription": "1 direct career-site job or aggregated B2B hiring-signal company record enriched with normalized USD salary, tech stack keywords & verified domain contacts.",
+    "eventPriceUsd": 0.0018
   }
 }

@@ -4,12 +4,12 @@ import { Actor, log } from "apify";
 
 const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/intel";
 
-export async function callBrassPerchIntel(toolName, args) {
+export async function callBrassPerchB2b(toolName, args) {
   const apiKey = (process.env.BRASS_PERCH_API_KEY || "").trim();
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerch-Apify-Specialist/1.0 (+https://brassperch.com/intel)",
+    "User-Agent": "BrassPerchLabs-Apify-DomainEnricher/2.0 (+https://brassperch.com/intel)",
   };
   const cleanArgs = { ...args };
   if (apiKey) {
@@ -26,52 +26,89 @@ export async function callBrassPerchIntel(toolName, args) {
       params: { name: toolName, arguments: cleanArgs },
     }),
   });
-  if (!res.ok) throw new Error(`Upstream MCP HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`Upstream B2B Graph HTTP ${res.status}`);
   const rpc = await res.json();
   if (rpc?.error) throw new Error(rpc.error.message || JSON.stringify(rpc.error));
   const isErr = Boolean(rpc?.result?.isError);
   const textBlock = (rpc?.result?.content || []).find((c) => c.type === "text")?.text || "{}";
-  let parsed;
-  try {
-    parsed = JSON.parse(textBlock);
-  } catch {
-    throw new Error(textBlock.slice(0, 240));
-  }
+  const parsed = JSON.parse(textBlock);
   if (isErr || parsed?.error || parsed?.paymentRequired) {
     throw new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
   }
   return parsed;
 }
 
+async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPricePerItemUsd) {
+  if (!itemCount || itemCount <= 0) return;
+  const info = Actor.getChargingManager?.()?.getPricingInfo?.();
+  if (!info?.isPayPerEvent) return;
+  const prices = info.perEventPrices || {};
+  if ("apify-default-dataset-item" in prices) return;
+  const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
+  const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
+  if (!chosen) return;
+  const unitPrice = prices[chosen] || targetPricePerItemUsd;
+  const count = Math.max(1, Math.round((itemCount * targetPricePerItemUsd) / unitPrice));
+  await Actor.charge({ eventName: chosen, count });
+}
 
 const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
 if (import.meta.url === entryHref) {
   await Actor.init();
   try {
     const input = (await Actor.getInput()) || {};
-    const isPayPerEvent = Boolean(Actor.getChargingManager?.()?.getPricingInfo?.()?.isPayPerEvent);
-    log.info("Starting website-to-markdown-scraper (payPerEvent=" + isPayPerEvent + ")...");
-    const urls = Array.isArray(input.urls) && input.urls.length ? input.urls : ["https://example.com"];
-for (const raw of urls.slice(0, 100)) {
-  const url = String(raw || "").trim();
-  if (!url) continue;
-  const res = await callBrassPerchIntel("url_extract", { url });
-  const ex = res?.extracted || res;
-  const md = String(ex?.markdown || "");
-  const links = Array.isArray(ex?.links) ? ex.links : [];
-  await Actor.pushData({
-    url: String(ex?.url || url),
-    title: String(ex?.title || url),
-    description: String(ex?.description || ex?.openGraph?.description || ""),
-    markdownChars: md.length,
-    linksCount: links.length,
-    markdown: md,
-    extractedAt: new Date().toISOString(),
-  });
-  if (isPayPerEvent) await Actor.charge({ eventName: "page_extracted", count: 1 });
-}
+    const rawList = [
+      ...(Array.isArray(input.domains) ? input.domains : []),
+      ...(Array.isArray(input.urls) ? input.urls : []),
+      ...(input.domain ? [input.domain] : []),
+      ...(input.url ? [input.url] : []),
+    ]
+      .map((s) => String(s || "").trim())
+      .filter(Boolean);
+    const targets = [...new Set(rawList.length ? rawList : ["linear.app", "posthog.com", "supabase.com"])].slice(0, 100);
+
+    log.info(`Enriching ${targets.length} B2B domain(s) (contacts + cfemail decode + DoH MX/TXT SaaS stack + Markdown)...`);
+    let pushed = 0;
+
+    for (const target of targets) {
+      try {
+        const d = await callBrassPerchB2b("b2b_domain_enrich", { domain: target });
+        await Actor.pushData({
+          domain: d.domain,
+          companyName: d.companyName || d.domain,
+          primaryEmail: d.contacts?.primaryEmail || null,
+          verifiedEmails: d.contacts?.verifiedEmails || [],
+          emailCount: d.contacts?.emailCount ?? 0,
+          phones: d.contacts?.phones || [],
+          socials: d.contacts?.socials || {},
+          deliverableMx: Boolean(d.emailDeliverability?.deliverableMx),
+          mxProvider: d.emailDeliverability?.mxProvider || null,
+          mxRecords: d.emailDeliverability?.mxRecords || [],
+          hasSpf: Boolean(d.emailDeliverability?.hasSpf),
+          hasDmarc: Boolean(d.emailDeliverability?.hasDmarc),
+          dnsTxtVerifiedSaas: d.enterpriseTechStack?.dnsTxtVerifiedSaas || [],
+          frontendAndAnalytics: d.enterpriseTechStack?.frontendAndAnalytics || [],
+          stackAddedSinceLastScan: d.enterpriseTechStack?.stackAddedSinceLastScan || [],
+          stackRemovedSinceLastScan: d.enterpriseTechStack?.stackRemovedSinceLastScan || [],
+          atsBoard: d.detectedAtsBoard?.boardKey || null,
+          country: d.country || null,
+          pagesCrawled: d.pagesCrawled || 1,
+          title: d.title || "",
+          description: d.description || "",
+          markdown: d.markdownPreview || "",
+          url: `https://${d.domain}/`,
+          enrichedAt: d.enrichedAt || new Date().toISOString(),
+        });
+        pushed++;
+      } catch (itemErr) {
+        log.warning(`Skipped '${target}': ${itemErr?.message || itemErr}`);
+      }
+    }
+
+    log.info(`Enriched and pushed ${pushed} B2B domain record(s).`);
+    await chargeSmartPpe("domain_enriched", "page_extracted", pushed, 0.00095);
   } catch (err) {
-    log.error("Execution failed: " + (err?.message || err));
+    log.error(`B2B Domain Enricher failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));
   } finally {
     await Actor.exit();

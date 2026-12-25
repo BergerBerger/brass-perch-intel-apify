@@ -1,7 +1,7 @@
 {
-  "name": "solana-token-rug-checker",
-  "version": "1.0.0",
-  "description": "Batch audit Solana SPL tokens & Pump.fun/Raydium meme coins in seconds: checks mint & freeze authority, RugCheck risk flags, top-10 holder concentration, live Solana DEX liquidity & 24h buy/sell ratio, returning a 0-100 risk score and SAFE / CAUTION / HIGH_RISK / RUG_ALERT verdict.",
+  "name": "app-store-shopify-churn-reviews-leads",
+  "version": "2.0.0",
+  "description": "Apple iOS App Store Multi-Country Reviews & Shopify App 1-2 Star Churn Reviews -> Verified Store Lead Resolver.",
   "type": "module",
   "license": "MIT",
   "main": "src/main.js",

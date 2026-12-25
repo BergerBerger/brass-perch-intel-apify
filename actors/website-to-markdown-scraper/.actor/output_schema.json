@@ -1,17 +1,17 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Website to Clean Markdown Scraper for AI Agents & RAG Output",
-  "description": "Convert any webpage or documentation URL into clean, LLM-ready Markdown for RAG pipelines, Claude, ChatGPT & AI agents. Strips nav/ads/boilerplate at the Cloudflare edge and extracts title, meta/OG tags, JSON-LD structured data, word count, and outbound links.",
+  "title": "B2B Website Contact, Email & DNS Tech Stack Output",
+  "description": "Verified B2B contact emails (Cloudflare cfemail decoded), phones, socials, 1.1.1.1 DoH MX/SPF/DMARC email deliverability, 35+ DNS TXT enterprise SaaS contracts, detected ATS job board & clean LLM Markdown.",
   "type": "object",
   "properties": {
     "results": {
       "type": "string",
-      "title": "Results Dataset",
+      "title": "Enriched B2B Domains Dataset",
       "template": "{{links.apiDefaultDatasetUrl}}/items"
     },
     "overview": {
       "type": "string",
-      "title": "Results Overview Table",
+      "title": "B2B Contacts & Stack Overview",
       "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
     }
   }

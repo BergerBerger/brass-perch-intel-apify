@@ -1,22 +1,69 @@
 {
-  "title": "Solana Token Rug Checker Input",
+  "title": "Apple App Store & Shopify App Churn Reviews Lead Scraper Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "mints": {
-      "title": "Solana SPL Token Mint Addresses (Batch up to 100)",
-      "type": "array",
-      "description": "Base58 Solana SPL token mint addresses to audit (e.g. Pump.fun, Raydium, Meteora, Orca tokens).",
-      "editor": "stringList",
-      "default": [
-        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-      ],
-      "prefill": [
-        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-      ]
+    "platform": {
+      "title": "Review Source Platform",
+      "type": "string",
+      "description": "Select 'ios' for multi-country Apple iOS App Store customer reviews, or 'shopify_app' for 1-2 star Shopify App Store churn reviews auto-resolved into merchant store domains & B2B emails.",
+      "enum": ["ios", "shopify_app"],
+      "enumTitles": ["Apple iOS App Store (Multi-Country Reviews)", "Shopify App Store (1-2★ Churn -> Store Lead Resolver)"],
+      "default": "ios",
+      "editor": "select"
+    },
+    "appQuery": {
+      "title": "Apple iOS App Search Term (for iOS mode)",
+      "type": "string",
+      "description": "App name to search on the Apple iOS App Store (e.g. 'ChatGPT', 'Slack', 'Shopify', 'Duolingo'). Ignored if numeric App ID is provided.",
+      "default": "ChatGPT",
+      "prefill": "ChatGPT",
+      "editor": "textfield"
+    },
+    "appId": {
+      "title": "Apple Numeric App ID (Optional)",
+      "type": "string",
+      "description": "Exact numeric Apple iOS App Store ID (e.g. '6448311069' for ChatGPT, '618783545' for Slack).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "countries": {
+      "title": "ISO Country Codes (for iOS mode)",
+      "type": "string",
+      "description": "Comma-separated 2-letter ISO country codes to scan in parallel (up to 5, e.g. 'us,gb,ca,au,de').",
+      "default": "us,gb,ca",
+      "prefill": "us,gb,ca",
+      "editor": "textfield"
+    },
+    "appSlug": {
+      "title": "Shopify App Slug (for Shopify App Churn mode)",
+      "type": "string",
+      "description": "Slug from apps.shopify.com/<slug> (e.g. 'klaviyo-email-marketing', 'gorgias', 'yotpo-social-reviews', 'recharge-subscriptions').",
+      "default": "klaviyo-email-marketing",
+      "prefill": "klaviyo-email-marketing",
+      "editor": "textfield"
+    },
+    "maxRating": {
+      "title": "Maximum Star Rating (1..5)",
+      "type": "integer",
+      "description": "Filter reviews at or below this star rating (e.g. 2 = 1-2★ churn & complaint signals only; 5 = all reviews).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "resolveLeads": {
+      "title": "Auto-Resolve Churning Shopify Merchants to Domains & Emails",
+      "type": "boolean",
+      "description": "In Shopify App mode, resolves each dissatisfied merchant's store name into their live Shopify domain, verified B2B emails, SKU pricing & installed app stack.",
+      "default": true
+    },
+    "limit": {
+      "title": "Max Reviews",
+      "type": "integer",
+      "description": "Maximum number of review records to return (1..100).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
     }
-  },
-  "required": [
-    "mints"
-  ]
+  }
 }

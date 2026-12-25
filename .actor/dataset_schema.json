@@ -1,49 +1,44 @@
 {
   "actorSpecification": 1,
-  "title": "Crypto Intel & Search Results",
+  "title": "Newly-Funded US Startups Leads (SEC Form D) Dataset",
   "fields": {
     "type": "object",
     "properties": {
-      "tool": {
-        "type": "string",
-        "description": "Executed tool name (token_verdict, defi_yields, web_search, url_extract, wallet_portfolio, multichain_gas)."
-      },
-      "target": {
-        "type": "string",
-        "description": "Audited token mint/contract, wallet address, DeFi query, search query, or extracted URL."
-      },
-      "summary": {
-        "type": "string",
-        "description": "Human- and LLM-readable one-line summary of the finding."
-      },
-      "verdict": {
-        "type": ["string", "null"],
-        "description": "Security or status verdict (SAFE, CAUTION, HIGH_RISK, RUG_ALERT, or OK)."
-      },
-      "riskScore": {
-        "type": ["number", "null"],
-        "description": "0-100 composite token risk score (lower is safer) when tool is token_verdict."
-      },
-      "completedAt": {
-        "type": "string",
-        "description": "ISO-8601 UTC completion timestamp."
-      },
-      "data": {
-        "type": "object",
-        "description": "Full structured JSON payload returned by Brass Perch Intel."
-      }
+      "entityName": { "type": "string", "description": "Legal startup name on SEC Form D." },
+      "domain": { "type": ["string", "null"], "description": "Auto-resolved official startup website domain." },
+      "amountSoldUsd": { "type": "number", "description": "USD capital already closed/sold in this round." },
+      "totalOfferingUsd": { "type": "number", "description": "Total target offering size in USD." },
+      "filingDate": { "type": "string", "description": "SEC Form D filing date (YYYY-MM-DD)." },
+      "industryGroup": { "type": ["string", "null"], "description": "SEC Form D industry classification." },
+      "location": { "type": ["string", "null"], "description": "Startup headquarters city & state." },
+      "issuerPhone": { "type": ["string", "null"], "description": "Direct phone number listed on Form D." },
+      "executiveOfficers": { "type": "array", "description": "Named founders, CEOs, executive officers & directors from Form D XML." },
+      "verifiedEmails": { "type": "array", "description": "Verified B2B contact emails scraped from the startup's resolved domain." },
+      "mxProvider": { "type": ["string", "null"], "description": "Email MX provider (Google Workspace, Microsoft 365, etc.)." },
+      "dnsTxtVerifiedSaas": { "type": "array", "description": "Enterprise SaaS contracts detected in the startup's DNS TXT records." },
+      "openAtsJobsCount": { "type": "number", "description": "Active open jobs on the startup's career board." },
+      "secFilingXmlUrl": { "type": "string", "description": "Direct SEC EDGAR primary_doc.xml proof URL." }
     },
-    "required": ["tool", "target", "summary", "completedAt", "data"]
+    "required": ["entityName", "amountSoldUsd", "filingDate", "executiveOfficers", "secFilingXmlUrl"]
   },
   "views": {
     "overview": {
-      "title": "Results Overview",
+      "title": "Newly-Funded Startup Leads",
       "transformation": {
-        "fields": ["tool", "target", "verdict", "riskScore", "summary", "completedAt"]
+        "fields": [
+          "entityName",
+          "domain",
+          "amountSoldUsd",
+          "filingDate",
+          "industryGroup",
+          "location",
+          "issuerPhone",
+          "executiveOfficers",
+          "verifiedEmails",
+          "dnsTxtVerifiedSaas"
+        ]
       },
-      "display": {
-        "component": "table"
-      }
+      "display": { "component": "table" }
     }
   }
 }

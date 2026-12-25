@@ -1,75 +1,47 @@
 {
   "actorSpecification": 1,
-  "title": "DeFi Stablecoin & Crypto Yield APY Scanner (Base, ETH, L2s) Dataset",
+  "title": "Direct Career-Site ATS Jobs & B2B Hiring Signals Dataset",
   "fields": {
     "type": "object",
     "properties": {
-      "project": {
-        "type": "string",
-        "description": "DeFi protocol slug (e.g. morpho-blue, aave-v3, aerodrome, tom-protocol)."
-      },
-      "chain": {
-        "type": "string",
-        "description": "Blockchain name."
-      },
-      "symbol": {
-        "type": "string",
-        "description": "Pool token or LP pair symbol."
-      },
-      "apyPct": {
-        "type": "number",
-        "description": "Current annualized APY percentage (0 when fee-autopilot vault)."
-      },
-      "tvlUsd": {
-        "type": "number",
-        "description": "Pool Total Value Locked in USD."
-      },
-      "stablecoin": {
-        "type": "boolean",
-        "description": "True if stablecoin pool."
-      },
-      "ilRisk": {
-        "type": "string",
-        "description": "Impermanent loss risk indicator."
-      },
-      "poolId": {
-        "type": "string",
-        "description": "Unique pool identifier or deposit URL."
-      },
-      "scannedAt": {
-        "type": "string",
-        "description": "ISO-8601 UTC scan timestamp."
-      }
+      "recordType": { "type": "string", "description": "'job' or 'hiring_signal'." },
+      "companyName": { "type": "string", "description": "Employer name." },
+      "domain": { "type": ["string", "null"], "description": "Employer corporate domain." },
+      "atsProvider": { "type": "string", "description": "ATS platform (ashby, greenhouse, lever, smartrecruiters, workable, recruitee)." },
+      "title": { "type": "string", "description": "Job title (or summary of matched open roles in hiring_signals mode)." },
+      "department": { "type": ["string", "null"], "description": "Department or team." },
+      "location": { "type": "string", "description": "Normalized job location." },
+      "isRemote": { "type": "boolean", "description": "True if remote-eligible." },
+      "salaryMinUsd": { "type": ["number", "null"], "description": "Normalized minimum annual USD salary." },
+      "salaryMaxUsd": { "type": ["number", "null"], "description": "Normalized maximum annual USD salary." },
+      "techKeywords": { "type": "array", "description": "Detected tech stack & GTM keywords from the full job posting." },
+      "verifiedEmails": { "type": "array", "description": "Pre-joined verified B2B contact emails for the employer domain." },
+      "dnsTxtVerifiedSaas": { "type": "array", "description": "Enterprise SaaS vendors proven via employer DNS TXT records." },
+      "mxProvider": { "type": ["string", "null"], "description": "Corporate email MX provider (e.g. Google Workspace, Microsoft 365)." },
+      "url": { "type": "string", "description": "Direct career-site application URL." },
+      "firstSeenAt": { "type": "string", "description": "ISO-8601 timestamp when job was first indexed." }
     },
-    "required": [
-      "project",
-      "chain",
-      "symbol",
-      "apyPct",
-      "tvlUsd",
-      "stablecoin",
-      "ilRisk",
-      "poolId",
-      "scannedAt"
-    ]
+    "required": ["recordType", "companyName", "atsProvider", "title", "url"]
   },
   "views": {
     "overview": {
-      "title": "Results Overview",
+      "title": "ATS Jobs & B2B Signals",
       "transformation": {
         "fields": [
-          "project",
-          "chain",
-          "symbol",
-          "apyPct",
-          "tvlUsd",
-          "stablecoin",
-          "ilRisk"
+          "companyName",
+          "domain",
+          "atsProvider",
+          "title",
+          "location",
+          "isRemote",
+          "salaryMinUsd",
+          "salaryMaxUsd",
+          "techKeywords",
+          "verifiedEmails",
+          "url"
         ]
       },
-      "display": {
-        "component": "table"
-      }
+      "display": { "component": "table" }
     }
   }
 }

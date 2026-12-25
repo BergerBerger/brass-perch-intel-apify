@@ -1,80 +1,45 @@
 {
   "actorSpecification": 1,
-  "title": "Base & Ethereum Honeypot Detector & Token Security API Dataset",
+  "title": "Shopify & WooCommerce Store Leads & Apps Dataset",
   "fields": {
     "type": "object",
     "properties": {
-      "address": {
-        "type": "string",
-        "description": "0x token contract address."
-      },
-      "chain": {
-        "type": "string",
-        "description": "EVM network name."
-      },
-      "symbol": {
-        "type": "string",
-        "description": "Token symbol."
-      },
-      "verdict": {
-        "type": "string",
-        "description": "SAFE, CAUTION, HIGH_RISK, or RUG_ALERT."
-      },
-      "riskScore": {
-        "type": "number",
-        "description": "0-100 composite security risk score."
-      },
-      "liquidityUsd": {
-        "type": "number",
-        "description": "Total DEX liquidity in USD."
-      },
-      "isUpgradeableProxy": {
-        "type": "boolean",
-        "description": "True if contract uses an upgradeable proxy pattern."
-      },
-      "summary": {
-        "type": "string",
-        "description": "One-line audit verdict summary."
-      },
-      "warnings": {
-        "type": "array",
-        "description": "Detected bytecode or liquidity risk flags."
-      },
-      "auditedAt": {
-        "type": "string",
-        "description": "ISO-8601 UTC audit timestamp."
-      }
+      "domain": { "type": "string", "description": "Store domain." },
+      "storeName": { "type": "string", "description": "Brand / store name." },
+      "platform": { "type": "string", "description": "Detected platform (shopify, woocommerce, non_ecommerce)." },
+      "shopifyPlus": { "type": "boolean", "description": "True if store shows Shopify Plus indicators." },
+      "currency": { "type": "string", "description": "Storefront currency code." },
+      "skuCountSampled": { "type": "number", "description": "Sampled live catalog product count from /products.json or WooCommerce Store API." },
+      "minPrice": { "type": "number", "description": "Minimum catalog product price." },
+      "medianPrice": { "type": "number", "description": "Median catalog product price." },
+      "maxPrice": { "type": "number", "description": "Maximum catalog product price." },
+      "installedApps": { "type": "array", "description": "Detected Shopify/WooCommerce apps, BNPL providers & ad pixels (Klaviyo, Recharge, Gorgias, Triple Whale, Attentive, etc.)." },
+      "verifiedEmails": { "type": "array", "description": "Verified B2B contact emails extracted across store & privacy pages." },
+      "phones": { "type": "array", "description": "Extracted business phone numbers." },
+      "socials": { "type": "object", "description": "Store social media profiles (Instagram, TikTok, LinkedIn, YouTube, X)." },
+      "mxProvider": { "type": ["string", "null"], "description": "Email MX provider." },
+      "dnsTxtVerifiedSaas": { "type": "array", "description": "Enterprise SaaS proven via DNS TXT records." }
     },
-    "required": [
-      "address",
-      "chain",
-      "symbol",
-      "verdict",
-      "riskScore",
-      "liquidityUsd",
-      "isUpgradeableProxy",
-      "summary",
-      "auditedAt"
-    ]
+    "required": ["domain", "storeName", "platform", "shopifyPlus", "installedApps", "verifiedEmails"]
   },
   "views": {
     "overview": {
-      "title": "Results Overview",
+      "title": "Store Leads & Installed Apps",
       "transformation": {
         "fields": [
-          "address",
-          "chain",
-          "symbol",
-          "verdict",
-          "riskScore",
-          "liquidityUsd",
-          "isUpgradeableProxy",
-          "summary"
+          "domain",
+          "storeName",
+          "platform",
+          "shopifyPlus",
+          "currency",
+          "skuCountSampled",
+          "medianPrice",
+          "installedApps",
+          "verifiedEmails",
+          "mxProvider"
         ]
       },
-      "display": {
-        "component": "table"
-      }
+      "display": { "component": "table" }
     }
   }
 }
