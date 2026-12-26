@@ -1,7 +1,7 @@
 {
-  "search_completed": {
-    "eventTitle": "8-Source RRF + BM25 AI Web Search & RAG Digest",
-    "eventDescription": "Parallel 8-source real-time search + BM25/RRF ranked JSON results and synthesizedContext RAG digest for 1 query.",
-    "eventPriceUsd": 0.0025
+  "ad_creative_extracted": {
+    "eventTitle": "Google Ads Creative + B2B Advertiser Lead Record",
+    "eventDescription": "Active Google Ads Transparency creative (format, days running, evergreen status, preview asset, legal advertiser entity) pre-joined with verified B2B contact emails & tech stack.",
+    "eventPriceUsd": 0.00045
   }
 }

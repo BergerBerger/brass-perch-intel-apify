@@ -1,18 +1,11 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "AI Web, News, Dev & Crypto Search API Output",
-  "description": "RRF + BM25 ranked search results and synthesized RAG context per query.",
-  "type": "object",
+  "title": "Google Ads Transparency Spy & B2B Leads Output",
   "properties": {
-    "results": {
+    "creatives": {
       "type": "string",
-      "title": "Results Dataset",
+      "title": "Google Ads Creatives & B2B Advertiser Leads",
       "template": "{{links.apiDefaultDatasetUrl}}/items"
-    },
-    "overview": {
-      "type": "string",
-      "title": "Search Overview Table",
-      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
     }
   }
 }
