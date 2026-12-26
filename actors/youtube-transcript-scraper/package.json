@@ -1,0 +1,14 @@
+{
+  "name": "youtube-video-transcript-subtitles-scraper",
+  "version": "1.0.0",
+  "description": "Zero-proxy YouTube Video Transcript, Timestamped Subtitles & Metadata Scraper ($0.35/1k videos — RAG & LLM ready).",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  }
+}

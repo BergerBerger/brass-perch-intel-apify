@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "youtube-video-transcript-subtitles-scraper",
+  "title": "YouTube Transcript, Subtitles & Metadata API ($0.35/1k)",
+  "description": "Extract full timestamped YouTube transcripts, clean RAG text, word/token counts, available subtitle languages, view counts, duration, keywords & channel metadata ($0.35/1k videos — zero proxies required). Supports watch URLs, Shorts, youtu.be & 11-char videoIds.",
+  "categories": ["AI", "MEDIA", "AUTOMATION", "DEVELOPER_TOOLS"],
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

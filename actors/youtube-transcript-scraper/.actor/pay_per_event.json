@@ -1,0 +1,7 @@
+{
+  "transcript_extracted": {
+    "eventTitle": "YouTube Video Transcript, Timestamped Subtitles & Metadata",
+    "eventDescription": "Complete YouTube video transcript (full RAG text + timestamped segments), available languages, view count, duration, keywords & channel metadata for 1 video.",
+    "eventPriceUsd": 0.00035
+  }
+}

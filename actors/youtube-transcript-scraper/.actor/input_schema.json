@@ -1,0 +1,23 @@
+{
+  "title": "YouTube Transcript & Subtitles Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "videos": {
+      "title": "YouTube URLs or 11-Char Video IDs",
+      "type": "array",
+      "description": "List of YouTube watch URLs, Shorts URLs, youtu.be links, or 11-character video IDs (up to 100 per run).",
+      "editor": "stringList",
+      "default": [
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      ]
+    },
+    "lang": {
+      "title": "Preferred Subtitle Language",
+      "type": "string",
+      "description": "ISO language code for captions (e.g. 'en', 'es', 'de', 'fr', 'pt', 'ja'). Automatically falls back to the first available track if preferred language is unavailable.",
+      "editor": "textfield",
+      "default": "en"
+    }
+  }
+}
