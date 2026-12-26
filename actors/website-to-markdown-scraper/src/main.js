@@ -2,7 +2,18 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Actor, log } from "apify";
 
-const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/intel";
+const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/b2b";
+
+async function mapConcurrent(items, concurrency, fn) {
+  let idx = 0;
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (idx < items.length) {
+      const i = idx++;
+      await fn(items[i], i);
+    }
+  });
+  await Promise.all(workers);
+}
 
 export async function callBrassPerchB2b(toolName, args) {
   const apiKey = (process.env.BRASS_PERCH_API_KEY || "").trim();
@@ -63,12 +74,12 @@ if (import.meta.url === entryHref) {
     ]
       .map((s) => String(s || "").trim())
       .filter(Boolean);
-    const targets = [...new Set(rawList.length ? rawList : ["linear.app", "posthog.com", "supabase.com"])].slice(0, 100);
+    const targets = [...new Set(rawList.length ? rawList : ["linear.app", "posthog.com", "supabase.com"])].slice(0, 1000);
 
-    log.info(`Enriching ${targets.length} B2B domain(s) (contacts + cfemail decode + DoH MX/TXT SaaS stack + Markdown)...`);
+    log.info(`Enriching ${targets.length} B2B domain(s) with 8x concurrency (contacts + decisionMakers + cfemail + DoH MX/TXT SaaS stack)...`);
     let pushed = 0;
 
-    for (const target of targets) {
+    await mapConcurrent(targets, 8, async (target) => {
       try {
         const d = await callBrassPerchB2b("b2b_domain_enrich", { domain: target });
         await Actor.pushData({
@@ -77,6 +88,7 @@ if (import.meta.url === entryHref) {
           primaryEmail: d.contacts?.primaryEmail || null,
           verifiedEmails: d.contacts?.verifiedEmails || [],
           emailCount: d.contacts?.emailCount ?? 0,
+          decisionMakers: d.contacts?.decisionMakers || [],
           phones: d.contacts?.phones || [],
           socials: d.contacts?.socials || {},
           deliverableMx: Boolean(d.emailDeliverability?.deliverableMx),
@@ -98,13 +110,13 @@ if (import.meta.url === entryHref) {
           enrichedAt: d.enrichedAt || new Date().toISOString(),
         });
         pushed++;
+        await chargeSmartPpe("domain_enriched", null, 1);
       } catch (itemErr) {
         log.warning(`Skipped '${target}': ${itemErr?.message || itemErr}`);
       }
-    }
+    });
 
     log.info(`Enriched and pushed ${pushed} B2B domain record(s).`);
-    await chargeSmartPpe("domain_enriched", null, pushed);
   } catch (err) {
     log.error(`B2B Domain Enricher failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

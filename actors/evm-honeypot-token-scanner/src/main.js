@@ -2,7 +2,18 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Actor, log } from "apify";
 
-const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/intel";
+const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/b2b";
+
+async function mapConcurrent(items, concurrency, fn) {
+  let idx = 0;
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (idx < items.length) {
+      const i = idx++;
+      await fn(items[i], i);
+    }
+  });
+  await Promise.all(workers);
+}
 
 export async function callBrassPerchB2b(toolName, args) {
   const apiKey = (process.env.BRASS_PERCH_API_KEY || "").trim();
@@ -61,7 +72,7 @@ if (import.meta.url === entryHref) {
     ]
       .map((s) => String(s || "").trim())
       .filter(Boolean)
-      .slice(0, 100);
+      .slice(0, 1000);
 
     let pushed = 0;
 
@@ -94,11 +105,12 @@ if (import.meta.url === entryHref) {
           profiledAt: new Date().toISOString(),
         });
         pushed++;
+        await chargeSmartPpe("store_profiled", null, 1);
       }
     } else {
       const targets = domains.length ? domains : ["gymshark.com", "allbirds.com", "brooklinen.com"];
-      log.info(`Live-profiling ${targets.length} e-commerce store(s)...`);
-      for (const target of targets) {
+      log.info(`Live-profiling ${targets.length} e-commerce store(s) with 8x concurrency...`);
+      await mapConcurrent(targets, 8, async (target) => {
         try {
           const s = await callBrassPerchB2b("ecommerce_store_profiler", { domain: target });
           const cat = s.catalogTelemetry || {};
@@ -120,6 +132,7 @@ if (import.meta.url === entryHref) {
             installedApps: s.installedAppsAndPixels || [],
             agencyPitchSignals: s.agencyPitchSignals || [],
             verifiedEmails: s.contacts?.verifiedEmails || [],
+            decisionMakers: s.contacts?.decisionMakers || [],
             phones: s.contacts?.phones || [],
             socials: s.contacts?.socials || {},
             mxProvider: s.emailDeliverability?.mxProvider || null,
@@ -127,14 +140,14 @@ if (import.meta.url === entryHref) {
             profiledAt: s.profiledAt || new Date().toISOString(),
           });
           pushed++;
+          await chargeSmartPpe("store_profiled", null, 1);
         } catch (itemErr) {
           log.warning(`Skipped store '${target}': ${itemErr?.message || itemErr}`);
         }
-      }
+      });
     }
 
     log.info(`Pushed ${pushed} e-commerce store lead profile(s).`);
-    await chargeSmartPpe("store_profiled", null, pushed);
   } catch (err) {
     log.error(`Store Profiler failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

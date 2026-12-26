@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "shopify-woocommerce-store-leads-scraper",
-  "title": "Shopify & WooCommerce Store Leads & Apps Scraper ($1.90/1k)",
+  "title": "Shopify & WooCommerce Store Leads, Apps & Emails ($1.90/1k)",
   "description": "Profile Shopify & WooCommerce stores ($1.90/1k) or query pre-indexed stores by installed app (Klaviyo, Recharge, Gorgias, Triple Whale, Attentive). Returns live SKU counts, min/median/max pricing, Shopify Plus, 45+ apps/pixels, agency pitch signals & verified B2B emails.",
-  "categories": ["LEAD_GENERATION", "ECOMMERCE", "AI", "AUTOMATION"],
+  "categories": ["ECOMMERCE", "LEAD_GENERATION", "MARKETING"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "version": "1.0",

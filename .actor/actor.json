@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "sec-form-d-newly-funded-startups-leads",
-  "title": "Newly-Funded Startups Leads Scraper — SEC Form D ($2.20/1k)",
+  "title": "Newly Funded Startups Leads — SEC Form D & Emails ($2.20/1k)",
   "description": "Find newly-funded US startups from real-time SEC EDGAR Form D venture/seed filings ($2.20/1k leads, REITs/SPVs filtered). Extracts USD raised, executive officers, HQ city/state & phone, and auto-resolves official website domains, verified B2B emails, MX & DNS SaaS stack.",
-  "categories": ["LEAD_GENERATION", "BUSINESS", "AI", "AUTOMATION"],
+  "categories": ["LEAD_GENERATION", "BUSINESS", "AUTOMATION"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "version": "1.0",

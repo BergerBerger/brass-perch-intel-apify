@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "app-store-shopify-churn-reviews-scraper",
-  "title": "App Store & Shopify App Churn Reviews Lead Scraper ($0.15/1k)",
-  "description": "Scrape multi-country Apple iOS App Store customer reviews OR Shopify App Store 1-2 star churn reviews ($0.15/1k reviews). Classifies churn intent (pricing, bugs, support) and auto-resolves churning Shopify merchant names into verified store domains, B2B emails & apps.",
-  "categories": ["LEAD_GENERATION", "ECOMMERCE", "AI", "AUTOMATION"],
+  "title": "App Store, Google Play & Shopify Reviews & Leads ($0.15/1k)",
+  "description": "Scrape Apple iOS App Store, Google Play Store (with developer support emails) OR Shopify App Store 1-2 star churn reviews ($0.15/1k reviews). Classifies churn intent and auto-resolves churning Shopify merchants into verified store domains, B2B emails & installed apps.",
+  "categories": ["LEAD_GENERATION", "ECOMMERCE", "MARKETING"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "version": "1.0",
