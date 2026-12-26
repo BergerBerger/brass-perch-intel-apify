@@ -1,39 +1,31 @@
 {
-  "title": "AI Web, News, Dev & Crypto Search API Input",
+  "title": "Google Ads Transparency Spy & B2B Leads Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "queries": {
-      "title": "Search Queries (Batch up to 100)",
+    "domains": {
+      "title": "Target Advertiser Domains or Brand Names",
       "type": "array",
-      "description": "One or up to 100 search queries to execute across 8 live web, news, academic, developer, and crypto sources.",
+      "description": "List of advertiser domains or company names (up to 1,000 per run, e.g. ['stripe.com', 'monday.com', 'hubspot.com']).",
       "editor": "stringList",
-      "default": [
-        "x402 protocol AI agent micropayments"
-      ],
-      "prefill": [
-        "x402 protocol AI agent micropayments"
-      ]
+      "default": ["stripe.com"],
+      "prefill": ["stripe.com", "linear.app"]
     },
-    "category": {
-      "title": "Search Focus Category",
+    "region": {
+      "title": "Ad Serving Region (ISO Country or 'anywhere')",
       "type": "string",
-      "description": "Select web (all sources), news, dev (GitHub/StackOverflow/npm/HN), or crypto (DexScreener + news).",
-      "enum": ["web", "news", "dev", "crypto"],
-      "default": "web",
-      "prefill": "web",
-      "editor": "select"
+      "description": "2-letter country code (e.g. 'US', 'GB', 'DE') or 'anywhere' to inspect global active creatives.",
+      "editor": "textfield",
+      "default": "US"
     },
-    "limit": {
-      "title": "Max Results per Query",
+    "limitPerDomain": {
+      "title": "Max Creatives per Domain",
       "type": "integer",
-      "description": "Number of ranked results returned per query (1-20).",
-      "default": 8,
+      "description": "Maximum number of active ad creatives to extract per domain (1-40).",
+      "default": 15,
       "minimum": 1,
-      "maximum": 20
+      "maximum": 40
     }
   },
-  "required": [
-    "queries"
-  ]
+  "required": []
 }

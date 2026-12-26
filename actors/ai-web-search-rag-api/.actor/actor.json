@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
-  "name": "ai-web-search-rag-api",
-  "title": "AI Web, News, Dev & Crypto Search API ($2.50/1k) — RAG Ready",
-  "description": "Real-time 8-source parallel search API ($2.50 / 1,000 queries — 2x-4x cheaper than Tavily/Exa/SerpApi) across Google News, HackerNews, GitHub, arXiv, StackOverflow, Reddit, Wikipedia & DexScreener, ranked via Reciprocal Rank Fusion + BM25 with synthesized RAG context.",
-  "categories": ["AI", "DEVELOPER_TOOLS", "OPEN_SOURCE"],
+  "name": "google-ads-transparency-b2b-leads-scraper",
+  "title": "Google Ads Transparency Spy & B2B Leads ($0.45/1k)",
+  "description": "Scrape Google Ads Transparency Center active creatives, legal advertiser entities, ad formats (Video/Image/Text), 60+ day evergreen winning ads & preview URLs — pre-joined with verified B2B contact emails, decision-makers & tech stacks ($0.45/1k creatives).",
+  "categories": ["MARKETING", "LEAD_GENERATION", "COMPETITIVE_INTELLIGENCE"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "version": "1.0",
