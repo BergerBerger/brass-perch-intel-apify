@@ -1,8 +1,8 @@
-# Direct Career-Site Cross-ATS Jobs & B2B Hiring Signals API (`$1.80 / 1,000` jobs)
+# Direct Career-Site Cross-ATS Jobs & B2B Hiring Signals API (`$0.95 / 1,000` jobs)
 
-Search or live-ingest **direct-from-employer job postings** across **6 major Applicant Tracking Systems (Greenhouse, Ashby, Lever, SmartRecruiters, Workable & Recruitee)** — zero stale reposts, zero residential proxy overhead, and **pre-joined with company B2B contact emails, MX email provider, and DNS `TXT`-verified enterprise SaaS stack**.
+Search across **10,500+ live indexed open roles (`125+` career boards)** or live-ingest **any direct-from-employer career board** across **6 major Applicant Tracking Systems (Greenhouse, Ashby, Lever, SmartRecruiters, Workable & Recruitee)** — zero stale reposts, zero residential proxy overhead, and **pre-joined with company B2B contact emails, MX email provider, and DNS `TXT`-verified enterprise SaaS stack**.
 
-Built for ** Clay / n8n / Make GTM workflows, SDR outbound signal triggers, recruiting automation, and AI research agents** at **`$1.80 / 1,000` jobs** (`85%` cheaper than legacy `$12/1k` job feeds).
+Built for **Clay / n8n / Make GTM workflows, SDR outbound signal triggers, recruiting automation, and AI research agents** at **`$0.95 / 1,000` jobs** (`92%` cheaper than legacy `$12/1k` job feeds, `37%` cheaper than `$1.50/1k` scrapers).
 
 ## Why GTM & Recruiting Teams Use This Actor
 
