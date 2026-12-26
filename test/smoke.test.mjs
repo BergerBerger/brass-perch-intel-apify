@@ -15,15 +15,31 @@ const actorDirs = [
   "actors/solana-token-rug-checker",
 ];
 
+const expectedPrices = {
+  ".": { per1k: "$2.20", unit: 0.0022 },
+  "actors/defi-yield-apy-scanner": { per1k: "$0.95", unit: 0.00095 },
+  "actors/website-to-markdown-scraper": { per1k: "$0.50", unit: 0.0005 },
+  "actors/evm-honeypot-token-scanner": { per1k: "$1.90", unit: 0.0019 },
+  "actors/solana-token-rug-checker": { per1k: "$0.15", unit: 0.00015 },
+};
+
 for (const dir of actorDirs) {
   const actorJson = JSON.parse(fs.readFileSync(path.join(dir, ".actor/actor.json"), "utf8"));
   const inputJson = JSON.parse(fs.readFileSync(path.join(dir, ".actor/input_schema.json"), "utf8"));
   const outputJson = JSON.parse(fs.readFileSync(path.join(dir, ".actor/output_schema.json"), "utf8"));
   const datasetJson = JSON.parse(fs.readFileSync(path.join(dir, ".actor/dataset_schema.json"), "utf8"));
   const ppeJson = JSON.parse(fs.readFileSync(path.join(dir, ".actor/pay_per_event.json"), "utf8"));
+  const readme = fs.readFileSync(path.join(dir, "README.md"), "utf8");
+  const mainJs = fs.readFileSync(path.join(dir, "src/main.js"), "utf8");
+  const exp = expectedPrices[dir];
 
   assert.ok(actorJson.title.length <= 63, `${dir} title > 63 chars (${actorJson.title.length}): ${actorJson.title}`);
   assert.ok(actorJson.description.length <= 300, `${dir} description > 300 chars (${actorJson.description.length})`);
+  assert.ok(actorJson.title.includes(exp.per1k), `${dir} title missing ${exp.per1k}`);
+  assert.ok(readme.includes(exp.per1k), `${dir} README missing ${exp.per1k}`);
+  assert.ok(!mainJs.includes("targetPricePerItemUsd"), `${dir} main.js still has legacy PPE multiplier`);
+  const ppeEvent = Object.values(ppeJson)[0];
+  assert.equal(ppeEvent.eventPriceUsd, exp.unit, `${dir} pay_per_event.json mismatch`);
   assert.equal(inputJson.schemaVersion, 1);
   assert.equal(outputJson.actorOutputSchemaVersion, 1);
   assert.equal(datasetJson.actorSpecification, 1);

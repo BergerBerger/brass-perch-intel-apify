@@ -38,7 +38,7 @@ export async function callUpstreamTool(toolName, args, apiKey = (process.env.BRA
   return parsed;
 }
 
-async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPricePerItemUsd) {
+async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount) {
   if (!itemCount || itemCount <= 0) return;
   const info = Actor.getChargingManager?.()?.getPricingInfo?.();
   if (!info?.isPayPerEvent) return;
@@ -47,9 +47,7 @@ async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPr
   const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
   const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
   if (!chosen) return;
-  const unitPrice = prices[chosen] || targetPricePerItemUsd;
-  const count = Math.max(1, Math.round((itemCount * targetPricePerItemUsd) / unitPrice));
-  await Actor.charge({ eventName: chosen, count });
+  await Actor.charge({ eventName: chosen, count: Math.max(1, Math.round(itemCount)) });
 }
 
 const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
@@ -94,7 +92,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Pushed ${pushed} newly-funded US startup lead(s).`);
-    await chargeSmartPpe("funded_startup_lead", null, pushed, 0.004);
+    await chargeSmartPpe("funded_startup_lead", null, pushed);
   } catch (err) {
     log.error(`Newly-Funded Startups Actor failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

@@ -1,6 +1,6 @@
-# Shopify & WooCommerce Store Leads, Installed Apps & SKU Pricing Scraper (`$3.50 / 1,000` stores)
+# Shopify & WooCommerce Store Leads, Installed Apps & SKU Pricing Scraper (`$1.90 / 1,000` stores)
 
-Profile any list of **Shopify or WooCommerce domains** — OR query our pre-indexed longitudinal store database by **installed app (`Klaviyo`, `Recharge`, `Gorgias`, `Triple Whale`, `Attentive`, `Yotpo`, `Judge.me`)** — at **`$3.50 / 1,000` stores** (`30%–40%` below legacy `$5.00–$5.50/1k` store lists, with live real-time catalog pricing instead of stale CSV exports).
+Profile any list of **Shopify or WooCommerce domains** — OR query our pre-indexed longitudinal store database by **installed app (`Klaviyo`, `Recharge`, `Gorgias`, `Triple Whale`, `Attentive`, `Yotpo`, `Judge.me`)** — at **`$1.90 / 1,000` stores** (`62%–65%` below legacy `$5.00–$5.50/1k` store lists, with live real-time catalog pricing & automated `agencyPitchSignals` instead of stale CSV exports).
 
 ## Built for DTC Agencies, Shopify App Founders, 3PLs & B2B SaaS Sales
 

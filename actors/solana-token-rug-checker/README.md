@@ -1,6 +1,6 @@
-# Apple App Store & Shopify App `1–2★` Churn Reviews Lead Scraper (`$0.40 / 1,000` reviews)
+# Apple App Store & Shopify App `1–2★` Churn Reviews Lead Scraper (`$0.15 / 1,000` reviews)
 
-Two high-ROI voice-of-customer & competitor-poaching workflows in one ultra-fast, zero-proxy Actor at **`$0.40 / 1,000` reviews**:
+Two high-ROI voice-of-customer & competitor-poaching workflows in one ultra-fast, zero-proxy Actor at **`$0.15 / 1,000` reviews** (`70%` cheaper than legacy `$0.50/1k` review scrapers):
 
 1. **Multi-Country Apple iOS App Store Reviews (`platform: "ios"`):**
    - Search by app name (`"ChatGPT"`, `"Slack"`, `"Shopify"`, `"Duolingo"`) or numeric `appId` across up to 5 ISO countries in parallel (`us,gb,ca,au,de`).

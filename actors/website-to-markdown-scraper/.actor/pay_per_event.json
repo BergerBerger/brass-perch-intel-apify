@@ -2,6 +2,6 @@
   "domain_enriched": {
     "eventTitle": "B2B Domain Contacts, DoH MX & DNS Tech Stack Enrichment",
     "eventDescription": "Verified B2B contact emails (cfemail decoded), phones, socials, DoH MX/SPF/DMARC deliverability, 35+ DNS TXT SaaS contracts & clean Markdown for 1 domain.",
-    "eventPriceUsd": 0.00095
+    "eventPriceUsd": 0.0005
   }
 }

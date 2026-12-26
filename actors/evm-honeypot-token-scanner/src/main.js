@@ -38,7 +38,7 @@ export async function callBrassPerchB2b(toolName, args) {
   return parsed;
 }
 
-async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPricePerItemUsd) {
+async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount) {
   if (!itemCount || itemCount <= 0) return;
   const info = Actor.getChargingManager?.()?.getPricingInfo?.();
   if (!info?.isPayPerEvent) return;
@@ -47,9 +47,7 @@ async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPr
   const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
   const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
   if (!chosen) return;
-  const unitPrice = prices[chosen] || targetPricePerItemUsd;
-  const count = Math.max(1, Math.round((itemCount * targetPricePerItemUsd) / unitPrice));
-  await Actor.charge({ eventName: chosen, count });
+  await Actor.charge({ eventName: chosen, count: Math.max(1, Math.round(itemCount)) });
 }
 
 const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
@@ -87,6 +85,7 @@ if (import.meta.url === entryHref) {
           medianPrice: Number(s.medianPriceUsd || 0),
           maxPrice: Number(s.maxPriceUsd || 0),
           installedApps: s.installedApps || [],
+          agencyPitchSignals: s.agencyPitchSignals || [],
           verifiedEmails: s.verifiedEmails || [],
           phones: s.phones || [],
           socials: s.socials || {},
@@ -119,6 +118,7 @@ if (import.meta.url === entryHref) {
             productTypes: cat.productTypes || [],
             sampleProducts: cat.sampleProducts || [],
             installedApps: s.installedAppsAndPixels || [],
+            agencyPitchSignals: s.agencyPitchSignals || [],
             verifiedEmails: s.contacts?.verifiedEmails || [],
             phones: s.contacts?.phones || [],
             socials: s.contacts?.socials || {},
@@ -134,7 +134,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Pushed ${pushed} e-commerce store lead profile(s).`);
-    await chargeSmartPpe("store_profiled", null, pushed, 0.0035);
+    await chargeSmartPpe("store_profiled", null, pushed);
   } catch (err) {
     log.error(`Store Profiler failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

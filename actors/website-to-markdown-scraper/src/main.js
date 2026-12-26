@@ -38,7 +38,7 @@ export async function callBrassPerchB2b(toolName, args) {
   return parsed;
 }
 
-async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPricePerItemUsd) {
+async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount) {
   if (!itemCount || itemCount <= 0) return;
   const info = Actor.getChargingManager?.()?.getPricingInfo?.();
   if (!info?.isPayPerEvent) return;
@@ -47,9 +47,7 @@ async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPr
   const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
   const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
   if (!chosen) return;
-  const unitPrice = prices[chosen] || targetPricePerItemUsd;
-  const count = Math.max(1, Math.round((itemCount * targetPricePerItemUsd) / unitPrice));
-  await Actor.charge({ eventName: chosen, count });
+  await Actor.charge({ eventName: chosen, count: Math.max(1, Math.round(itemCount)) });
 }
 
 const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
@@ -106,7 +104,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Enriched and pushed ${pushed} B2B domain record(s).`);
-    await chargeSmartPpe("domain_enriched", null, pushed, 0.00095);
+    await chargeSmartPpe("domain_enriched", null, pushed);
   } catch (err) {
     log.error(`B2B Domain Enricher failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

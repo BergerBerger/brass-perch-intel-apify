@@ -1,8 +1,8 @@
-# B2B Website Contact, Email, DNS Tech-Stack & Markdown Scraper (`$0.95 / 1,000` domains)
+# B2B Website Contact, Email, DNS Tech-Stack & Markdown Scraper (`$0.50 / 1,000` domains)
 
 Turn any list of company domains or URLs into **sales-ready B2B enrichment records** in one pass — **verified emails (including Cloudflare `data-cfemail` XOR decoding), phone numbers, social profiles, `1.1.1.1` DNS-over-HTTPS `MX`/`SPF`/`DMARC` deliverability, `35+` DNS `TXT`-verified paid SaaS contracts, detected ATS career boards, and clean LLM Markdown** for cold-email personalization.
 
-Priced at **`$0.95 / 1,000` domains** (`< $0.001` per company) — built as a fast, zero-proxy drop-in enrichment block for **Clay, n8n, Make, Zapier, and AI SDR agents**.
+Priced at **`$0.50 / 1,000` domains** (`$0.0005` per company — `50%–75%` cheaper than legacy contact scrapers) — built as a fast, zero-proxy drop-in enrichment block for **Clay, n8n, Make, Zapier, and AI SDR agents**.
 
 ## What Makes This Superior to Basic Contact Scrapers
 

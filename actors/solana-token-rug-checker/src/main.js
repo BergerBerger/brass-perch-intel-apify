@@ -38,7 +38,7 @@ export async function callBrassPerchB2b(toolName, args) {
   return parsed;
 }
 
-async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPricePerItemUsd) {
+async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount) {
   if (!itemCount || itemCount <= 0) return;
   const info = Actor.getChargingManager?.()?.getPricingInfo?.();
   if (!info?.isPayPerEvent) return;
@@ -47,9 +47,7 @@ async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount, targetPr
   const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
   const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
   if (!chosen) return;
-  const unitPrice = prices[chosen] || targetPricePerItemUsd;
-  const count = Math.max(1, Math.round((itemCount * targetPricePerItemUsd) / unitPrice));
-  await Actor.charge({ eventName: chosen, count });
+  await Actor.charge({ eventName: chosen, count: Math.max(1, Math.round(itemCount)) });
 }
 
 function classifyLocalChurn(text) {
@@ -182,7 +180,7 @@ if (import.meta.url === entryHref) {
     }
 
     log.info(`Pushed ${pushed} app review / churn lead record(s).`);
-    await chargeSmartPpe("review_scraped", null, pushed, 0.0004);
+    await chargeSmartPpe("review_scraped", null, pushed);
   } catch (err) {
     log.error(`App Churn Reviews Scraper failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));
