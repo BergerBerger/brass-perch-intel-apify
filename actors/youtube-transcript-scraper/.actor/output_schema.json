@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "YouTube Transcript, Subtitles & Metadata Output",
+  "description": "Full clean RAG transcript text, timestamped subtitle segments, token counts, available languages, views & channel metadata.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "YouTube Transcripts Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "overview": {
+      "type": "string",
+      "title": "Transcripts Overview",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

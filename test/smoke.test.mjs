@@ -13,6 +13,7 @@ const actorDirs = [
   "actors/website-to-markdown-scraper",
   "actors/evm-honeypot-token-scanner",
   "actors/solana-token-rug-checker",
+  "actors/youtube-transcript-scraper",
 ];
 
 const expectedPrices = {
@@ -21,6 +22,7 @@ const expectedPrices = {
   "actors/website-to-markdown-scraper": { per1k: "$0.50", unit: 0.0005 },
   "actors/evm-honeypot-token-scanner": { per1k: "$1.90", unit: 0.0019 },
   "actors/solana-token-rug-checker": { per1k: "$0.15", unit: 0.00015 },
+  "actors/youtube-transcript-scraper": { per1k: "$0.35", unit: 0.00035 },
 };
 
 for (const dir of actorDirs) {
