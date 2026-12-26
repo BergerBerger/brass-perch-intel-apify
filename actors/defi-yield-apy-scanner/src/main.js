@@ -2,7 +2,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Actor, log } from "apify";
 
-const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/intel";
+const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/b2b";
 
 export async function callBrassPerchB2b(toolName, args) {
   const apiKey = (process.env.BRASS_PERCH_API_KEY || "").trim();

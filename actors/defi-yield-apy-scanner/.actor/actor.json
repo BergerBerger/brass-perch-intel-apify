@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "ats-jobs-b2b-hiring-signals-api",
-  "title": "ATS Career-Site Jobs & B2B Hiring Signals API ($0.95/1k)",
+  "title": "Greenhouse, Ashby & Lever ATS Jobs Scraper — Emails ($0.95/1k)",
   "description": "Search or ingest direct-from-employer jobs across 125+ Greenhouse, Ashby, Lever, SmartRecruiters, Workable & Recruitee boards ($0.95/1k jobs). Returns normalized USD salaries, 90+ tech stack tags, true first_seen_at, remote flags, and pre-joined B2B emails & DNS stack.",
-  "categories": ["LEAD_GENERATION", "JOBS", "AI", "AUTOMATION"],
+  "categories": ["JOBS", "LEAD_GENERATION", "AUTOMATION"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "version": "1.0",

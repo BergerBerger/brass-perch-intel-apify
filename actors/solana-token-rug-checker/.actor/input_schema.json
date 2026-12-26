@@ -6,9 +6,9 @@
     "platform": {
       "title": "Review Source Platform",
       "type": "string",
-      "description": "Select 'ios' for multi-country Apple iOS App Store customer reviews, or 'shopify_app' for 1-2 star Shopify App Store churn reviews auto-resolved into merchant store domains & B2B emails.",
-      "enum": ["ios", "shopify_app"],
-      "enumTitles": ["Apple iOS App Store (Multi-Country Reviews)", "Shopify App Store (1-2★ Churn -> Store Lead Resolver)"],
+      "description": "Select 'ios' for multi-country Apple iOS App Store reviews, 'google_play' for Google Play Store reviews + developer support emails, or 'shopify_app' for 1-2 star Shopify App Store churn reviews auto-resolved into merchant store domains & B2B emails.",
+      "enum": ["ios", "google_play", "shopify_app"],
+      "enumTitles": ["Apple iOS App Store (Multi-Country Reviews)", "Google Play Store (Reviews + Developer Support Emails)", "Shopify App Store (1-2★ Churn -> Store Lead Resolver)"],
       "default": "ios",
       "editor": "select"
     },

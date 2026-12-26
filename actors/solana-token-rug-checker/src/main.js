@@ -2,7 +2,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Actor, log } from "apify";
 
-const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/intel";
+const UPSTREAM_MCP_URL = process.env.BRASS_PERCH_MCP_URL || "https://brassperch.com/mcp/b2b";
 
 export async function callBrassPerchB2b(toolName, args) {
   const apiKey = (process.env.BRASS_PERCH_API_KEY || "").trim();
@@ -113,7 +113,7 @@ if (import.meta.url === entryHref) {
   await Actor.init();
   try {
     const input = (await Actor.getInput()) || {};
-    const platform = input.platform === "shopify_app" ? "shopify_app" : "ios";
+    const platform = input.platform === "shopify_app" ? "shopify_app" : input.platform === "google_play" ? "google_play" : "ios";
     const limit = Math.min(100, Math.max(1, Number(input.limit || 25)));
     const args = {
       platform,
@@ -159,10 +159,10 @@ if (import.meta.url === entryHref) {
         });
       } else {
         await Actor.pushData({
-          platform: "ios",
-          appTarget: res.appName || args.appQuery || args.appId || "",
-          appId: res.appId || null,
-          averageUserRating: res.averageUserRating ?? null,
+          platform,
+          appTarget: res?.appName || args.appQuery || args.appId || "",
+          appId: res?.appId || null,
+          averageUserRating: res?.averageUserRating ?? null,
           authorOrMerchant: r.author || "App Store User",
           rating: Number(r.rating || 5),
           country: r.country || "US",
@@ -170,9 +170,9 @@ if (import.meta.url === entryHref) {
           reviewText: r.content || "",
           churnSignals: r.churnSignals || [],
           storeDomain: null,
-          verifiedEmails: [],
+          verifiedEmails: res?.developerSupportEmails || [],
           installedApps: [],
-          version: r.version || res.currentVersion || null,
+          version: r.version || res?.currentVersion || null,
           updatedAt: r.updatedAt || new Date().toISOString(),
         });
       }
