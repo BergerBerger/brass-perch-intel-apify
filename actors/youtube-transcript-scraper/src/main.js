@@ -164,10 +164,10 @@ if (import.meta.url === entryHref) {
 
     for (const vid of targets) {
       try {
-        let item = await fetchDirectYoutubeTranscript(vid, lang).catch(() => null);
+        let item = await callUpstreamYoutube({ videoId: vid, lang }).catch(() => null);
         if (!item || !item.transcriptText) {
-          const up = await callUpstreamYoutube({ videoId: vid, lang }).catch(() => null);
-          if (up && (up.transcriptText || !item)) item = { ...item, ...up };
+          const direct = await fetchDirectYoutubeTranscript(vid, lang).catch(() => null);
+          if (direct && (direct.transcriptText || !item)) item = { ...item, ...direct };
         }
         if (!item) throw new Error("Unable to fetch YouTube player response");
         await Actor.pushData({
