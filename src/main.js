@@ -8,7 +8,7 @@ export async function callUpstreamTool(toolName, args, apiKey = (process.env.BRA
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerchLabs-Apify-SecFundedLeads/3.4 (+https://brassperch.com/b2b)",
+    "User-Agent": "BrassPerchLabs-Apify-SecFormD/3.5 (+https://brassperch.com/b2b)",
   };
   const cleanArgs = { ...args };
   delete cleanArgs.apiKey;
@@ -103,40 +103,44 @@ if (import.meta.url === entryHref) {
   try {
     const input = (await Actor.getInput()) || {};
     const args = {
-      daysBack: Math.min(30, Math.max(1, Number(input.daysBack || 10))),
-      minAmountSoldUsd: Math.max(0, Number(input.minAmountSoldUsd ?? 100000)),
+      daysBack: Math.min(30, Math.max(1, Number(input.daysBack || 7))),
+      minAmountSoldUsd: Math.max(0, Number(input.minAmountSoldUsd ?? 1000000)),
+      newOnly: input.newOnly === true,
+      includeAmendments: input.newOnly === true ? false : input.includeAmendments !== false,
       ...(input.industry ? { industry: String(input.industry).trim() } : {}),
       excludeFunds: input.excludeFunds !== false,
+      enrichDomains: false,
       limit: Math.min(50, Math.max(1, Number(input.limit || 15))),
     };
 
-    log.info(`Fetching newly-funded US startups from SEC EDGAR Form D (daysBack=${args.daysBack}, minSold=$${args.minAmountSoldUsd})...`);
+    log.info(`Fetching SEC EDGAR Form D notices (daysBack=${args.daysBack}, minAmountSoldUsd=$${args.minAmountSoldUsd}, newOnly=${args.newOnly})...`);
     const res = await callUpstreamTool("newly_funded_startups", args);
     const startups = Array.isArray(res?.fundedStartups) ? res.fundedStartups : [];
 
     const committer = createSerialPpeCommitter();
+    const seenAccessions = new Set();
     let pushed = 0;
     for (const s of startups) {
       if (committer.isBudgetExhausted()) break;
+      const acc = String(s.accession || "").trim();
+      if (!acc || seenAccessions.has(acc)) continue;
+      seenAccessions.add(acc);
+      const formType = s.formType === "D/A" ? "D/A" : "D";
       const out = await committer.commit(
         {
-          accession: s.accession,
-          cik: s.cik,
+          accession: acc,
+          cik: s.cik || null,
           entityName: s.entityName,
-          domain: s.resolvedCompany?.domain || null,
+          formType,
+          isAmendment: formType === "D/A",
+          filingDate: s.filingDate || null,
+          dateOfFirstSale: s.dateOfFirstSale || null,
           amountSoldUsd: Number(s.amountSoldUsd || 0),
-          totalOfferingUsd: Number(s.totalOfferingUsd || 0),
-          isFirstSale: Boolean(s.isFirstSale),
-          filingDate: s.filingDate,
+          totalOfferingUsd: s.isIndefiniteOffering ? null : Number(s.totalOfferingUsd ?? 0),
+          isIndefiniteOffering: Boolean(s.isIndefiniteOffering),
           industryGroup: s.industryGroup || null,
           location: s.location || null,
-          issuerPhone: s.issuerPhone || null,
-          executiveOfficers: s.executiveOfficers || [],
-          verifiedEmails: s.resolvedCompany?.verifiedEmails || [],
-          mxProvider: s.resolvedCompany?.mxProvider || null,
-          dnsTxtVerifiedSaas: s.resolvedCompany?.dnsTxtVerifiedSaas || [],
-          openAtsJobsCount: Number(s.resolvedCompany?.openAtsJobsCount || 0),
-          secFilingXmlUrl: s.secFilingXmlUrl,
+          secFilingXmlUrl: s.secFilingXmlUrl || null,
         },
         "funded_startup_lead"
       );
@@ -144,9 +148,9 @@ if (import.meta.url === entryHref) {
       if (out.limitReached) break;
     }
 
-    log.info(`Pushed ${pushed} newly-funded US startup lead(s).`);
+    log.info(`Pushed ${pushed} deduplicated SEC Form D filing record(s) (newestCoveredFilingDate=${res?.newestCoveredFilingDate || "n/a"}).`);
   } catch (err) {
-    log.error(`Newly-Funded Startups Actor failed: ${err?.message || err}`);
+    log.error(`SEC Form D Filings Actor failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));
   } finally {
     await Actor.exit();

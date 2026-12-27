@@ -1,41 +1,41 @@
 {
   "actorSpecification": 1,
-  "title": "Newly-Funded US Startups Leads (SEC Form D) Dataset",
+  "title": "SEC Form D Filings — Amount Sold & Amendment Dataset",
   "fields": {
     "type": "object",
+    "additionalProperties": true,
     "properties": {
-      "entityName": { "type": "string", "description": "Legal startup name on SEC Form D." },
-      "domain": { "type": ["string", "null"], "description": "Auto-resolved official startup website domain." },
-      "amountSoldUsd": { "type": "number", "description": "USD capital already closed/sold in this round." },
-      "totalOfferingUsd": { "type": "number", "description": "Total target offering size in USD." },
-      "filingDate": { "type": "string", "description": "SEC Form D filing date (YYYY-MM-DD)." },
-      "industryGroup": { "type": ["string", "null"], "description": "SEC Form D industry classification." },
-      "location": { "type": ["string", "null"], "description": "Startup headquarters city & state." },
-      "issuerPhone": { "type": ["string", "null"], "description": "Direct phone number listed on Form D." },
-      "executiveOfficers": { "type": "array", "description": "Named founders, CEOs, executive officers & directors from Form D XML." },
-      "verifiedEmails": { "type": "array", "description": "Verified B2B contact emails scraped from the startup's resolved domain." },
-      "mxProvider": { "type": ["string", "null"], "description": "Email MX provider (Google Workspace, Microsoft 365, etc.)." },
-      "dnsTxtVerifiedSaas": { "type": "array", "description": "Enterprise SaaS contracts detected in the startup's DNS TXT records." },
-      "openAtsJobsCount": { "type": "number", "description": "Active open jobs on the startup's career board." },
-      "secFilingXmlUrl": { "type": "string", "description": "Direct SEC EDGAR primary_doc.xml proof URL." }
+      "accession": { "type": "string", "description": "Unique SEC EDGAR accession number." },
+      "cik": { "type": ["string", "null"], "description": "SEC Central Index Key (CIK)." },
+      "entityName": { "type": "string", "description": "Primary issuer legal name on Form D." },
+      "formType": { "type": "string", "description": "'D' (original notice) or 'D/A' (amendment)." },
+      "isAmendment": { "type": "boolean", "description": "True when submissionType is 'D/A'." },
+      "filingDate": { "type": "string", "description": "SEC EDGAR filing date (YYYY-MM-DD)." },
+      "dateOfFirstSale": { "type": ["string", "null"], "description": "Reported date of first sale if disclosed." },
+      "amountSoldUsd": { "type": "number", "description": "Reported totalAmountSold in USD." },
+      "totalOfferingUsd": { "type": ["number", "null"], "description": "Reported totalOfferingAmount in USD (null if indefinite)." },
+      "isIndefiniteOffering": { "type": "boolean", "description": "True when totalOfferingAmount is marked Indefinite." },
+      "industryGroup": { "type": ["string", "null"], "description": "SEC Form D industryGroupType." },
+      "location": { "type": ["string", "null"], "description": "Issuer jurisdiction / city & state." },
+      "secFilingXmlUrl": { "type": ["string", "null"], "description": "Direct SEC EDGAR primary_doc.xml URL." }
     },
-    "required": ["entityName", "amountSoldUsd", "filingDate", "executiveOfficers", "secFilingXmlUrl"]
+    "required": ["accession", "entityName"]
   },
   "views": {
     "overview": {
-      "title": "Newly-Funded Startup Leads",
+      "title": "SEC Form D Filings",
       "transformation": {
         "fields": [
+          "accession",
+          "cik",
           "entityName",
-          "domain",
-          "amountSoldUsd",
+          "formType",
           "filingDate",
+          "dateOfFirstSale",
+          "amountSoldUsd",
+          "totalOfferingUsd",
           "industryGroup",
-          "location",
-          "issuerPhone",
-          "executiveOfficers",
-          "verifiedEmails",
-          "dnsTxtVerifiedSaas"
+          "secFilingXmlUrl"
         ]
       },
       "display": { "component": "table" }

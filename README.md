@@ -1,25 +1,22 @@
-# Newly-Funded US Startups B2B Leads Scraper — SEC EDGAR Form D (`$2.20 / 1,000` leads)
+# SEC Form D Filings — Amount Sold & Amendment Tracker
 
-Catch **newly-funded US operating startups from federal SEC EDGAR Form D filings** — at **`$2.20 / 1,000` funded startup leads** (`$0.0022 / lead`, zero Crunchbase cookies or residential proxies required).
+Track federal **SEC EDGAR Form D** exempt offering notices (`D`) and amended notices (`D/A`), deduplicated by accession number, at **$2.20 / 1,000 filings** (`$0.0022` per delivered record).
 
-Under US federal law, companies raising Regulation D seed or venture capital file **SEC Form D (`primary_doc.xml`)** within 15 days of the first sale. Raw SEC filings lack website domains and email addresses — **this Actor bridges that gap automatically** where public corporate websites exist:
+### What Each Record Contains
+- `accession` & `cik` — Unique SEC EDGAR accession number and Central Index Key.
+- `formType` & `isAmendment` — Distinguishes original `D` notices from `D/A` amendments (`newOnly: true` filters strictly to original `D` notices).
+- `filingDate` & `dateOfFirstSale` — EDGAR filing date (`YYYY-MM-DD`) and reported first-sale date when disclosed.
+- `amountSoldUsd`, `totalOfferingUsd`, `isIndefiniteOffering` — Reported capital sold and total offering ceiling (or `isIndefiniteOffering: true`).
+- `industryGroup`, `location`, `secFilingXmlUrl` — SEC industry group (with pooled funds and real-estate SPVs excluded when `excludeFunds: true`) and direct link to `primary_doc.xml`.
+- **Clean Compliance Scope:** Returns verified federal filing attributes only—no guessed corporate domains, officer contact guesses, or scraped personal emails.
 
-1. **SEC EDGAR Form D XML Parsing:** Extracts reported `amountSoldUsd`, `totalOfferingUsd`, `filingDate`, `isFirstSale`, `industryGroup`, `location` (city & state), `issuerPhone`, named `executiveOfficers`, and direct `secFilingXmlUrl` proof.
-2. **Automatic Fund, REIT & Real-Estate SPV Filtering:** Excludes `Pooled Investment Fund`, REITs, and passive real-estate syndicates by default (`excludeFunds: true`).
-3. **Optional Corporate Website, Public Email & DNS Tech Fingerprinting:** Attempts to resolve the filing entity to its public corporate domain and crawl `/`, `/contact`, and `/privacy` for published contact emails, `MX` mail-provider status, and DNS `TXT` domain-verification tokens (`Stripe`, `OpenAI`, `HubSpot`, `Atlassian`, etc.). *(Note: early stealth filings without a public website return `domain: null` and `verifiedEmails: []` while preserving full SEC filing, officer, and phone fields.)*
-
-## Example Input (Up to `50` Filings per Run)
-
+### Example Input (`$1M+` Amount Sold in Last 7 Days)
 ```json
 {
-  "daysBack": 10,
-  "minAmountSoldUsd": 250000,
-  "industry": "Technology",
+  "daysBack": 7,
+  "minAmountSoldUsd": 1000000,
+  "newOnly": true,
   "excludeFunds": true,
-  "limit": 15
+  "limit": 25
 }
 ```
-
-## Scheduling Daily Watchlists on Apify
-
-Save your preferred `industry` and `minAmountSoldUsd` filters as an **Apify Saved Task** and attach an **Apify Schedule** (`0 8 * * *` daily) to stream new Form D operating-company filings straight into Clay, HubSpot, Slack, Make, or n8n via Apify Datasets.

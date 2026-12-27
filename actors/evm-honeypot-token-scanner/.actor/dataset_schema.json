@@ -1,42 +1,39 @@
 {
   "actorSpecification": 1,
-  "title": "Shopify & WooCommerce Store Leads & Apps Dataset",
+  "title": "Shopify App Detector & Storefront Script Dataset",
   "fields": {
     "type": "object",
+    "additionalProperties": true,
     "properties": {
-      "domain": { "type": "string", "description": "Store domain." },
-      "storeName": { "type": "string", "description": "Brand / store name." },
-      "platform": { "type": "string", "description": "Detected platform (shopify, woocommerce, non_ecommerce)." },
-      "shopifyPlus": { "type": "boolean", "description": "True if store shows Shopify Plus indicators." },
-      "currency": { "type": "string", "description": "Storefront currency code." },
-      "skuCountSampled": { "type": "number", "description": "Sampled live catalog product count from /products.json or WooCommerce Store API." },
-      "minPrice": { "type": "number", "description": "Minimum catalog product price." },
-      "medianPrice": { "type": "number", "description": "Median catalog product price." },
-      "maxPrice": { "type": "number", "description": "Maximum catalog product price." },
-      "installedApps": { "type": "array", "description": "Detected Shopify/WooCommerce apps, BNPL providers & ad pixels (Klaviyo, Recharge, Gorgias, Triple Whale, Attentive, etc.)." },
-      "verifiedEmails": { "type": "array", "description": "Verified B2B contact emails extracted across store & privacy pages." },
-      "phones": { "type": "array", "description": "Extracted business phone numbers." },
-      "socials": { "type": "object", "description": "Store social media profiles (Instagram, TikTok, LinkedIn, YouTube, X)." },
-      "mxProvider": { "type": ["string", "null"], "description": "Email MX provider." },
-      "dnsTxtVerifiedSaas": { "type": "array", "description": "Enterprise SaaS proven via DNS TXT records." }
+      "domain": { "type": "string", "description": "Storefront domain." },
+      "storeName": { "type": ["string", "null"], "description": "Storefront title or brand." },
+      "isSyntheticFixture": { "type": ["boolean", "null"], "description": "True when generated in $0 demo mode." },
+      "platform": { "type": ["string", "null"], "description": "Detected platform (shopify, woocommerce, non_ecommerce)." },
+      "shopifyPlus": { "type": ["boolean", "null"], "description": "True if public HTML exhibits Shopify Plus checkout markers." },
+      "currency": { "type": ["string", "null"], "description": "Storefront currency code." },
+      "skuCountSampled": { "type": ["number", "null"], "description": "Sampled product count (max 50 sampled from public feed; not total catalog size)." },
+      "medianSampledPrice": { "type": ["number", "null"], "description": "Median first-variant price across up to 50 sampled items." },
+      "installedApps": { "type": ["array", "null"], "description": "Visible frontend script & pixel markers detected in public HTML." },
+      "markers": { "type": ["array", "null"], "description": "Per-marker script evidence in demo/watch checks." },
+      "mxProvider": { "type": ["string", "null"], "description": "Domain MX provider." },
+      "dnsTxtVerifiedSaas": { "type": ["array", "null"], "description": "DNS TXT verification markers." },
+      "profiledAt": { "type": ["string", "null"], "description": "ISO-8601 check timestamp." }
     },
-    "required": ["domain", "storeName", "platform", "shopifyPlus", "installedApps", "verifiedEmails"]
+    "required": ["domain"]
   },
   "views": {
     "overview": {
-      "title": "Store Leads & Installed Apps",
+      "title": "Storefront Script Checks",
       "transformation": {
         "fields": [
           "domain",
           "storeName",
           "platform",
-          "shopifyPlus",
-          "currency",
-          "skuCountSampled",
-          "medianPrice",
           "installedApps",
-          "verifiedEmails",
-          "mxProvider"
+          "markers",
+          "skuCountSampled",
+          "medianSampledPrice",
+          "profiledAt"
         ]
       },
       "display": { "component": "table" }

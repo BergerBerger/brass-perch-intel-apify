@@ -1,40 +1,52 @@
 {
-  "title": "Newly-Funded US Startups Leads Finder (SEC Form D) Input",
+  "title": "SEC Form D Filings — Amount Sold & Amendment Tracker Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "daysBack": {
       "title": "Lookback Window (Days)",
       "type": "integer",
-      "description": "Scan SEC EDGAR Form D venture & seed filings submitted within the last 1 to 30 days.",
-      "default": 10,
+      "description": "Scan SEC EDGAR Form D notices submitted within the last 1 to 30 days.",
+      "default": 7,
       "minimum": 1,
       "maximum": 30
     },
     "minAmountSoldUsd": {
-      "title": "Minimum USD Capital Already Raised (Amount Sold)",
+      "title": "Minimum Reported Amount Sold (USD)",
       "type": "integer",
-      "description": "Only return startups that have already closed at least this much USD capital on Form D (e.g. 250000 = $250k+).",
-      "default": 100000,
+      "description": "Filter to Form D notices reporting at least this USD amount sold (e.g. 1000000 = $1M+).",
+      "default": 1000000,
       "minimum": 0
     },
+    "newOnly": {
+      "title": "Original Form D Notices Only (Exclude D/A Amendments)",
+      "type": "boolean",
+      "description": "When true, returns only original Form D notices (submissionType = 'D') and excludes 'D/A' amendments.",
+      "default": false
+    },
+    "includeAmendments": {
+      "title": "Include Form D/A Amendments",
+      "type": "boolean",
+      "description": "Include Form D/A amended notices alongside original Form D notices (ignored if newOnly is true).",
+      "default": true
+    },
     "industry": {
-      "title": "Industry Filter (Optional)",
+      "title": "Industry Group Filter (Optional)",
       "type": "string",
-      "description": "Optional SEC industry filter (e.g. 'Technology', 'Health', 'Biotechnology', 'Commercial', 'Energy', 'Manufacturing'). Leave empty for all operating startups.",
+      "description": "Optional SEC Form D industry group filter (e.g. 'Technology', 'Health', 'Biotechnology', 'Energy').",
       "default": "",
       "editor": "textfield"
     },
     "excludeFunds": {
-      "title": "Exclude Pooled Investment / Hedge / VC Funds",
+      "title": "Exclude Pooled Investment Funds & Real Estate SPVs",
       "type": "boolean",
-      "description": "Automatically filter out passive investment funds, LPs & real-estate syndicates so you only receive real operating B2B/tech startups.",
+      "description": "Filter out pooled investment funds, REITs, and real-estate syndicates by default.",
       "default": true
     },
     "limit": {
-      "title": "Max Funded Startup Leads",
+      "title": "Max Form D Filings",
       "type": "integer",
-      "description": "Maximum number of newly-funded startup leads to return (1..50).",
+      "description": "Maximum deduplicated Form D filing records to return (1..50).",
       "default": 15,
       "minimum": 1,
       "maximum": 50

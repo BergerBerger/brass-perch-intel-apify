@@ -1,7 +1,7 @@
 {
   "name": "newly-funded-startups-sec-form-d-leads",
-  "version": "3.4.0",
-  "description": "Newly-Funded US Startups B2B Leads Finder from SEC EDGAR Form D XML filings auto-resolved to corporate domain, verified emails & DNS SaaS stack.",
+  "version": "3.5.0",
+  "description": "Brass Perch Labs Apify Store Actors: Greenhouse & Lever Daily Job Board Sync, Shopify Theme Script Detector, SEC Form D Amendment Tracker & Website Tech Stack Lookup.",
   "type": "module",
   "license": "MIT",
   "main": "src/main.js",

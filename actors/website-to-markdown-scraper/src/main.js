@@ -9,7 +9,7 @@ export async function callBrassPerchB2b(toolName, args) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerchLabs-Apify-DomainEnricher/3.4 (+https://brassperch.com/b2b)",
+    "User-Agent": "BrassPerchLabs-Apify-TechStackLookup/3.5 (+https://brassperch.com/b2b)",
   };
   const cleanArgs = { ...args };
   delete cleanArgs.apiKey;
@@ -142,9 +142,9 @@ if (import.meta.url === entryHref) {
     ]
       .map((s) => String(s || "").trim())
       .filter(Boolean);
-    const targets = [...new Set(rawList.length ? rawList : ["linear.app", "posthog.com", "supabase.com"])].slice(0, 1000);
+    const targets = [...new Set(rawList.length ? rawList : ["cloudflare.com", "posthog.com", "supabase.com"])].slice(0, 1000);
 
-    log.info(`Enriching ${targets.length} B2B domain(s) with 8x concurrency (contacts + decisionMakers + cfemail + DoH MX/TXT)...`);
+    log.info(`Checking tech stack & DNS/MX evidence across ${targets.length} domain(s) with 8x concurrency...`);
     const committer = createSerialPpeCommitter();
     let pushed = 0;
     let succeeded = 0;
@@ -164,27 +164,17 @@ if (import.meta.url === entryHref) {
             {
               domain: d.domain,
               companyName: d.companyName || d.domain,
-              primaryEmail: d.contacts?.primaryEmail || null,
-              verifiedEmails: d.contacts?.verifiedEmails || [],
-              emailCount: d.contacts?.emailCount ?? 0,
-              decisionMakers: d.contacts?.decisionMakers || [],
-              phones: d.contacts?.phones || [],
-              socials: d.contacts?.socials || {},
-              deliverableMx: Boolean(d.emailDeliverability?.deliverableMx),
+              hasMxRecords: Boolean(d.emailDeliverability?.deliverableMx),
               mxProvider: d.emailDeliverability?.mxProvider || null,
               mxRecords: d.emailDeliverability?.mxRecords || [],
               hasSpf: Boolean(d.emailDeliverability?.hasSpf),
               hasDmarc: Boolean(d.emailDeliverability?.hasDmarc),
-              dnsTxtVerifiedSaas: d.enterpriseTechStack?.dnsTxtVerifiedSaas || [],
+              dnsTxtMarkers: d.enterpriseTechStack?.dnsTxtVerifiedSaas || [],
               frontendAndAnalytics: d.enterpriseTechStack?.frontendAndAnalytics || [],
-              stackAddedSinceLastScan: d.enterpriseTechStack?.stackAddedSinceLastScan || [],
-              stackRemovedSinceLastScan: d.enterpriseTechStack?.stackRemovedSinceLastScan || [],
               atsBoard: d.detectedAtsBoard?.boardKey || null,
               country: d.country || null,
-              pagesCrawled: d.pagesCrawled || 1,
               title: d.title || "",
               description: d.description || "",
-              markdown: d.markdownPreview || "",
               url: `https://${d.domain}/`,
               enrichedAt: d.enrichedAt || new Date().toISOString(),
             },
@@ -206,12 +196,12 @@ if (import.meta.url === entryHref) {
 
     if (fatalError) throw fatalError;
     if (succeeded === 0 && failedCount > 0) {
-      throw new Error(`All ${failedCount} domain enrichment request(s) failed upstream: ${firstError}`);
+      throw new Error(`All ${failedCount} domain lookup request(s) failed upstream: ${firstError}`);
     }
 
-    log.info(`Enriched and pushed ${pushed} B2B domain record(s) (${failedCount} skipped).`);
+    log.info(`Pushed ${pushed} domain tech-stack & MX evidence record(s) (${failedCount} skipped).`);
   } catch (err) {
-    log.error(`B2B Domain Enricher failed: ${err?.message || err}`);
+    log.error(`Website Tech Stack & MX Lookup failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));
   } finally {
     await Actor.exit();

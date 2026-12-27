@@ -9,7 +9,7 @@ export async function callBrassPerchB2b(toolName, args) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerchLabs-Apify-StoreProfiler/3.4 (+https://brassperch.com/b2b)",
+    "User-Agent": "BrassPerchLabs-Apify-ShopifyAppDetector/3.5 (+https://brassperch.com/b2b)",
   };
   const cleanArgs = { ...args };
   delete cleanArgs.apiKey;
@@ -129,6 +129,58 @@ function createSerialPpeCommitter() {
   return { commit, isBudgetExhausted: () => budgetExhausted };
 }
 
+const DEMO_FIXTURES = [
+  {
+    v: 1,
+    isSyntheticFixture: true,
+    watchId: "demo-agency-qa",
+    domain: "shop-fixture-a.example.org",
+    storeName: "Synthetic Demo Store A (Theme Update Check)",
+    platform: "shopify",
+    status: "complete",
+    installedApps: ["Gorgias Helpdesk"],
+    markers: [
+      {
+        name: "klaviyo",
+        state: "missing_confirmed",
+        prior: "missing_once",
+        lastPositiveAt: "2026-12-25T08:00:00Z",
+        evidence: [
+          { path: "/", kind: "script_host", host: "static.klaviyo.com", seen: false },
+          { path: "/products/demo", kind: "script_host", host: "static.klaviyo.com", seen: false },
+        ],
+      },
+      {
+        name: "gorgias",
+        state: "unchanged",
+        prior: "present",
+        evidence: [{ path: "/", kind: "script_host", host: "config.gorgias.chat", seen: true }],
+      },
+    ],
+    profiledAt: new Date().toISOString(),
+  },
+  {
+    v: 1,
+    isSyntheticFixture: true,
+    watchId: "demo-agency-qa",
+    domain: "blocked-fixture-b.example.org",
+    storeName: "Synthetic Demo Store B (Consent/Challenge Gate -> Unknown at $0)",
+    platform: "shopify",
+    status: "unknown",
+    installedApps: [],
+    markers: [
+      {
+        name: "recharge",
+        state: "unknown",
+        prior: "present",
+        note: "Blocked or consent-gated check returns unknown at $0 without triggering a false missing alert.",
+        evidence: [],
+      },
+    ],
+    profiledAt: new Date().toISOString(),
+  },
+];
+
 const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
 if (import.meta.url === entryHref) {
   await Actor.init();
@@ -140,13 +192,25 @@ if (import.meta.url === entryHref) {
     ]
       .map((s) => String(s || "").trim())
       .filter(Boolean)
-      .slice(0, 1000);
+      .slice(0, 100);
+
+    const mode = domains.length > 0
+      ? "profile"
+      : input.installedApp || input.platform || input.mode === "search"
+        ? "search"
+        : input.mode || "demo";
 
     const committer = createSerialPpeCommitter();
     let pushed = 0;
 
-    if (domains.length === 0 && (input.installedApp || input.platform)) {
-      log.info(`Searching pre-indexed D1 e-commerce stores (installedApp='${input.installedApp || ""}', platform='${input.platform || "all"}')...`);
+    if (mode === "demo") {
+      log.info("Running $0 synthetic Shopify theme script-change demo fixture (pass domains[] or mode='profile' for live checks)...");
+      for (const row of DEMO_FIXTURES) {
+        await committer.commit(row, "store_profiled", false);
+        pushed++;
+      }
+    } else if (mode === "search") {
+      log.info(`Searching detector test set (installedApp='${input.installedApp || ""}', platform='${input.platform || "all"}')...`);
       const res = await callBrassPerchB2b("ecommerce_store_profiler", {
         ...(input.installedApp ? { installedApp: String(input.installedApp).trim() } : {}),
         ...(input.platform ? { platform: String(input.platform).trim() } : {}),
@@ -159,18 +223,13 @@ if (import.meta.url === entryHref) {
           {
             domain: s.domain,
             storeName: s.storeName || s.domain,
+            isSyntheticFixture: false,
             platform: s.platform || "shopify",
             shopifyPlus: Boolean(s.shopifyPlus),
             currency: s.currency || "USD",
             skuCountSampled: Number(s.skuCountSampled || 0),
-            minPrice: Number(s.minPriceUsd || 0),
-            medianPrice: Number(s.medianPriceUsd || 0),
-            maxPrice: Number(s.maxPriceUsd || 0),
+            medianSampledPrice: Number(s.medianPriceUsd || 0),
             installedApps: s.installedApps || [],
-            agencyPitchSignals: s.agencyPitchSignals || [],
-            verifiedEmails: s.verifiedEmails || [],
-            phones: s.phones || [],
-            socials: s.socials || {},
             mxProvider: s.mxProvider || null,
             dnsTxtVerifiedSaas: s.dnsTxtVerifiedSaas || [],
             profiledAt: new Date().toISOString(),
@@ -181,16 +240,18 @@ if (import.meta.url === entryHref) {
         if (out.limitReached) break;
       }
     } else {
-      const targets = domains.length ? domains : ["gymshark.com", "allbirds.com", "brooklinen.com"];
-      log.info(`Live-profiling ${targets.length} e-commerce store(s) with 8x concurrency...`);
+      if (domains.length === 0) {
+        throw new Error("Provide 1 to 100 storefront domains in domains[] when mode='profile'.");
+      }
+      log.info(`Checking ${domains.length} storefront domain(s) for visible script markers...`);
       let succeeded = 0;
       let failedCount = 0;
       let firstError = null;
       let fatalError = null;
       let idx = 0;
-      const workers = Array.from({ length: Math.min(8, targets.length) }, async () => {
-        while (idx < targets.length && !committer.isBudgetExhausted() && !fatalError) {
-          const target = targets[idx++];
+      const workers = Array.from({ length: Math.min(8, domains.length) }, async () => {
+        while (idx < domains.length && !committer.isBudgetExhausted() && !fatalError) {
+          const target = domains[idx++];
           try {
             const s = await callBrassPerchB2b("ecommerce_store_profiler", { domain: target });
             succeeded++;
@@ -200,24 +261,14 @@ if (import.meta.url === entryHref) {
               {
                 domain: s.domain,
                 storeName: s.storeName || s.domain,
+                isSyntheticFixture: false,
                 isEcommerce: Boolean(s.isEcommerce),
                 platform: s.platform || "shopify",
                 shopifyPlus: Boolean(s.shopifyPlus),
                 currency: cat.currency || "USD",
                 skuCountSampled: Number(cat.skuCountSampled || 0),
-                inStockCount: Number(cat.inStockCount || 0),
-                minPrice: Number(cat.minPrice || 0),
-                medianPrice: Number(cat.medianPrice || 0),
-                avgPrice: Number(cat.avgPrice || 0),
-                maxPrice: Number(cat.maxPrice || 0),
-                productTypes: cat.productTypes || [],
-                sampleProducts: cat.sampleProducts || [],
+                medianSampledPrice: Number(cat.medianPrice || 0),
                 installedApps: s.installedAppsAndPixels || [],
-                agencyPitchSignals: s.agencyPitchSignals || [],
-                verifiedEmails: s.contacts?.verifiedEmails || [],
-                decisionMakers: s.contacts?.decisionMakers || [],
-                phones: s.contacts?.phones || [],
-                socials: s.contacts?.socials || {},
                 mxProvider: s.emailDeliverability?.mxProvider || null,
                 dnsTxtVerifiedSaas: s.enterpriseDnsSaas || [],
                 profiledAt: s.profiledAt || new Date().toISOString(),
@@ -226,7 +277,7 @@ if (import.meta.url === entryHref) {
             );
             pushed += out.pushed;
           } catch (itemErr) {
-            if (itemErr?.isFatalInfraError) {
+            if (itemErr?.isFatalInfraError || itemErr?.isFatalAuthError) {
               if (!fatalError) fatalError = itemErr;
               break;
             }
@@ -240,13 +291,13 @@ if (import.meta.url === entryHref) {
 
       if (fatalError) throw fatalError;
       if (succeeded === 0 && failedCount > 0) {
-        throw new Error(`All ${failedCount} store profiling request(s) failed upstream: ${firstError}`);
+        throw new Error(`All ${failedCount} storefront checks failed upstream: ${firstError}`);
       }
     }
 
-    log.info(`Pushed ${pushed} e-commerce store lead profile(s).`);
+    log.info(`Pushed ${pushed} storefront script-check record(s).`);
   } catch (err) {
-    log.error(`Store Profiler failed: ${err?.message || err}`);
+    log.error(`Shopify App Detector failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));
   } finally {
     await Actor.exit();

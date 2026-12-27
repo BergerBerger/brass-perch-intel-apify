@@ -190,7 +190,7 @@ async function fakeAdsRpc(url, options) {
     1: [{ 1: "adv", 2: "creative", 4: 3, 12: "Demo LLC", 13: 90, 14: "demo.example" }],
   });
 }
-const ads = await exercise(
+  const ads = await exercise(
   "actors/ai-web-search-rag-api",
   { domains: ["demo.example"], region: "DE" },
   "google_ads_transparency_spy",
@@ -214,4 +214,25 @@ assert.deepEqual(
   [1, "DE", 2276, "Demo LLC", "VIDEO", 90, true, ["demo@demo.example"], 1]
 );
 
-console.log("All 5 offline Astra Actor checks verified (budget gating, upstream failure, preview guard, and DE Google Ads mapping).");
+// 6) Reviews Actor blocks Google Play & requires authorized records[] exports
+run = {
+  input: { platform: "google_play", appQuery: "Slack" },
+  prices: { review_scraped: 0.00015 },
+  budget: 10,
+  rows: [],
+  events: [],
+  charged: 0,
+  requested: 0,
+  warnings: 0,
+  errors: 0,
+  failed: false,
+  failMessage: "",
+};
+const revEntry = join(actorsRoot, "actors/solana-token-rug-checker/src/main.js");
+process.argv[1] = revEntry;
+await import(pathToFileURL(revEntry).href);
+assert.equal(run.failed, true, "Google Play mode must fail cleanly");
+assert.equal(run.charged, 0);
+assert.match(run.failMessage, /robots\.txt/);
+
+console.log("All 6 offline Astra Actor checks verified (budget gating, upstream failure, preview guard, DE Google Ads mapping & Google Play block).");

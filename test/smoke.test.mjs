@@ -39,7 +39,6 @@ for (const dir of actorDirs) {
 
   assert.ok(actorJson.title.length <= 63, `${dir} title > 63 chars (${actorJson.title.length}): ${actorJson.title}`);
   assert.ok(actorJson.description.length <= 300, `${dir} description > 300 chars (${actorJson.description.length})`);
-  assert.ok(actorJson.title.includes(exp.per1k), `${dir} title missing ${exp.per1k}`);
   assert.ok(readme.includes(exp.per1k), `${dir} README missing ${exp.per1k}`);
   assert.ok(!mainJs.includes("targetPricePerItemUsd"), `${dir} main.js still has legacy PPE multiplier`);
   const ppeEvent = Object.values(ppeJson)[0];

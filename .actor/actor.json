@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "sec-form-d-newly-funded-startups-leads",
-  "title": "Newly Funded Startups Leads — SEC Form D & Emails ($2.20/1k)",
-  "description": "Find newly-funded US startups from real-time SEC EDGAR Form D venture/seed filings ($2.20/1k leads, REITs/SPVs filtered). Extracts USD raised, executive officers, HQ city/state & phone, and auto-resolves official website domains, verified B2B emails, MX & DNS SaaS stack.",
-  "categories": ["LEAD_GENERATION", "BUSINESS", "AUTOMATION"],
+  "title": "SEC Form D Filings — Amount Sold & Amendment Tracker",
+  "description": "Track US SEC EDGAR Form D exempt offering notices (original D filings and D/A amendments) deduplicated by accession. Returns CIK, filing date, date of first sale, amount sold, offering amount or indefinite flag, industry group, and source EDGAR XML URL ($2.20/1k).",
+  "categories": ["BUSINESS", "AUTOMATION", "DEVELOPER_TOOLS"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "version": "1.0",

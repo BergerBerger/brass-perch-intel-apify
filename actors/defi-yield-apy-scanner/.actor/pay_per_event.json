@@ -1,7 +1,17 @@
 {
   "job_scraped": {
     "eventTitle": "Direct ATS Job or Company Hiring Signal Record",
-    "eventDescription": "1 direct career-site job or aggregated B2B hiring-signal company record enriched with normalized USD salary, tech stack keywords & verified domain contacts.",
+    "eventDescription": "1 direct career-site job or aggregated employer hiring-signal record (modes: jobs, hiring_signals).",
     "eventPriceUsd": 0.00095
+  },
+  "board_baseline": {
+    "eventTitle": "Board Sync Initial Baseline (per board, once)",
+    "eventDescription": "Initial full baseline export for one Greenhouse or Lever board in a watch list (charged once on first complete sync; mutually exclusive with board_day).",
+    "eventPriceUsd": 0.025
+  },
+  "board_day": {
+    "eventTitle": "Board Sync Daily Complete Check (per board-day)",
+    "eventDescription": "One documented complete daily check for a synced Greenhouse or Lever board (includes 7-day missed-run catch-up events; capped at once per tenant/board/UTC day; $0 on partial or failed scans).",
+    "eventPriceUsd": 0.002
   }
 }

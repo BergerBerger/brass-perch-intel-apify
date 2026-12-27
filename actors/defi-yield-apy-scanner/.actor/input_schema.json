@@ -1,63 +1,102 @@
 {
-  "title": "Direct Career-Site ATS Jobs & B2B Hiring Signals Input",
+  "title": "Greenhouse & Lever Jobs API — Daily Job Board Sync Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "query": {
-      "title": "Role, Keyword, or Company Filter",
+    "mode": {
+      "title": "Operation Mode",
       "type": "string",
-      "description": "Filter open ATS roles by title, department, company, or keyword (e.g. 'Engineer', 'Account Executive', 'Data', 'Security'). Leave empty to return all matching open roles.",
+      "description": "Use 'board_sync' for repeatable daily Greenhouse & Lever board synchronization with 2-poll confirmed removals and 7-day missed-run replay ($0.025 baseline + $0.002/board-day). 'jobs' and 'hiring_signals' remain available for compatibility ($0.95/1k records).",
+      "enum": ["jobs", "hiring_signals", "board_sync"],
+      "enumTitles": [
+        "Individual Open ATS Jobs ($0.95/1k records)",
+        "Company Hiring Signals ($0.95/1k employers)",
+        "Daily Greenhouse & Lever Board Sync (7-Day Replay)"
+      ],
+      "default": "jobs",
+      "editor": "select"
+    },
+    "boards": {
+      "title": "Greenhouse & Lever Board Keys",
+      "type": "array",
+      "description": "1–50 normalized 'greenhouse:<slug>' or 'lever:<slug>' board keys (required in board_sync mode, e.g. 'greenhouse:stripe', 'greenhouse:cloudflare', 'lever:mistral'). Optional filter in jobs/hiring_signals mode.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "watchId": {
+      "title": "Watch List Identifier (board_sync mode)",
+      "type": "string",
+      "description": "Alphanumeric identifier matching [a-z0-9_-]{1,48} for independent cursor & watermark tracking (e.g. 'engineering-boards').",
+      "default": "default",
+      "editor": "textfield"
+    },
+    "delivery": {
+      "title": "Board Sync Delivery Mode",
+      "type": "string",
+      "description": "'preview' inspects board coverage, last complete scan timestamp & cost at $0. 'auto' delivers initial baseline or incremental changes since your last run. 'replay' re-reads already delivered events from cursor at $0.",
+      "enum": ["auto", "preview", "replay"],
+      "enumTitles": [
+        "Auto (Baseline on first run, incremental + catch-up thereafter)",
+        "Preview Coverage & Cost ($0 — No Event Charge)",
+        "Replay Historical Cursor ($0 — Re-read Delivered Events)"
+      ],
+      "default": "auto",
+      "editor": "select"
+    },
+    "cursor": {
+      "title": "Replay Cursor (optional for auto, required for replay)",
+      "type": "string",
+      "description": "Pass MANIFEST.replayBatchCursor with delivery='replay' to re-fetch identical event IDs without a second charge, or pass MANIFEST.nextCursor to verify retention window.",
+      "default": "",
+      "editor": "textfield"
+    },
+    "maxBoards": {
+      "title": "Max Boards per Sync (1..50)",
+      "type": "integer",
+      "description": "Maximum boards processed in board_sync mode (1..50).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "query": {
+      "title": "Role or Keyword Filter (jobs / hiring_signals modes)",
+      "type": "string",
+      "description": "Filter open roles by title, department, company, or keyword in jobs/hiring_signals mode.",
       "default": "Engineer",
       "prefill": "Engineer",
       "editor": "textfield"
     },
     "techSkill": {
-      "title": "Tech Stack / Buying-Intent Keyword",
+      "title": "Tech Stack Keyword Filter (jobs / hiring_signals modes)",
       "type": "string",
-      "description": "Optional tech stack or compliance tag detected inside job descriptions (e.g. 'Python', 'TypeScript', 'Snowflake', 'Kubernetes', 'SOC 2', 'HubSpot', 'Salesforce', 'Rust').",
+      "description": "Optional word-boundary tech tag filter (e.g. 'Python', 'TypeScript', 'Snowflake', 'Kubernetes', 'Go', 'Rust').",
       "default": "",
       "editor": "textfield"
     },
-    "boards": {
-      "title": "Direct ATS Boards to Live-Poll (Optional)",
-      "type": "array",
-      "description": "Optional list of employer ATS board slugs to poll live before querying (e.g. 'ashby:linear', 'greenhouse:anthropic', 'greenhouse:cloudflare', 'lever:plaid', 'workable:slug', 'smartrecruiters:slug', 'recruitee:slug'). Leave empty to search the continuously-indexed D1 ATS graph.",
-      "editor": "stringList",
-      "items": { "type": "string" }
-    },
     "remoteOnly": {
-      "title": "Remote Roles Only",
+      "title": "Strictly Remote Roles Only (excludes Hybrid)",
       "type": "boolean",
-      "description": "When enabled, returns only remote-eligible jobs.",
+      "description": "When enabled in jobs/hiring_signals mode, returns only verified remote roles (hybrid postings are excluded).",
       "default": false
     },
     "minSalaryUsd": {
-      "title": "Minimum Annual USD Salary",
+      "title": "Minimum Verified USD Annual Salary",
       "type": "integer",
-      "description": "Filter to jobs advertising at least this annualized USD compensation (0 = include roles without disclosed salary).",
+      "description": "Filter to jobs reporting annualized compensation in USD (non-USD currencies like GBP/EUR are never treated as USD).",
       "default": 0,
       "minimum": 0
     },
     "postedWithinHours": {
-      "title": "First Seen Within Hours (0 = Any)",
+      "title": "First Observed Within Hours (0 = Any)",
       "type": "integer",
-      "description": "Only return jobs first observed on the employer's ATS within the last N hours (0 = all currently open roles).",
+      "description": "Filter to postings first observed in our index within the last N hours.",
       "default": 0,
       "minimum": 0
     },
-    "mode": {
-      "title": "Output Mode",
-      "type": "string",
-      "description": "Choose 'jobs' (1 row per open job) or 'hiring_signals' (1 row per hiring company with open role velocity, tech stack & verified B2B emails).",
-      "enum": ["jobs", "hiring_signals"],
-      "enumTitles": ["Individual Open ATS Jobs (1 row / job)", "Company B2B Hiring Signals (1 row / company)"],
-      "default": "jobs",
-      "editor": "select"
-    },
     "limit": {
-      "title": "Max Results",
+      "title": "Max Results (jobs / hiring_signals modes)",
       "type": "integer",
-      "description": "Maximum number of job or company records to return (1..100).",
+      "description": "Maximum job or employer records in jobs/hiring_signals mode (1..100).",
       "default": 25,
       "minimum": 1,
       "maximum": 100

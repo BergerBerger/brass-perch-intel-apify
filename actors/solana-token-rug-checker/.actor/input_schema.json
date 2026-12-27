@@ -1,69 +1,30 @@
 {
-  "title": "Apple App Store & Shopify App Churn Reviews Lead Scraper Input",
+  "title": "App Review Issue Trends — Authorized Exports Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "platform": {
-      "title": "Review Source Platform",
-      "type": "string",
-      "description": "Select 'ios' for multi-country Apple iOS App Store reviews, 'google_play' for Google Play Store reviews + developer support emails, or 'shopify_app' for 1-2 star Shopify App Store churn reviews auto-resolved into merchant store domains & B2B emails.",
-      "enum": ["ios", "google_play", "shopify_app"],
-      "enumTitles": ["Apple iOS App Store (Multi-Country Reviews)", "Google Play Store (Reviews + Developer Support Emails)", "Shopify App Store (1-2★ Churn -> Store Lead Resolver)"],
-      "default": "ios",
-      "editor": "select"
-    },
-    "appQuery": {
-      "title": "Apple iOS App Search Term (for iOS mode)",
-      "type": "string",
-      "description": "App name to search on the Apple iOS App Store (e.g. 'ChatGPT', 'Slack', 'Shopify', 'Duolingo'). Ignored if numeric App ID is provided.",
-      "default": "ChatGPT",
-      "prefill": "ChatGPT",
-      "editor": "textfield"
-    },
-    "appId": {
-      "title": "Apple Numeric App ID (Optional)",
-      "type": "string",
-      "description": "Exact numeric Apple iOS App Store ID (e.g. '6448311069' for ChatGPT, '618783545' for Slack).",
-      "default": "",
-      "editor": "textfield"
-    },
-    "countries": {
-      "title": "ISO Country Codes (for iOS mode)",
-      "type": "string",
-      "description": "Comma-separated 2-letter ISO country codes to scan in parallel (up to 5, e.g. 'us,gb,ca,au,de').",
-      "default": "us,gb,ca",
-      "prefill": "us,gb,ca",
-      "editor": "textfield"
-    },
-    "appSlug": {
-      "title": "Shopify App Slug (for Shopify App Churn mode)",
-      "type": "string",
-      "description": "Slug from apps.shopify.com/<slug> (e.g. 'klaviyo-email-marketing', 'gorgias', 'yotpo-social-reviews', 'recharge-subscriptions').",
-      "default": "klaviyo-email-marketing",
-      "prefill": "klaviyo-email-marketing",
-      "editor": "textfield"
+    "records": {
+      "title": "Authorized Review Export Records (JSON Array)",
+      "type": "array",
+      "description": "Pass your own exported review objects ({ id, rating, title, content, updatedAt }) from App Store Connect, Google Play Console, or Shopify Partner exports. Third-party store scraping is disabled.",
+      "editor": "json",
+      "default": []
     },
     "maxRating": {
-      "title": "Maximum Star Rating (1..5)",
+      "title": "Maximum Star Rating Filter (1..5)",
       "type": "integer",
-      "description": "Filter reviews at or below this star rating (e.g. 2 = 1-2★ churn & complaint signals only; 5 = all reviews).",
+      "description": "Analyze records at or below this rating (default 5 = all supplied records).",
       "default": 5,
       "minimum": 1,
       "maximum": 5
     },
-    "resolveLeads": {
-      "title": "Auto-Resolve Churning Shopify Merchants to Domains & Emails",
-      "type": "boolean",
-      "description": "In Shopify App mode, resolves each dissatisfied merchant's store name into their live Shopify domain, verified B2B emails, SKU pricing & installed app stack.",
-      "default": true
-    },
     "limit": {
-      "title": "Max Reviews",
+      "title": "Max Records to Analyze",
       "type": "integer",
-      "description": "Maximum number of review records to return (1..100).",
-      "default": 25,
+      "description": "Maximum review records to classify per run (1..1000).",
+      "default": 100,
       "minimum": 1,
-      "maximum": 100
+      "maximum": 1000
     }
   }
 }

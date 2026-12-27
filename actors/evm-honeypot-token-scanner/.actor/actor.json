@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "shopify-woocommerce-store-leads-scraper",
-  "title": "Shopify & WooCommerce Store Leads, Apps & Emails ($1.90/1k)",
-  "description": "Profile Shopify & WooCommerce stores ($1.90/1k) or query pre-indexed stores by installed app (Klaviyo, Recharge, Gorgias, Triple Whale, Attentive). Returns live SKU counts, min/median/max pricing, Shopify Plus, 45+ apps/pixels, agency pitch signals & verified B2B emails.",
-  "categories": ["ECOMMERCE", "LEAD_GENERATION", "MARKETING"],
+  "title": "Shopify App Detector — Daily Theme Script Changes",
+  "description": "Check the Shopify storefronts you manage for visible Klaviyo, Gorgias and Recharge script markers. Inspect script hosts and sampled product feed metadata, or preview the labeled theme-change demo ($1.90/1k checks; demo & failed checks are $0).",
+  "categories": ["ECOMMERCE", "AUTOMATION", "DEVELOPER_TOOLS"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "version": "1.0",

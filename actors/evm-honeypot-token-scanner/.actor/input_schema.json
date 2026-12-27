@@ -1,37 +1,49 @@
 {
-  "title": "Shopify & WooCommerce Store Leads & Installed Apps Profiler Input",
+  "title": "Shopify App Detector — Daily Theme Script Changes Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "mode": {
+      "title": "Check Mode",
+      "type": "string",
+      "description": "'demo' outputs a labeled synthetic Klaviyo/Gorgias theme-change fixture at $0. 'profile' checks customer-authorized storefront domains for visible script markers. 'search' filters the pre-indexed storefront detector test set.",
+      "enum": ["demo", "profile", "search"],
+      "enumTitles": [
+        "Demo Fixture ($0 — Sample Klaviyo & Gorgias Theme Script Check)",
+        "Check Storefront Domains (Visible App & Pixel Script Markers)",
+        "Search Detector Test Set by Visible App Marker"
+      ],
+      "default": "demo",
+      "editor": "select"
+    },
     "domains": {
-      "title": "Store Domains to Live-Profile (Optional — leave empty to search indexed stores)",
+      "title": "Storefront Domains to Check (for Profile Mode)",
       "type": "array",
-      "description": "Enter 1 to 100 Shopify or WooCommerce store domains/URLs (e.g. 'gymshark.com', 'allbirds.com', 'brooklinen.com') to live-profile catalog SKU pricing, Shopify Plus, 45+ installed apps & verified B2B emails. Leave empty to search pre-indexed D1 stores by Installed App below.",
+      "description": "Enter 1 to 100 customer-authorized Shopify or WooCommerce domains to check for visible Klaviyo, Gorgias, Recharge, and analytics script hosts.",
       "editor": "stringList",
-      "default": ["gymshark.com", "allbirds.com", "brooklinen.com"],
-      "prefill": ["gymshark.com", "allbirds.com", "brooklinen.com"],
+      "default": [],
       "items": { "type": "string" }
     },
     "installedApp": {
-      "title": "Search Indexed Stores by Installed App (when Domains is empty)",
+      "title": "Filter Detector Set by App Marker (for Search Mode)",
       "type": "string",
-      "description": "Filter pre-indexed e-commerce stores using a specific app or pixel (e.g. 'Klaviyo', 'Recharge', 'Gorgias', 'Yotpo', 'Judge.me', 'Triple Whale', 'Attentive', 'Afterpay', 'Meta Pixel').",
+      "description": "Optional visible app/script marker filter (e.g. 'Klaviyo', 'Recharge', 'Gorgias', 'Yotpo', 'Judge.me', 'Triple Whale').",
       "default": "",
       "editor": "textfield"
     },
     "platform": {
-      "title": "Platform Filter (Indexed Search Mode)",
+      "title": "Platform Filter (for Search Mode)",
       "type": "string",
-      "description": "Optional platform filter when querying pre-indexed stores.",
+      "description": "Optional storefront platform filter.",
       "enum": ["", "shopify", "woocommerce"],
       "enumTitles": ["All Platforms", "Shopify Only", "WooCommerce Only"],
       "default": "",
       "editor": "select"
     },
     "limit": {
-      "title": "Max Stores (Indexed Search Mode)",
+      "title": "Max Storefronts (Search Mode)",
       "type": "integer",
-      "description": "Maximum number of indexed stores to return when Domains is empty (1..100).",
+      "description": "Maximum records in search mode (1..100).",
       "default": 25,
       "minimum": 1,
       "maximum": 100

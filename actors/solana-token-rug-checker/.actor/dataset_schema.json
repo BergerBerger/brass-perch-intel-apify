@@ -1,40 +1,24 @@
 {
   "actorSpecification": 1,
-  "title": "Apple App Store & Shopify App Churn Reviews Dataset",
+  "title": "Authorized Review Issue Trends Dataset",
   "fields": {
     "type": "object",
+    "additionalProperties": true,
     "properties": {
-      "platform": { "type": "string", "description": "'ios' or 'shopify_app'." },
-      "appTarget": { "type": "string", "description": "iOS app name or Shopify app slug." },
-      "authorOrMerchant": { "type": "string", "description": "iOS reviewer handle or churning Shopify merchant brand name." },
-      "rating": { "type": "number", "description": "Star rating (1..5)." },
-      "country": { "type": ["string", "null"], "description": "ISO country code (for iOS reviews)." },
-      "title": { "type": ["string", "null"], "description": "Review headline or merchant tenure on app." },
-      "reviewText": { "type": "string", "description": "Full customer or merchant review text." },
-      "churnSignals": { "type": "array", "description": "Detected churn drivers (pricing_complaint, bug_or_reliability, support_failure, active_churn_intent)." },
-      "storeDomain": { "type": ["string", "null"], "description": "Auto-resolved Shopify merchant domain (in shopify_app mode)." },
-      "verifiedEmails": { "type": "array", "description": "Verified B2B emails for the churning merchant store." },
-      "installedApps": { "type": "array", "description": "Apps currently installed on the churning merchant's store." },
-      "version": { "type": ["string", "null"], "description": "iOS app version reviewed." },
-      "updatedAt": { "type": "string", "description": "Review or extraction timestamp." }
+      "reviewId": { "type": "string", "description": "Caller-supplied review identifier." },
+      "rating": { "type": ["number", "null"], "description": "Star rating (1..5)." },
+      "title": { "type": ["string", "null"], "description": "Review title." },
+      "reviewText": { "type": "string", "description": "Supplied review body." },
+      "issueThemes": { "type": "array", "description": "Classified issue tags (pricing_complaint, bug_or_reliability, support_failure, active_churn_intent)." },
+      "updatedAt": { "type": ["string", "null"], "description": "Record timestamp." }
     },
-    "required": ["platform", "appTarget", "authorOrMerchant", "rating", "reviewText"]
+    "required": ["reviewId", "reviewText", "issueThemes"]
   },
   "views": {
     "overview": {
-      "title": "App Reviews & Churn Leads",
+      "title": "Review Issue Themes",
       "transformation": {
-        "fields": [
-          "platform",
-          "appTarget",
-          "authorOrMerchant",
-          "rating",
-          "country",
-          "churnSignals",
-          "storeDomain",
-          "verifiedEmails",
-          "reviewText"
-        ]
+        "fields": ["reviewId", "rating", "title", "issueThemes", "reviewText", "updatedAt"]
       },
       "display": { "component": "table" }
     }

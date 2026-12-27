@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "b2b-website-contact-email-tech-stack-scraper",
-  "title": "Contact Details, Verified B2B Email & Tech Stack ($0.50/1k)",
-  "description": "Extract verified B2B emails (with Cloudflare cfemail decoding), phone numbers, social links, 1.1.1.1 DoH MX/SPF/DMARC deliverability, 35+ DNS TXT enterprise SaaS contracts (OpenAI, Anthropic, Stripe, HubSpot, Klaviyo), ATS career boards & clean LLM Markdown ($0.50/1k).",
-  "categories": ["LEAD_GENERATION", "BUSINESS", "AUTOMATION"],
+  "title": "Website Tech Stack & MX Lookup — Evidence by Domain",
+  "description": "Inspect DNS-over-HTTPS MX, SPF, DMARC, DNS TXT verification markers, frontend script signatures, and detected career-board providers by domain ($0.50/1k domains; failed checks are $0).",
+  "categories": ["DEVELOPER_TOOLS", "AUTOMATION", "BUSINESS"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "version": "1.0",
