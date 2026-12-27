@@ -15,6 +15,10 @@ Built for **Clay / n8n / Make GTM watchlists, recruiting pipelines, and daily SD
 
 ## Ready-to-Schedule Daily Watchlist Presets
 
+Run our preconfigured public Apify Tasks directly in 1 click:
+- **Remote Engineering Hiring Signals (24h):** `https://apify.com/hazelnut_peak/remote-engineering-hiring-signals-24h?utm_source=apify_ats_readme`
+- **Remote Python Hiring Signals (7d):** `https://apify.com/hazelnut_peak/python-engineering-hiring-signals-7d?utm_source=apify_ats_readme`
+
 ### 1. Remote Engineering Hiring Signals — Last 24 Hours
 ```json
 {

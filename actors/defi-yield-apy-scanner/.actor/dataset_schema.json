@@ -18,8 +18,10 @@
       "verifiedEmails": { "type": "array", "description": "Pre-joined verified B2B contact emails for the employer domain." },
       "dnsTxtVerifiedSaas": { "type": "array", "description": "Enterprise SaaS vendors proven via employer DNS TXT records." },
       "mxProvider": { "type": ["string", "null"], "description": "Corporate email MX provider (e.g. Google Workspace, Microsoft 365)." },
+      "boardKey": { "type": ["string", "null"], "description": "Unique ATS career-board identifier (e.g. ashby:linear)." },
       "url": { "type": "string", "description": "Direct career-site application URL." },
-      "firstSeenAt": { "type": "string", "description": "ISO-8601 timestamp when job was first indexed." }
+      "firstSeenAt": { "type": ["string", "null"], "description": "ISO-8601 timestamp when job or board role was first observed." },
+      "generatedAt": { "type": ["string", "null"], "description": "ISO-8601 timestamp when this dataset export ran." }
     },
     "required": ["recordType", "companyName", "atsProvider", "title", "url"]
   },
