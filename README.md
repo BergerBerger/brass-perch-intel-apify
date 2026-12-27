@@ -1,14 +1,14 @@
 # Newly-Funded US Startups B2B Leads Scraper — SEC EDGAR Form D (`$2.20 / 1,000` leads)
 
-Catch **newly-funded US startups weeks before TechCrunch, Crunchbase, or PitchBook announce the round** — at **`$2.20 / 1,000` funded startup leads** (`$0.0022 / lead`, `56%` cheaper than legacy `$5/1k` startup lists, zero Crunchbase cookies or residential proxies required).
+Catch **newly-funded US operating startups from federal SEC EDGAR Form D filings** — at **`$2.20 / 1,000` funded startup leads** (`$0.0022 / lead`, zero Crunchbase cookies or residential proxies required).
 
-Under US federal law, startups raising Regulation D seed or venture capital must file **SEC Form D (`primary_doc.xml`)** within 15 days of the first wire. Raw SEC filings lack website domains and email addresses — **this Actor bridges that gap automatically**:
+Under US federal law, companies raising Regulation D seed or venture capital file **SEC Form D (`primary_doc.xml`)** within 15 days of the first sale. Raw SEC filings lack website domains and email addresses — **this Actor bridges that gap automatically** where public corporate websites exist:
 
-1. **Real-Time SEC EDGAR Form D XML Parsing:** Extracts exact `amountSoldUsd` (capital already wired), `totalOfferingUsd`, `filingDate`, `isFirstSale`, `industryGroup`, `location` (city & state), direct `issuerPhone`, and named `executiveOfficers` (CEOs, Founders, Directors).
-2. **Automatic VC, REIT & Real-Estate SPV Noise Removal:** Filters out `Pooled Investment Fund` LPs, REITs, and passive real-estate syndicates by default so every row is a real operating company.
-3. **Auto-Resolved Corporate Website, Verified B2B Emails & DNS Tech Stack:** Resolves the legal Delaware/operating entity name (`Acme Technologies Inc.`) into its live website domain, crawls `/`, `/contact`, and `/privacy` (decoding Cloudflare `data-cfemail`), checks `1.1.1.1` DoH `MX` deliverability, fingerprints `35+` DNS `TXT` enterprise SaaS contracts (`OpenAI Enterprise`, `Stripe`, `HubSpot`, `Atlassian`), and counts active open ATS jobs.
+1. **SEC EDGAR Form D XML Parsing:** Extracts reported `amountSoldUsd`, `totalOfferingUsd`, `filingDate`, `isFirstSale`, `industryGroup`, `location` (city & state), `issuerPhone`, named `executiveOfficers`, and direct `secFilingXmlUrl` proof.
+2. **Automatic Fund, REIT & Real-Estate SPV Filtering:** Excludes `Pooled Investment Fund`, REITs, and passive real-estate syndicates by default (`excludeFunds: true`).
+3. **Optional Corporate Website, Public Email & DNS Tech Fingerprinting:** Attempts to resolve the filing entity to its public corporate domain and crawl `/`, `/contact`, and `/privacy` for published contact emails, `MX` mail-provider status, and DNS `TXT` domain-verification tokens (`Stripe`, `OpenAI`, `HubSpot`, `Atlassian`, etc.). *(Note: early stealth filings without a public website return `domain: null` and `verifiedEmails: []` while preserving full SEC filing, officer, and phone fields.)*
 
-## Example Input
+## Example Input (Up to `50` Filings per Run)
 
 ```json
 {
@@ -20,6 +20,6 @@ Under US federal law, startups raising Regulation D seed or venture capital must
 }
 ```
 
-## Direct MCP & REST API Access
+## Scheduling Daily Watchlists on Apify
 
-Also available directly via Streamable HTTP MCP (`https://brassperch.com/mcp/b2b`, tool `newly_funded_startups`) and REST (`GET https://brassperch.com/api/b2b/funded-startups`).
+Save your preferred `industry` and `minAmountSoldUsd` filters as an **Apify Saved Task** and attach an **Apify Schedule** (`0 8 * * *` daily) to stream new Form D operating-company filings straight into Clay, HubSpot, Slack, Make, or n8n via Apify Datasets.

@@ -9,12 +9,12 @@ export async function callBrassPerchB2b(toolName, args) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerchLabs-Apify-B2B/2.0 (+https://brassperch.com/intel)",
+    "User-Agent": "BrassPerchLabs-Apify-B2B/3.3 (+https://brassperch.com/b2b)",
   };
   const cleanArgs = { ...args };
+  delete cleanArgs.apiKey;
   if (apiKey) {
     headers.Authorization = `Bearer ${apiKey}`;
-    cleanArgs.apiKey = apiKey;
   }
   const res = await fetch(UPSTREAM_MCP_URL, {
     method: "POST",
@@ -35,19 +35,33 @@ export async function callBrassPerchB2b(toolName, args) {
   if (isErr || parsed?.error || parsed?.paymentRequired) {
     throw new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
   }
+  if (parsed?._billing?.mode === "free_trial" || parsed?.preview === true) {
+    throw new Error("Partner authentication required: upstream returned a free preview instead of full paid output.");
+  }
   return parsed;
 }
 
-async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount) {
-  if (!itemCount || itemCount <= 0) return;
+async function pushAndChargeRow(row, preferredEvent, fallbackEvent = null, billable = true) {
   const info = Actor.getChargingManager?.()?.getPricingInfo?.();
-  if (!info?.isPayPerEvent) return;
-  const prices = info.perEventPrices || {};
-  if ("apify-default-dataset-item" in prices) return;
+  const prices = info?.perEventPrices || {};
+  if (!billable || !info?.isPayPerEvent || "apify-default-dataset-item" in prices) {
+    await Actor.pushData(row);
+    return { pushed: 1, charged: 0, limitReached: false };
+  }
   const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
   const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
-  if (!chosen) return;
-  await Actor.charge({ eventName: chosen, count: Math.max(1, Math.round(itemCount)) });
+  if (!chosen) {
+    await Actor.pushData(row);
+    return { pushed: 1, charged: 0, limitReached: false };
+  }
+  const receipt = await Actor.charge({ eventName: chosen, count: 1 });
+  const chargedCount =
+    typeof receipt?.chargedCount === "number" ? receipt.chargedCount : receipt?.eventChargeLimitReached ? 0 : 1;
+  if (chargedCount <= 0) {
+    return { pushed: 0, charged: 0, limitReached: true };
+  }
+  await Actor.pushData(row);
+  return { pushed: 1, charged: chargedCount, limitReached: Boolean(receipt?.eventChargeLimitReached) };
 }
 
 const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
@@ -72,61 +86,73 @@ if (import.meta.url === entryHref) {
     const res = await callBrassPerchB2b("ats_jobs_search", args);
 
     let pushed = 0;
+    const generatedAt = new Date().toISOString();
     if (mode === "hiring_signals") {
       const companies = Array.isArray(res?.hiringCompanies) ? res.hiringCompanies : [];
       for (const c of companies) {
-        await Actor.pushData({
-          recordType: "hiring_signal",
-          companyName: c.companyName,
-          domain: c.domain || null,
-          atsProvider: c.atsProvider,
-          boardKey: c.boardKey,
-          title: `${c.matchedOpenRolesCount} open roles (${c.remoteRolesCount} remote)`,
-          department: null,
-          location: c.remoteRolesCount > 0 ? "Remote & Hybrid" : "On-site",
-          isRemote: c.remoteRolesCount > 0,
-          salaryMinUsd: null,
-          salaryMaxUsd: c.highestSalaryMaxUsd ?? null,
-          techKeywords: c.detectedTechStackInJobs || [],
-          verifiedEmails: c.verifiedEmails || [],
-          dnsTxtVerifiedSaas: c.dnsTxtVerifiedSaas || [],
-          mxProvider: c.mxProvider || null,
-          sampleRoles: c.sampleRoles || [],
-          url: c.sampleRoles?.[0]?.url || (c.domain ? `https://${c.domain}` : ""),
-          firstSeenAt: new Date().toISOString(),
-        });
-        pushed++;
+        const earliestSampleSeen =
+          (c.sampleRoles || []).map((r) => r?.firstSeenAt).filter(Boolean).sort()[0] || null;
+        const out = await pushAndChargeRow(
+          {
+            recordType: "hiring_signal",
+            companyName: c.companyName,
+            domain: c.domain || null,
+            atsProvider: c.atsProvider,
+            boardKey: c.boardKey,
+            title: `${c.matchedOpenRolesCount} open roles (${c.remoteRolesCount} remote)`,
+            department: null,
+            location: c.remoteRolesCount > 0 ? "Remote & Hybrid" : "On-site",
+            isRemote: c.remoteRolesCount > 0,
+            salaryMinUsd: null,
+            salaryMaxUsd: c.highestSalaryMaxUsd ?? null,
+            techKeywords: c.detectedTechStackInJobs || [],
+            verifiedEmails: c.verifiedEmails || [],
+            dnsTxtVerifiedSaas: c.dnsTxtVerifiedSaas || [],
+            mxProvider: c.mxProvider || null,
+            sampleRoles: c.sampleRoles || [],
+            url: c.sampleRoles?.[0]?.url || (c.domain ? `https://${c.domain}` : ""),
+            firstSeenAt: c.latestFirstSeenAt || c.firstSeenAt || earliestSampleSeen,
+            generatedAt,
+          },
+          "job_scraped"
+        );
+        pushed += out.pushed;
+        if (out.limitReached) break;
       }
     } else {
       const jobs = Array.isArray(res?.jobs) ? res.jobs : [];
       for (const j of jobs) {
-        await Actor.pushData({
-          recordType: "job",
-          jobId: j.jobId,
-          companyName: j.companyName,
-          domain: j.domain || null,
-          atsProvider: j.atsProvider,
-          title: j.title,
-          department: j.department || null,
-          location: j.location || "Unspecified",
-          isRemote: Boolean(j.isRemote),
-          employmentType: j.employmentType || "FullTime",
-          salaryMinUsd: j.salaryMinUsd ?? null,
-          salaryMaxUsd: j.salaryMaxUsd ?? null,
-          techKeywords: j.techKeywords || [],
-          verifiedEmails: j.companyContacts?.verifiedEmails || [],
-          dnsTxtVerifiedSaas: j.companyContacts?.dnsTxtVerifiedSaas || [],
-          mxProvider: j.companyContacts?.mxProvider || null,
-          snippet: j.snippet || "",
-          url: j.url,
-          firstSeenAt: j.firstSeenAt || new Date().toISOString(),
-        });
-        pushed++;
+        const out = await pushAndChargeRow(
+          {
+            recordType: "job",
+            jobId: j.jobId,
+            companyName: j.companyName,
+            domain: j.domain || null,
+            atsProvider: j.atsProvider,
+            title: j.title,
+            department: j.department || null,
+            location: j.location || "Unspecified",
+            isRemote: Boolean(j.isRemote),
+            employmentType: j.employmentType || "FullTime",
+            salaryMinUsd: j.salaryMinUsd ?? null,
+            salaryMaxUsd: j.salaryMaxUsd ?? null,
+            techKeywords: j.techKeywords || [],
+            verifiedEmails: j.companyContacts?.verifiedEmails || [],
+            dnsTxtVerifiedSaas: j.companyContacts?.dnsTxtVerifiedSaas || [],
+            mxProvider: j.companyContacts?.mxProvider || null,
+            snippet: j.snippet || "",
+            url: j.url,
+            firstSeenAt: j.firstSeenAt || null,
+            generatedAt,
+          },
+          "job_scraped"
+        );
+        pushed += out.pushed;
+        if (out.limitReached) break;
       }
     }
 
     log.info(`Pushed ${pushed} verified ATS B2B record(s) to dataset.`);
-    await chargeSmartPpe("job_scraped", null, pushed);
   } catch (err) {
     log.error(`ATS Jobs Actor failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));

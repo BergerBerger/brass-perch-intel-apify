@@ -1,0 +1,8 @@
+{
+  "query": "Engineer",
+  "techSkill": "Python",
+  "remoteOnly": true,
+  "postedWithinHours": 168,
+  "mode": "hiring_signals",
+  "limit": 25
+}

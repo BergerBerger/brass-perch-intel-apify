@@ -1,0 +1,7 @@
+{
+  "query": "Engineer",
+  "remoteOnly": true,
+  "postedWithinHours": 24,
+  "mode": "hiring_signals",
+  "limit": 25
+}

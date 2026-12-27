@@ -1,24 +1,20 @@
-# YouTube Video Transcript, Timestamped Subtitles & Metadata API (`$0.35 / 1,000` videos)
+# YouTube Transcript, Timestamped Subtitles & Video Metadata Scraper (`$0.35/1k`)
 
-Extract **clean LLM/RAG transcripts, millisecond-accurate timestamped subtitle segments, word/token counts, available languages, views, duration, keywords, and channel metadata** from any batch of YouTube videos, Shorts, or `youtu.be` URLs at **`$0.35 / 1,000` videos** (`$0.00035 / video` — `30%–93%` cheaper than `$0.50–$5.00/1k` transcript scrapers, zero residential proxy costs required).
+Extract **full timestamped YouTube transcripts, clean RAG-ready text, word & token counts, available subtitle tracks, view counts, duration, keywords, and channel metadata** at **`$0.35 / 1,000 videos`** (`$0.00035` per video — zero residential proxies required, `$0.00` billed on videos without captions).
 
-## Built for AI Agents, RAG Pipelines, Content Repurposing, n8n, Make & Clay
-
-1. **Both Clean RAG Text & Timestamped Segments Included:** Returns `transcriptText` (ready to drop straight into Claude, GPT, or Gemini context windows with `wordCount` + `estimatedTokens`) AND `segments` (`[{ startSec, durationSec, text }]`) for clip cutting and citation timestamps.
-2. **Multi-Language Preference + Auto-Fallback:** Prefers manual creator subtitles in your requested `lang` (`en`, `es`, `de`, `fr`, `pt`, `ja`, etc.), falls back to YouTube ASR auto-captions, and lists all `availableLanguages`.
-3. **Full Video & Creator Telemetry in One Call:** Includes `title`, `channelName`, `channelId`, `lengthSeconds`, `viewCount`, `keywords`, and `shortDescription` — no separate YouTube Data API key needed.
+## Key Capabilities
+- **Complete Timed Subtitle Track (`segments` + `transcriptText`):** Returns both clean concatenated text for LLM/RAG ingestion and full `startSec` / `durationSec` timestamped segments (`up to 10,000 segments per video`, covering multi-hour podcasts & lectures with explicit `segmentsTruncated` status).
+- **Zero Charge on Captionless Videos:** Only bills `transcript_extracted` when `wordCount > 0` and strictly honors Apify maximum run-cost budgets per video.
+- **Universal URL & ID Parsing:** Accepts standard `youtube.com/watch?v=...` URLs, `youtu.be/...` shortlinks, `/shorts/...`, `/live/...`, or raw 11-character `videoId` strings (up to `1,000` videos per run with `8x` concurrency on `128 MB` RAM).
 
 ## Example Input
 
 ```json
 {
   "videos": [
-    "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "dQw4w9WgXcQ"
   ],
   "lang": "en"
 }
 ```
-
-## Direct MCP & REST API Access
-
-Also available directly via Streamable HTTP MCP (`https://brassperch.com/mcp/world`, tool `youtube_transcript_intel`) and REST (`GET https://brassperch.com/api/x402/youtube-transcript?videoId=dQw4w9WgXcQ`).

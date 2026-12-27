@@ -9,12 +9,12 @@ export async function callBrassPerchB2b(toolName, args) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerchLabs-Apify-GoogleAdsSpy/3.2 (+https://brassperch.com/b2b)",
+    "User-Agent": "BrassPerchLabs-Apify-GoogleAdsSpy/3.3 (+https://brassperch.com/b2b)",
   };
   const cleanArgs = { ...args };
+  delete cleanArgs.apiKey;
   if (apiKey) {
     headers.Authorization = `Bearer ${apiKey}`;
-    cleanArgs.apiKey = apiKey;
   }
   const res = await fetch(UPSTREAM_MCP_URL, {
     method: "POST",
@@ -35,19 +35,33 @@ export async function callBrassPerchB2b(toolName, args) {
   if (isErr || parsed?.error || parsed?.paymentRequired) {
     throw new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
   }
+  if (parsed?._billing?.mode === "free_trial" || parsed?.preview === true) {
+    throw new Error("Partner authentication required: upstream returned a free preview instead of full paid output.");
+  }
   return parsed;
 }
 
-async function chargeSmartPpe(preferredEvent, itemCount) {
-  if (!itemCount || itemCount <= 0) return;
+async function pushAndChargeRow(row, preferredEvent, billable = true) {
   const info = Actor.getChargingManager?.()?.getPricingInfo?.();
-  if (!info?.isPayPerEvent) return;
-  const prices = info.perEventPrices || {};
-  if ("apify-default-dataset-item" in prices) return;
+  const prices = info?.perEventPrices || {};
+  if (!billable || !info?.isPayPerEvent || "apify-default-dataset-item" in prices) {
+    await Actor.pushData(row);
+    return { pushed: 1, charged: 0, limitReached: false };
+  }
   const candidates = [preferredEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
   const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
-  if (!chosen) return;
-  await Actor.charge({ eventName: chosen, count: Math.max(1, Math.round(itemCount)) });
+  if (!chosen) {
+    await Actor.pushData(row);
+    return { pushed: 1, charged: 0, limitReached: false };
+  }
+  const receipt = await Actor.charge({ eventName: chosen, count: 1 });
+  const chargedCount =
+    typeof receipt?.chargedCount === "number" ? receipt.chargedCount : receipt?.eventChargeLimitReached ? 0 : 1;
+  if (chargedCount <= 0) {
+    return { pushed: 0, charged: 0, limitReached: true };
+  }
+  await Actor.pushData(row);
+  return { pushed: 1, charged: chargedCount, limitReached: Boolean(receipt?.eventChargeLimitReached) };
 }
 
 const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
@@ -68,9 +82,13 @@ if (import.meta.url === entryHref) {
 
     log.info(`Scanning Google Ads Transparency Center + B2B Leads for ${targets.length} advertiser(s) (region=${region}, 8x concurrency)...`);
     let totalCreatives = 0;
+    let succeeded = 0;
+    let failedCount = 0;
+    let firstError = null;
+    let budgetExhausted = false;
     let idx = 0;
     const workers = Array.from({ length: Math.min(8, targets.length) }, async () => {
-      while (idx < targets.length) {
+      while (idx < targets.length && !budgetExhausted) {
         const target = targets[idx++];
         try {
           const res = await callBrassPerchB2b("google_ads_transparency_spy", {
@@ -78,42 +96,61 @@ if (import.meta.url === entryHref) {
             region,
             limit,
           });
+          succeeded++;
           const creatives = Array.isArray(res?.creatives) ? res.creatives : [];
-          const lead = res?.b2bLeadContext || {};
-          if (creatives.length > 0) {
-            const rows = creatives.map((c) => ({
+          const lead = res?.companyB2bLead || res?.b2bLeadContext || {};
+          const regionScanned = res?.region || region.toUpperCase();
+          const evergreenCount =
+            res?.evergreenWinnersCount ?? res?.evergreenWinningAdsCount ?? creatives.filter((x) => x.isEvergreenWinningAd || x.isEvergreen60dPlus || Number(x.totalDaysShown) >= 60).length;
+
+          for (const c of creatives) {
+            if (budgetExhausted) break;
+            const daysShown = Number(c.totalDaysShown ?? 0);
+            const isEvergreen = Boolean(c.isEvergreenWinningAd ?? c.isEvergreen60dPlus ?? daysShown >= 60);
+            const row = {
               queryInput: target,
-              domain: res.resolvedDomain || target,
-              advertiserId: res.advertiserId || c.advertiserId || null,
-              legalAdvertiserName: res.legalAdvertiserName || c.legalAdvertiserName || null,
+              domain: c.targetDomain || res.resolvedDomain || lead.domain || target,
+              advertiserId: c.advertiserId || res.advertiserId || null,
+              legalAdvertiserName: c.advertiserLegalName || c.legalAdvertiserName || res.legalAdvertiserName || null,
               advertiserCountry: res.advertiserCountry || null,
-              regionScanned: res.region || region,
-              totalActiveCreativesEstimate: res.totalActiveCreativesEstimate ?? creatives.length,
-              evergreenWinningAdsCount: res.evergreenWinningAdsCount ?? 0,
+              regionScanned,
+              regionCode: res?.regionCode ?? null,
+              totalActiveCreativesEstimate: res.count ?? creatives.length,
+              evergreenWinningAdsCount: evergreenCount,
               creativeId: c.creativeId || null,
-              format: c.format || null,
+              format: c.adFormat || c.format || null,
               firstShownAt: c.firstShownAt || null,
               lastShownAt: c.lastShownAt || null,
-              totalDaysShown: c.totalDaysShown ?? 0,
-              isEvergreen60dPlus: Boolean(c.isEvergreen60dPlus),
+              totalDaysShown: daysShown,
+              isEvergreen60dPlus: isEvergreen,
               previewAssetUrl: c.previewAssetUrl || null,
-              transparencyUrl: c.transparencyUrl || res.transparencyCenterUrl || null,
+              transparencyUrl: c.transparencyUrl || null,
               verifiedEmails: lead.verifiedEmails || [],
               decisionMakers: lead.decisionMakers || [],
               mxProvider: lead.mxProvider || null,
-              detectedTechStack: lead.detectedTechStack || [],
+              detectedTechStack: lead.dnsTxtVerifiedSaas || lead.detectedTechStack || [],
               openAtsJobsCount: lead.openAtsJobsCount ?? 0,
-            }));
-            await Actor.pushData(rows);
-            totalCreatives += rows.length;
-            await chargeSmartPpe("ad_creative_extracted", rows.length);
+            };
+            const out = await pushAndChargeRow(row, "ad_creative_extracted");
+            totalCreatives += out.pushed;
+            if (out.limitReached) {
+              budgetExhausted = true;
+              break;
+            }
           }
         } catch (e) {
+          failedCount++;
+          if (!firstError) firstError = e?.message || String(e);
           log.warning(`Skipped advertiser '${target}': ${e?.message || e}`);
         }
       }
     });
     await Promise.all(workers);
+
+    if (succeeded === 0 && failedCount > 0) {
+      throw new Error(`All ${failedCount} Google Ads Transparency request(s) failed upstream: ${firstError}`);
+    }
+
     log.info(`Pushed ${totalCreatives} Google Ads creative + B2B lead record(s).`);
   } catch (err) {
     log.error(`Google Ads Spy Actor failed: ${err?.message || err}`);

@@ -9,12 +9,12 @@ export async function callBrassPerchB2b(toolName, args) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerchLabs-Apify-AppChurnLeads/2.0 (+https://brassperch.com/intel)",
+    "User-Agent": "BrassPerchLabs-Apify-AppChurnLeads/3.3 (+https://brassperch.com/b2b)",
   };
   const cleanArgs = { ...args };
+  delete cleanArgs.apiKey;
   if (apiKey) {
     headers.Authorization = `Bearer ${apiKey}`;
-    cleanArgs.apiKey = apiKey;
   }
   const res = await fetch(UPSTREAM_MCP_URL, {
     method: "POST",
@@ -33,21 +33,39 @@ export async function callBrassPerchB2b(toolName, args) {
   const textBlock = (rpc?.result?.content || []).find((c) => c.type === "text")?.text || "{}";
   const parsed = JSON.parse(textBlock);
   if (isErr || parsed?.error || parsed?.paymentRequired) {
-    throw new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
+    const err = new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
+    err.isAuthOrQuotaError = Boolean(parsed?.paymentRequired || /quota|trial|payment|auth/i.test(err.message));
+    throw err;
+  }
+  if (parsed?._billing?.mode === "free_trial" || parsed?.preview === true) {
+    const err = new Error("Partner authentication required: upstream returned a free preview instead of full paid output.");
+    err.isAuthOrQuotaError = true;
+    throw err;
   }
   return parsed;
 }
 
-async function chargeSmartPpe(preferredEvent, fallbackEvent, itemCount) {
-  if (!itemCount || itemCount <= 0) return;
+async function pushAndChargeRow(row, preferredEvent, fallbackEvent = null, billable = true) {
   const info = Actor.getChargingManager?.()?.getPricingInfo?.();
-  if (!info?.isPayPerEvent) return;
-  const prices = info.perEventPrices || {};
-  if ("apify-default-dataset-item" in prices) return;
+  const prices = info?.perEventPrices || {};
+  if (!billable || !info?.isPayPerEvent || "apify-default-dataset-item" in prices) {
+    await Actor.pushData(row);
+    return { pushed: 1, charged: 0, limitReached: false };
+  }
   const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
   const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
-  if (!chosen) return;
-  await Actor.charge({ eventName: chosen, count: Math.max(1, Math.round(itemCount)) });
+  if (!chosen) {
+    await Actor.pushData(row);
+    return { pushed: 1, charged: 0, limitReached: false };
+  }
+  const receipt = await Actor.charge({ eventName: chosen, count: 1 });
+  const chargedCount =
+    typeof receipt?.chargedCount === "number" ? receipt.chargedCount : receipt?.eventChargeLimitReached ? 0 : 1;
+  if (chargedCount <= 0) {
+    return { pushed: 0, charged: 0, limitReached: true };
+  }
+  await Actor.pushData(row);
+  return { pushed: 1, charged: chargedCount, limitReached: Boolean(receipt?.eventChargeLimitReached) };
 }
 
 function classifyLocalChurn(text) {
@@ -79,26 +97,28 @@ export async function fetchDirectIosFallback(args) {
   if (!/^\d{5,15}$/.test(appId)) return null;
   const [lookupRes, ...feeds] = await Promise.all([
     fetch(`https://itunes.apple.com/lookup?id=${appId}&country=${countries[0]}`).catch(() => null),
-    ...countries.map((cc) => fetch(`https://itunes.apple.com/${cc}/rss/customerreviews/page=1/id=${appId}/sortby=mostrecent/json`).catch(() => null)),
+    ...countries.map((cc) => fetch(`https://itunes.apple.com/${cc}/rss/customerreviews/page=1/id=${appId}/sortby=mostrecent/xml`).catch(() => null)),
   ]);
   const meta = (lookupRes && lookupRes.ok ? (await lookupRes.json().catch(() => null))?.results?.[0] : null) || {};
+  const dec = (s) => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").trim();
   const reviews = [];
   for (let i = 0; i < countries.length; i++) {
     if (!feeds[i]?.ok) continue;
-    const fj = await feeds[i].json().catch(() => null);
-    for (const e of Array.isArray(fj?.feed?.entry) ? fj.feed.entry : []) {
-      const rating = Number(e?.["im:rating"]?.label ?? 0);
+    const xml = await feeds[i].text().catch(() => "");
+    for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)) {
+      const b = m[1];
+      const rating = Number(b.match(/<im:rating>(\d+)<\/im:rating>/i)?.[1] ?? 0);
       if (!rating || rating > Number(args.maxRating || 5)) continue;
-      const title = String(e?.title?.label || "");
-      const content = String(e?.content?.label || "");
+      const title = dec(b.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
+      const content = dec((b.match(/<content[^>]*type=["']text["'][^>]*>([\s\S]*?)<\/content>/i) || b.match(/<content[^>]*>([\s\S]*?)<\/content>/i))?.[1]);
       reviews.push({
         country: countries[i].toUpperCase(),
         rating,
         title,
         content,
-        version: String(e?.["im:version"]?.label || ""),
-        author: String(e?.author?.name?.label || ""),
-        updatedAt: String(e?.updated?.label || ""),
+        version: dec(b.match(/<im:version>([^<]+)<\/im:version>/i)?.[1]),
+        author: dec(b.match(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>/i)?.[1]),
+        updatedAt: dec(b.match(/<updated>([^<]+)<\/updated>/i)?.[1]),
         churnSignals: classifyLocalChurn(`${title} ${content}`),
       });
       if (reviews.length >= Number(args.limit || 25)) break;
@@ -127,7 +147,15 @@ if (import.meta.url === entryHref) {
     };
 
     log.info(`Scraping ${platform} reviews & churn signals (limit=${limit}, maxRating=${args.maxRating})...`);
-    let res = await callBrassPerchB2b("app_churn_reviews", args).catch(() => null);
+    let res = null;
+    try {
+      res = await callBrassPerchB2b("app_churn_reviews", args);
+    } catch (upErr) {
+      if (upErr?.isAuthOrQuotaError || platform !== "ios") {
+        throw upErr;
+      }
+      log.warning(`Upstream iOS RSS unavailable (${upErr?.message || upErr}); attempting direct Apple XML feed...`);
+    }
     let reviews = Array.isArray(res?.reviews) ? res.reviews : [];
     if (platform === "ios" && reviews.length === 0) {
       const direct = await fetchDirectIosFallback(args);
@@ -139,48 +167,48 @@ if (import.meta.url === entryHref) {
 
     let pushed = 0;
     for (const r of reviews) {
-      if (platform === "shopify_app") {
-        await Actor.pushData({
-          platform: "shopify_app",
-          appTarget: res.appSlug || args.appSlug || "",
-          authorOrMerchant: r.merchantName || "Merchant",
-          rating: Number(r.rating || 1),
-          country: null,
-          title: r.tenureOnApp || null,
-          reviewText: r.reviewText || "",
-          churnSignals: r.churnSignals || [],
-          storeDomain: r.resolvedLead?.storeDomain || null,
-          verifiedEmails: r.resolvedLead?.verifiedEmails || [],
-          installedApps: r.resolvedLead?.installedApps || [],
-          skuCountSampled: r.resolvedLead?.skuCountSampled ?? null,
-          medianPrice: r.resolvedLead?.medianPrice ?? null,
-          version: null,
-          updatedAt: new Date().toISOString(),
-        });
-      } else {
-        await Actor.pushData({
-          platform,
-          appTarget: res?.appName || args.appQuery || args.appId || "",
-          appId: res?.appId || null,
-          averageUserRating: res?.averageUserRating ?? null,
-          authorOrMerchant: r.author || "App Store User",
-          rating: Number(r.rating || 5),
-          country: r.country || "US",
-          title: r.title || null,
-          reviewText: r.content || "",
-          churnSignals: r.churnSignals || [],
-          storeDomain: null,
-          verifiedEmails: res?.developerSupportEmails || [],
-          installedApps: [],
-          version: r.version || res?.currentVersion || null,
-          updatedAt: r.updatedAt || new Date().toISOString(),
-        });
-      }
-      pushed++;
+      const row =
+        platform === "shopify_app"
+          ? {
+              platform: "shopify_app",
+              appTarget: res?.appSlug || args.appSlug || "",
+              authorOrMerchant: r.merchantName || "Merchant",
+              rating: Number(r.rating || 1),
+              country: null,
+              title: r.tenureOnApp || null,
+              reviewText: r.reviewText || "",
+              churnSignals: r.churnSignals || [],
+              storeDomain: r.resolvedLead?.storeDomain || null,
+              verifiedEmails: r.resolvedLead?.verifiedEmails || [],
+              installedApps: r.resolvedLead?.installedApps || [],
+              skuCountSampled: r.resolvedLead?.skuCountSampled ?? null,
+              medianPrice: r.resolvedLead?.medianPrice ?? null,
+              version: null,
+              updatedAt: new Date().toISOString(),
+            }
+          : {
+              platform,
+              appTarget: res?.appName || args.appQuery || args.appId || "",
+              appId: res?.appId || null,
+              averageUserRating: res?.averageUserRating ?? null,
+              authorOrMerchant: r.author || "App Store User",
+              rating: Number(r.rating || 5),
+              country: r.country || "US",
+              title: r.title || null,
+              reviewText: r.content || "",
+              churnSignals: r.churnSignals || [],
+              storeDomain: null,
+              verifiedEmails: res?.developerSupportEmails || [],
+              installedApps: [],
+              version: r.version || res?.currentVersion || null,
+              updatedAt: r.updatedAt || new Date().toISOString(),
+            };
+      const out = await pushAndChargeRow(row, "review_scraped");
+      pushed += out.pushed;
+      if (out.limitReached) break;
     }
 
     log.info(`Pushed ${pushed} app review / churn lead record(s).`);
-    await chargeSmartPpe("review_scraped", null, pushed);
   } catch (err) {
     log.error(`App Churn Reviews Scraper failed: ${err?.message || err}`);
     await Actor.fail(err?.message || String(err));
