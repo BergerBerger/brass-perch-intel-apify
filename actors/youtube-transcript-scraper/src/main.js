@@ -28,53 +28,64 @@ export function parseYoutubeVideoId(raw) {
 }
 
 export async function fetchDirectYoutubeTranscript(videoId, preferredLang = "en") {
-  const vrRes = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": YT_VR_UA },
-    body: JSON.stringify({
-      videoId,
-      context: {
-        client: {
-          clientName: "ANDROID_VR",
-          clientVersion: "1.60.19",
-          deviceMake: "Oculus",
-          deviceModel: "Quest 3",
-          androidSdkVersion: 32,
-          osName: "Android",
-          osVersion: "12L",
-          hl: "en",
-          gl: "US",
-        },
-      },
-    }),
-  });
-  if (!vrRes.ok) throw new Error(`YouTube player HTTP ${vrRes.status}`);
-  const vrJson = await vrRes.json();
-  const vd = vrJson?.videoDetails || {};
-  const tracks = vrJson?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+  const players = [
+    {
+      ua: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_1 like Mac OS X;)",
+      client: { clientName: "IOS", clientVersion: "20.10.4", deviceMake: "Apple", deviceModel: "iPhone16,2", osName: "iPhone", osVersion: "18.3.1.22D72", hl: "en", gl: "US" },
+    },
+    {
+      ua: "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip",
+      client: { clientName: "ANDROID", clientVersion: "20.10.38", androidSdkVersion: 34, osName: "Android", osVersion: "14", hl: "en", gl: "US" },
+    },
+    {
+      ua: YT_VR_UA,
+      client: { clientName: "ANDROID_VR", clientVersion: "1.60.19", deviceMake: "Oculus", deviceModel: "Quest 3", androidSdkVersion: 32, osName: "Android", osVersion: "12L", hl: "en", gl: "US" },
+    },
+  ];
   const lang = String(preferredLang || "en").toLowerCase();
-  const chosen =
-    tracks.find((t) => String(t.languageCode || "").toLowerCase() === lang && t.kind !== "asr") ||
-    tracks.find((t) => String(t.languageCode || "").toLowerCase() === lang) ||
-    tracks.find((t) => String(t.languageCode || "").toLowerCase().startsWith(lang)) ||
-    tracks[0] ||
-    null;
-
+  let vd = {};
+  let tracks = [];
+  let chosen = null;
   const segments = [];
-  if (chosen?.baseUrl) {
-    const sr = await fetch(`${chosen.baseUrl}&fmt=json3`, { headers: { "User-Agent": YT_VR_UA } });
-    const raw = sr.ok ? await sr.text() : "";
-    if (raw.trim().startsWith("{")) {
-      const sj = JSON.parse(raw);
-      for (const ev of sj?.events || []) {
-        if (!Array.isArray(ev?.segs)) continue;
-        const text = ev.segs.map((s) => s.utf8 || "").join("").replace(/\s+/g, " ").trim();
-        if (!text) continue;
-        segments.push({
-          startSec: Number(((ev.tStartMs || 0) / 1000).toFixed(2)),
-          durationSec: Number(((ev.dDurationMs || 0) / 1000).toFixed(2)),
-          text,
-        });
+
+  for (const p of players) {
+    const pRes = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "User-Agent": p.ua },
+      body: JSON.stringify({ videoId, context: { client: p.client } }),
+    }).catch(() => null);
+    if (!pRes || !pRes.ok) continue;
+    const pJson = await pRes.json().catch(() => ({}));
+    if (!vd.title && pJson?.videoDetails?.title) vd = pJson.videoDetails;
+    const tr = pJson?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+    if (!tr.length) continue;
+    if (!tracks.length) tracks = tr;
+    const cand =
+      tr.find((t) => String(t.languageCode || "").toLowerCase() === lang && t.kind !== "asr") ||
+      tr.find((t) => String(t.languageCode || "").toLowerCase() === lang) ||
+      tr.find((t) => String(t.languageCode || "").toLowerCase().startsWith(lang)) ||
+      tr[0] ||
+      null;
+    if (cand?.baseUrl) {
+      const sr = await fetch(`${cand.baseUrl}&fmt=json3`, { headers: { "User-Agent": p.ua } }).catch(() => null);
+      const raw = sr && sr.ok ? await sr.text().catch(() => "") : "";
+      if (raw.trim().startsWith("{")) {
+        const sj = JSON.parse(raw);
+        for (const ev of sj?.events || []) {
+          if (!Array.isArray(ev?.segs)) continue;
+          const text = ev.segs.map((s) => s.utf8 || "").join("").replace(/\s+/g, " ").trim();
+          if (!text) continue;
+          segments.push({
+            startSec: Number(((ev.tStartMs || 0) / 1000).toFixed(2)),
+            durationSec: Number(((ev.dDurationMs || 0) / 1000).toFixed(2)),
+            text,
+          });
+        }
+        if (segments.length > 0) {
+          chosen = cand;
+          tracks = tr;
+          break;
+        }
       }
     }
   }
