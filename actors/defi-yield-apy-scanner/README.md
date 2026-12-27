@@ -15,7 +15,12 @@ Built for **Clay / n8n / Make GTM watchlists, recruiting pipelines, and daily SD
 
 ## Ready-to-Schedule Daily Watchlist Presets
 
-Copy either preset below into the **JSON** Input tab and click **Save as a new task** + **Schedule** (`0 8 * * *` daily) on Apify:
+Open a preconfigured task to preview its inputs and run it on Apify.
+
+- [Remote engineering signals from the last 24 hours](https://apify.com/hazelnut_peak/ats-jobs-b2b-hiring-signals-api/examples/remote-engineering-hiring-signals-24h?utm_source=apify_ats_readme)
+- [Remote Python engineering signals from the last 7 days](https://apify.com/hazelnut_peak/ats-jobs-b2b-hiring-signals-api/examples/python-engineering-hiring-signals-7d?utm_source=apify_ats_readme)
+
+Both tasks return up to 25 employer boards. The time window starts when a matching role was first observed. For recurring runs, save a copy and set a schedule in Apify. You can also paste either preset below into the JSON input tab.
 
 ### 1. Remote Engineering Hiring Signals — Last 24 Hours
 ```json

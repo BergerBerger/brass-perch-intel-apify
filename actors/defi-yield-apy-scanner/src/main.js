@@ -9,7 +9,7 @@ export async function callBrassPerchB2b(toolName, args) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerchLabs-Apify-B2B/3.3 (+https://brassperch.com/b2b)",
+    "User-Agent": "BrassPerchLabs-Apify-B2B/3.4 (+https://brassperch.com/b2b)",
   };
   const cleanArgs = { ...args };
   delete cleanArgs.apiKey;
@@ -41,27 +41,61 @@ export async function callBrassPerchB2b(toolName, args) {
   return parsed;
 }
 
-async function pushAndChargeRow(row, preferredEvent, fallbackEvent = null, billable = true) {
-  const info = Actor.getChargingManager?.()?.getPricingInfo?.();
-  const prices = info?.perEventPrices || {};
-  if (!billable || !info?.isPayPerEvent || "apify-default-dataset-item" in prices) {
-    await Actor.pushData(row);
-    return { pushed: 1, charged: 0, limitReached: false };
-  }
-  const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
-  const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
-  if (!chosen) {
-    await Actor.pushData(row);
-    return { pushed: 1, charged: 0, limitReached: false };
-  }
-  const receipt = await Actor.charge({ eventName: chosen, count: 1 });
-  const chargedCount =
-    typeof receipt?.chargedCount === "number" ? receipt.chargedCount : receipt?.eventChargeLimitReached ? 0 : 1;
-  if (chargedCount <= 0) {
-    return { pushed: 0, charged: 0, limitReached: true };
-  }
-  await Actor.pushData(row);
-  return { pushed: 1, charged: chargedCount, limitReached: Boolean(receipt?.eventChargeLimitReached) };
+function createSerialPpeCommitter() {
+  let queue = Promise.resolve();
+  let budgetExhausted = false;
+
+  const resolveEventName = (preferredEvent) => {
+    const mgr = Actor.getChargingManager?.();
+    const info = mgr?.getPricingInfo?.();
+    if (!info?.isPayPerEvent) return null;
+    const prices = info.perEventPrices || {};
+    if ("apify-default-dataset-item" in prices) return null;
+    const candidates = [preferredEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
+    return candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0) || null;
+  };
+
+  const commit = (row, preferredEvent, billable = true) => {
+    const task = queue.then(async () => {
+      const mgr = Actor.getChargingManager?.();
+      const chosen = billable ? resolveEventName(preferredEvent) : null;
+      if (!chosen) {
+        await Actor.pushData(row);
+        return { pushed: 1, charged: 0, limitReached: false };
+      }
+      if (budgetExhausted) return { pushed: 0, charged: 0, limitReached: true };
+
+      if (typeof mgr?.calculateMaxEventChargeCountWithinLimit === "function") {
+        const remaining = mgr.calculateMaxEventChargeCountWithinLimit(chosen);
+        if (typeof remaining === "number" && remaining <= 0) {
+          budgetExhausted = true;
+          return { pushed: 0, charged: 0, limitReached: true };
+        }
+        await Actor.pushData(row);
+        const receipt = await Actor.charge({ eventName: chosen, count: 1 });
+        const remAfter = mgr.calculateMaxEventChargeCountWithinLimit(chosen);
+        if (receipt?.eventChargeLimitReached || (typeof remAfter === "number" && remAfter <= 0)) {
+          budgetExhausted = true;
+        }
+        return { pushed: 1, charged: 1, limitReached: budgetExhausted };
+      }
+
+      const receipt = await Actor.charge({ eventName: chosen, count: 1 });
+      const chargedCount =
+        typeof receipt?.chargedCount === "number" ? receipt.chargedCount : receipt?.eventChargeLimitReached ? 0 : 1;
+      if (chargedCount <= 0) {
+        budgetExhausted = true;
+        return { pushed: 0, charged: 0, limitReached: true };
+      }
+      await Actor.pushData(row);
+      if (receipt?.eventChargeLimitReached) budgetExhausted = true;
+      return { pushed: 1, charged: chargedCount, limitReached: budgetExhausted };
+    });
+    queue = task.catch(() => {});
+    return task;
+  };
+
+  return { commit, isBudgetExhausted: () => budgetExhausted };
 }
 
 const entryHref = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : "";
@@ -85,14 +119,16 @@ if (import.meta.url === entryHref) {
     log.info(`Querying Brass Perch Longitudinal Cross-ATS Graph (mode=${mode}, limit=${limit})...`);
     const res = await callBrassPerchB2b("ats_jobs_search", args);
 
+    const committer = createSerialPpeCommitter();
     let pushed = 0;
     const generatedAt = new Date().toISOString();
     if (mode === "hiring_signals") {
       const companies = Array.isArray(res?.hiringCompanies) ? res.hiringCompanies : [];
       for (const c of companies) {
+        if (committer.isBudgetExhausted()) break;
         const earliestSampleSeen =
           (c.sampleRoles || []).map((r) => r?.firstSeenAt).filter(Boolean).sort()[0] || null;
-        const out = await pushAndChargeRow(
+        const out = await committer.commit(
           {
             recordType: "hiring_signal",
             companyName: c.companyName,
@@ -122,7 +158,8 @@ if (import.meta.url === entryHref) {
     } else {
       const jobs = Array.isArray(res?.jobs) ? res.jobs : [];
       for (const j of jobs) {
-        const out = await pushAndChargeRow(
+        if (committer.isBudgetExhausted()) break;
+        const out = await committer.commit(
           {
             recordType: "job",
             jobId: j.jobId,

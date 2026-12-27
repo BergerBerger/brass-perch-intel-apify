@@ -9,7 +9,7 @@ export async function callBrassPerchB2b(toolName, args) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": "BrassPerchLabs-Apify-AppChurnLeads/3.3 (+https://brassperch.com/b2b)",
+    "User-Agent": "BrassPerchLabs-Apify-AppChurnLeads/3.4 (+https://brassperch.com/b2b)",
   };
   const cleanArgs = { ...args };
   delete cleanArgs.apiKey;
@@ -32,40 +32,74 @@ export async function callBrassPerchB2b(toolName, args) {
   const isErr = Boolean(rpc?.result?.isError);
   const textBlock = (rpc?.result?.content || []).find((c) => c.type === "text")?.text || "{}";
   const parsed = JSON.parse(textBlock);
-  if (isErr || parsed?.error || parsed?.paymentRequired) {
-    const err = new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
-    err.isAuthOrQuotaError = Boolean(parsed?.paymentRequired || /quota|trial|payment|auth/i.test(err.message));
-    throw err;
-  }
   if (parsed?._billing?.mode === "free_trial" || parsed?.preview === true) {
     const err = new Error("Partner authentication required: upstream returned a free preview instead of full paid output.");
     err.isAuthOrQuotaError = true;
     throw err;
   }
+  if (isErr || parsed?.error || parsed?.paymentRequired) {
+    const err = new Error(parsed?.error || parsed?.reason || parsed?.message || textBlock.slice(0, 240));
+    err.isAuthOrQuotaError = Boolean(parsed?.paymentRequired || /quota|trial|payment|auth/i.test(err.message));
+    throw err;
+  }
   return parsed;
 }
 
-async function pushAndChargeRow(row, preferredEvent, fallbackEvent = null, billable = true) {
-  const info = Actor.getChargingManager?.()?.getPricingInfo?.();
-  const prices = info?.perEventPrices || {};
-  if (!billable || !info?.isPayPerEvent || "apify-default-dataset-item" in prices) {
-    await Actor.pushData(row);
-    return { pushed: 1, charged: 0, limitReached: false };
-  }
-  const candidates = [preferredEvent, fallbackEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
-  const chosen = candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0);
-  if (!chosen) {
-    await Actor.pushData(row);
-    return { pushed: 1, charged: 0, limitReached: false };
-  }
-  const receipt = await Actor.charge({ eventName: chosen, count: 1 });
-  const chargedCount =
-    typeof receipt?.chargedCount === "number" ? receipt.chargedCount : receipt?.eventChargeLimitReached ? 0 : 1;
-  if (chargedCount <= 0) {
-    return { pushed: 0, charged: 0, limitReached: true };
-  }
-  await Actor.pushData(row);
-  return { pushed: 1, charged: chargedCount, limitReached: Boolean(receipt?.eventChargeLimitReached) };
+function createSerialPpeCommitter() {
+  let queue = Promise.resolve();
+  let budgetExhausted = false;
+
+  const resolveEventName = (preferredEvent) => {
+    const mgr = Actor.getChargingManager?.();
+    const info = mgr?.getPricingInfo?.();
+    if (!info?.isPayPerEvent) return null;
+    const prices = info.perEventPrices || {};
+    if ("apify-default-dataset-item" in prices) return null;
+    const candidates = [preferredEvent, ...Object.keys(prices).filter((k) => !k.startsWith("apify-"))].filter(Boolean);
+    return candidates.find((k) => typeof prices[k] === "number" && prices[k] > 0) || null;
+  };
+
+  const commit = (row, preferredEvent, billable = true) => {
+    const task = queue.then(async () => {
+      const mgr = Actor.getChargingManager?.();
+      const chosen = billable ? resolveEventName(preferredEvent) : null;
+      if (!chosen) {
+        await Actor.pushData(row);
+        return { pushed: 1, charged: 0, limitReached: false };
+      }
+      if (budgetExhausted) return { pushed: 0, charged: 0, limitReached: true };
+
+      if (typeof mgr?.calculateMaxEventChargeCountWithinLimit === "function") {
+        const remaining = mgr.calculateMaxEventChargeCountWithinLimit(chosen);
+        if (typeof remaining === "number" && remaining <= 0) {
+          budgetExhausted = true;
+          return { pushed: 0, charged: 0, limitReached: true };
+        }
+        await Actor.pushData(row);
+        const receipt = await Actor.charge({ eventName: chosen, count: 1 });
+        const remAfter = mgr.calculateMaxEventChargeCountWithinLimit(chosen);
+        if (receipt?.eventChargeLimitReached || (typeof remAfter === "number" && remAfter <= 0)) {
+          budgetExhausted = true;
+        }
+        return { pushed: 1, charged: 1, limitReached: budgetExhausted };
+      }
+
+      const receipt = await Actor.charge({ eventName: chosen, count: 1 });
+      const chargedCount =
+        typeof receipt?.chargedCount === "number" ? receipt.chargedCount : receipt?.eventChargeLimitReached ? 0 : 1;
+      if (chargedCount <= 0) {
+        budgetExhausted = true;
+        return { pushed: 0, charged: 0, limitReached: true };
+      }
+      await Actor.pushData(row);
+      if (receipt?.eventChargeLimitReached) budgetExhausted = true;
+      return { pushed: 1, charged: chargedCount, limitReached: budgetExhausted };
+    });
+    queue = task.catch(() => {});
+    return task;
+  };
+
+  return { commit, isBudgetExhausted: () => budgetExhausted };
 }
 
 function classifyLocalChurn(text) {
@@ -165,8 +199,10 @@ if (import.meta.url === entryHref) {
       }
     }
 
+    const committer = createSerialPpeCommitter();
     let pushed = 0;
     for (const r of reviews) {
+      if (committer.isBudgetExhausted()) break;
       const row =
         platform === "shopify_app"
           ? {
@@ -203,7 +239,7 @@ if (import.meta.url === entryHref) {
               version: r.version || res?.currentVersion || null,
               updatedAt: r.updatedAt || new Date().toISOString(),
             };
-      const out = await pushAndChargeRow(row, "review_scraped");
+      const out = await committer.commit(row, "review_scraped");
       pushed += out.pushed;
       if (out.limitReached) break;
     }
